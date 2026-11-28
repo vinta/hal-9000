@@ -21,6 +21,10 @@
       "dest": "{{HOME}}/Dropbox/Apps/Claude/claude-code-sessions/"
     },
     {
+      "src": "{{HOME}}/Library/Application Support/Claude/side-session-notes/",
+      "dest": "{{HOME}}/Dropbox/Apps/Claude/side-session-notes/"
+    },
+    {
       "src": "{{HOME}}/.codex/sessions/",
       "dest": "{{HOME}}/Dropbox/Apps/Codex/sessions/"
     },
