@@ -4,7 +4,7 @@ description: "Use when the user explicitly asks to push the current branch and o
 argument-hint: "[create | update | merge [PR number or URL]] [part-of <issue>]"
 context: fork
 model: sonnet
-effort: medium
+effort: high
 allowed-tools:
   - Bash(git push:*)
   - Bash(git rev-parse:*)
