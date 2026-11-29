@@ -10,6 +10,7 @@ allowed-tools:
   - Bash(git rev-parse:*)
   - Bash(gh pr:*)
   - Bash(gh repo view:*)
+  - Bash(sleep:*)
 ---
 
 Invoking this skill IS the request. Your task is fully specified here. Never ask what to do.
@@ -93,8 +94,8 @@ The arguments may name the PR by number or URL, as in `merge 173` or `merge http
 
 1. `gh pr view --json url,number,state,headRefName` — abort if no PR or not open.
 2. Push the branch.
-3. `git rev-parse HEAD`, then `gh pr view --json headRefOid --jq .headRefOid`. If they differ, GitHub has not seen the push yet and `gh pr checks` would report the old head's runs: wait 15 seconds and compare once more, then abort if they still differ.
-4. `gh pr checks --watch` — blocks until all checks complete. Use a 10-minute Bash timeout. If step 2 pushed and it reports no checks yet, the push just queued them: wait 15 seconds and run it again once. If the call times out instead, the checks are still running: run it again with the same timeout, and after a third timeout report the checks still pending and stop.
+3. `git rev-parse HEAD`, then `gh pr view --json headRefOid --jq .headRefOid`. If they differ, GitHub has not seen the push yet and `gh pr checks` would report the old head's runs: run `sleep 15` alone in its Bash call and compare once more, then abort if they still differ.
+4. `gh pr checks --watch` — blocks until all checks complete. Use a 10-minute Bash timeout. If step 2 pushed and it reports no checks yet, the push just queued them: run `sleep 15` alone in its Bash call, then run it again once. If the call times out instead, the checks are still running: run it again with the same timeout, and after a third timeout report the checks still pending and stop.
 5. `gh pr checks --json name,bucket,link --jq '.[] | select(.bucket != "pass" and .bucket != "skipping")'`. Its output, not the watch's exit code, decides the merge: `gh pr checks` exits 0 even when a check was cancelled, and a cancelled check never ran.
 6. If it prints nothing (every check passed or was skipped):
    - `gh pr merge --merge --delete-branch`. When the arguments named the PR, add `--match-head-commit` with the commit from step 3: no local `HEAD` was compared there, and the flag makes GitHub refuse the merge if the PR's head moved after the checks were read.
