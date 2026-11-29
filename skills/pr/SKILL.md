@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Use when the user explicitly asks to push the current branch and open a PR, rewrite an open PR's body from its commits, or wait for CI and merge it"
+description: "Use when the user explicitly asks to push the current branch and open a PR, rewrite an open PR's title and body from its commits, or wait for CI and merge it"
 argument-hint: "[create | update | merge [PR number or URL]] [part-of <issue>]"
 context: fork
 model: sonnet
@@ -84,7 +84,7 @@ Create, update, and merge mode run these steps where they say "push the branch",
 1. `gh pr view --json url,state 2>/dev/null` — abort if no PR or not open.
 2. Push the branch.
 3. Gather PR material.
-4. `gh pr edit --body "<body>"` — the title stays as it is.
+4. `gh pr edit --title "<title>" --body "<body>"`.
 5. Report the PR URL.
 
 ## Merge mode
