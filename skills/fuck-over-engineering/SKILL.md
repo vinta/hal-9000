@@ -6,7 +6,7 @@ argument-hint: "[path, module, or area — omit for whole repo]"
 
 # Fuck Over-Engineering
 
-Audit the scope for over-engineering and report what to cut. The best outcome is a shorter codebase with the same behavior. The argument is the scope; without one, the whole tree. Read what the scope holds before judging it, and fan out subagents when it will not fit in context.
+Audit the scope for over-engineering and report what to cut. The best outcome is a codebase with less to understand and the same behavior. Less to understand means fewer concepts: a concept is anything a reader must learn before changing the code, such as a module, type, function, flag, option, layer, or dependency. The argument is the scope; without one, the whole tree. Read what the scope holds before judging it, and fan out subagents when it will not fit in context.
 
 ## Tags
 
@@ -15,7 +15,7 @@ Audit the scope for over-engineering and report what to cut. The best outcome is
 - `stdlib:` hand-rolled thing, or a dependency, that the language's standard library ships. Name the function.
 - `native:` dependency or code doing what the platform already does. Name the feature.
 - `yagni:` abstraction with one implementation, factory with one product, wrapper that only delegates, file exporting one thing, config or flag nobody sets, layer with one caller.
-- `shrink:` same logic, fewer lines. Show the shorter form.
+- `shrink:` same logic, shorter and no harder to read. Show the shorter form.
 
 ## Evidence
 
@@ -27,11 +27,11 @@ A finding removes lines or concepts; moving them between files is a refactor, no
 
 Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when available. Use plain text when neither tool is available.
 
-One line per finding, numbered, ranked biggest cut first:
+One line per finding, numbered, ranked biggest cut first, where the size of a cut is how much a reader no longer has to understand and line count only breaks ties:
 
 `N. <tag> <what to cut>. <replacement>. <evidence>. [path:line]`
 
-`delete:` omits the replacement sentence. End with `net: -<N> lines, -<M> deps possible.` Nothing to cut: `Lean already. Ship.`
+`delete:` omits the replacement sentence. End with `net: -<K> concepts, -<N> lines, -<M> deps possible.`, where `<K>` counts the findings that remove a concept. Nothing to cut: `Lean already. Ship.`
 
 - `1. yagni: AbstractRepository with one implementation. Inline it. 1 subclass, 3 call sites typed to the base. [repo.py:88]`
 - `2. reuse: hand-rolled slugify. python-slugify is installed, slugify(). 1 caller. [utils/text.py:10-31]`
