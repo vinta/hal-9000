@@ -82,6 +82,8 @@
 
 - Before writing code, prefer in order: an existing helper in this codebase > the standard library > a native platform feature > an already-installed dependency > an established, well-maintained library > only then the minimum new code. Before concluding a step doesn't apply, verify with `find-docs` what the library or platform can actually do — never assume from memory that it lacks the capability.
 - Don't improve adjacent code, comments, or formatting, fix a pre-existing bug, or refactor what isn't broken unless the requested behavior cannot work without it: report those as follow-ups instead. Remove imports, variables, and code paths that your change made unused or obsolete, and correct docs, help text, and comments it made false, but leave pre-existing dead code alone unless the user asks.
+  - A loose end your change itself creates, such as a value that now has two shapes depending on where it came from, is part of the change: fix it in the same diff. Follow-ups are for what was there before, or what needs its own design or measurement.
+  - When you correct a statement, or add a member to a set that is listed in several places (a table, a stage, a config key), search for the other copies of the statement and the other lists, tests included, and update them in the same change: a fix that reaches two of three copies leaves the third contradicting them.
 - Each change is purely behavioral or purely structural, never both: mixing the two makes changes harder to review, harder to revert, and easier to introduce subtle bugs.
 
 ### Surgical Changes
