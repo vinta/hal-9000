@@ -47,4 +47,6 @@
 ## Delegation and Git
 
 - For mechanical sweeps, verify one representative case before applying a deterministic tool to the rest. Delegate independent judgment calls when it saves time without sacrificing correctness. Give each writer distinct ownership and verify the combined result.
-- For `git commit`, delegate the entire workflow to the `committer` agent with the `commit` skill and the user's reason. Wait for verified commit hashes and final status. Handle all other Git operations directly, including those that create or rewrite commits.
+- Commit the requested change when you finish it. For every `git commit`, delegate the entire workflow to the `committer` agent with the `commit` skill. For grouping, give it one or two sentences describing the failure, false claim, or risk the change fixes. For an addition or a filled gap, describe only what it adds.
+  - Wait for verified commit hashes and final status. Check each commit message against its own diff. Reword an unpushed commit if its message claims a change the diff lacks. Report the review only when a commit needs fixing.
+- Handle all other Git operations directly, including those that create or rewrite commits.
