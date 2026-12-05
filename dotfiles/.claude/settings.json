@@ -173,7 +173,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "fable",
+  "model": "opus",
   "skillOverrides": {
     "init": "off",
     "fewer-permission-prompts": "off",
