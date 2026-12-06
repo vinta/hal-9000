@@ -16,6 +16,7 @@ FOOTER = "Co-Authored-By: Claude <noreply@anthropic.com>"
         f"fix: drop stale manifest entry\n\nThe manifest listed a deleted skill.\n\n{FOOTER}",
         f"docs: tighten Codex instructions\n\n{FOOTER}",
         "build: bump ruff to 0.17.4",
+        "chore: disable unused plugin",
         "refactor: " + "x" * 62,
     ],
 )
