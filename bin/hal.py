@@ -535,6 +535,7 @@ class HAL9000:
         self._copy_entries(self.dotfiles.data["backups"])
 
         if namespace.prune:
+            print()
             self._prune(yes=namespace.yes)
 
     def restore(self, namespace: argparse.Namespace) -> None:  # noqa: ARG002 unused-method-argument
