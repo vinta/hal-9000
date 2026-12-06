@@ -52,6 +52,9 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
+".agents/**" = [
+    "I002", # only shipped code needs the 3.9-safe annotations import
+]
 ".claude/**" = [
     "I002", # only shipped code needs the 3.9-safe annotations import
 ]
