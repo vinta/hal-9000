@@ -14,3 +14,12 @@ repos:
     rev: v1.9.0
     hooks:
       - id: betterleaks-system
+
+  - repo: local
+    hooks:
+      - id: run-python-test
+        name: run-python-test
+        entry: make test-python
+        language: unsupported
+        pass_filenames: false
+        files: ^(\.claude|\.claude-plugin|\.github|bin|dotfiles|playbooks|plugins|scripts|skills|tests)/|^(pyproject\.toml|uv\.lock)$

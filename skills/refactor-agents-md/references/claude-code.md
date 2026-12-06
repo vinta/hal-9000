@@ -1,13 +1,5 @@
 # Claude Code
 
-## Which files load
-
-- `~/.claude/CLAUDE.md` loads in every session in every project, and the files in `~/.claude/rules/` apply to every project.
-- A project's file is `./CLAUDE.md` or `./.claude/CLAUDE.md`, and `CLAUDE.local.md` is appended after it in the same directory.
-- Files in the working directory and every directory above it load at launch. A subdirectory's file loads once you read, write, or edit a file in that subdirectory.
-- `AGENTS.md` loads only when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` is in the working directory or above it, unless the Project instructions setting is `claude-md-and-agents-md`, which loads both, or a `CLAUDE.md` imports it with `@AGENTS.md`.
-- A rules file in `.claude/rules/` or `~/.claude/rules/` without `paths:` loads at launch; one with `paths:` loads when you read, write, or edit a matching file.
-
 ## Guides
 
 Each URL below ends in `.md`, which returns the page as raw Markdown: download it and read it whole. Resolve each Claude reader to its full model ID from the model list in your system prompt, then fetch:

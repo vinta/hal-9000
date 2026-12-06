@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[2] / ".claude/skills/publish-plugins/scripts/check_skill_descriptions_sync.py"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = REPO_ROOT / ".agents/skills/publish-plugins/scripts/check_skill_descriptions_sync.py"
 DESCRIPTION = 'Answers "what\'s different?" quickly'
 
 
@@ -68,3 +69,7 @@ def test_description_in_other_section_does_not_satisfy_interface(check, repo):
     problems = check(repo)
 
     assert any("skills/difference/agents/openai.yaml" in problem and "short_description" in problem for problem in problems)
+
+
+def test_repo_descriptions_match(check):
+    assert check(REPO_ROOT) == []

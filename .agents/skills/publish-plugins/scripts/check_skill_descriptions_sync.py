@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Check that skill UI descriptions match both README skill lists."""
 
-from __future__ import annotations
-
 import json
 import re
 import sys

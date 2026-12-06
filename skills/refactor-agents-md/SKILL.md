@@ -1,7 +1,7 @@
 ---
 name: refactor-agents-md
 description: Use when about to refactor or refine a user-level or project-level CLAUDE.md or AGENTS.md, from a full restructure down to a one-line wording fix; a change that looks too small to need this skill is not an exemption
-argument-hint: [user | project | path/to/CLAUDE.md or AGENTS.md]
+argument-hint: "[user | project | path/to/CLAUDE.md or AGENTS.md]"
 allowed-tools:
   - WebFetch(domain:platform.claude.com)
   - WebFetch(domain:code.claude.com)
@@ -26,13 +26,13 @@ The file serves every agent and model that reads it, not only this session's. Th
 
 Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when available.
 
-1. **Pick the target and its readers.** If the invocation names a file, use it. Otherwise discover candidate files using the reader platforms' loading rules in the references below, and ask only if the target remains ambiguous. Resolve the readers from the invocation and context; ask only when uncertain. Read one reference per reader platform, both when both read the file:
-   - **Claude models:** [references/claude-code.md](references/claude-code.md) for which files load and when, its guides, its system-prompt probe, and its demote destinations.
-   - **GPT models:** [references/codex.md](references/codex.md) for which files load and when, its guides, and its demote destinations.
+1. **Pick the target and its readers.** If the invocation names a file, use it. Otherwise discover candidate files using the reader platforms' loading rules (https://code.claude.com/docs/en/memory.md for Claude models, https://learn.chatgpt.com/docs/agent-configuration/agents-md for GPT models), and ask only if the target remains ambiguous. Resolve the readers from the invocation and context; ask only when uncertain. Read one reference per reader platform, both when both read the file:
+   - **Claude models:** [references/claude-code.md](references/claude-code.md) for its guides, its system-prompt probe, and its demote destinations.
+   - **GPT models:** [references/codex.md](references/codex.md) for its guides and its demote destinations.
 
    For a targeted change, the verdicts below cover only the lines it adds or touches: the rest of the file stays as it is, and anything noticed there is a follow-up.
 
-2. **Fetch the guides.** Follow each loaded reference's guide-fetching instructions, for a one-line change too: a verdict without the guides rests on memory. Read each page's full text, not a fetch tool's summary of it: a summary misquotes long pages and misses parts of them. Reuse current guidance already fetched in this conversation. Done when each page a reference lists has been fetched for each reader in this session.
+2. **Fetch the guides.** Follow each loaded reference's guide-fetching instructions, for a one-line change too: a verdict without the guides rests on memory. Read each page's full text, not a fetch tool's summary of it: a summary misquotes long pages and misses parts of them. Reuse current guidance already fetched in this conversation. Done when each page a reference lists has been fetched for each reader in this session, or its fetch failed and you told the user which page the verdicts lack.
 
 3. **Audit.** Read the file and give every instruction in scope exactly one verdict, judged against the target's bar below. Done when no instruction in scope lacks one.
    - **contradiction**: conflicts with another instruction or a reader's requirements such that both cannot be satisfied. Record both sides.

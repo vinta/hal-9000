@@ -23,6 +23,7 @@
     --path-update false
     --command-completion false
     --additional-components gke-gcloud-auth-plugin
+  register: gcp_install
   args:
     creates: "{{ ansible_facts['env']['HOME'] }}/.config/gcloud/virtenv"
 
@@ -40,6 +41,7 @@
     CLOUDSDK_PYTHON: "{{ ansible_facts['env']['HOME'] }}/.config/gcloud/virtenv/bin/python"
   register: gcp_command_result
   changed_when: "'All components are up to date' not in gcp_command_result.stderr"
+  when: not gcp_install.changed
 
 - name: Ensure GCP environment is sourced in .zshrc
   lineinfile:

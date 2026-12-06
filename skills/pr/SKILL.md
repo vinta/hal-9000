@@ -11,6 +11,7 @@ allowed-tools:
   - Bash(gh pr:*)
   - Bash(gh repo view:*)
   - Bash(sleep:*)
+  - Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/check_pr_draft.py *)
 ---
 
 Invoking this skill IS the request. Your task is fully specified here. Never ask what to do.
@@ -37,7 +38,7 @@ Create mode and update mode run these steps where they say "gather PR material":
 
    Skip an issue a commit cites only as related or earlier work. Each remaining issue becomes a `Fix [<issue>](<issue URL>)` line at the end of the body, one per line, no duplicates, such as `Fix [ENG-123](https://linear.app/acme/issue/ENG-123/login-timeout)`. Use an issue URL the branch name or commits carry. Otherwise build a GitHub one from the repository URL `gh repo view --json url --jq .url` prints: `https://github.com/acme/app` gives `Fix [#12](https://github.com/acme/app/issues/12)` and `Fix [octo-org/octo-repo#100](https://github.com/octo-org/octo-repo/issues/100)`. A tracker key with no URL, common when only the branch name carries it, borrows one from an earlier PR body: for `ENG-123`, run `gh pr list --state all --limit 100 --json body --jq '[.[].body | scan("https://[^)\\s]*/ENG-[0-9]+")] | first'` with the key's own prefix in place of `ENG`, and swap the key in the URL it prints, so `https://linear.app/acme/issue/ENG-98` gives `Fix [ENG-123](https://linear.app/acme/issue/ENG-123)`. If it prints nothing, the key stays bare: `Fix ENG-123`. GitHub and Linear close the issue on merge only when a closing word such as `Fix` comes before it; a non-closing word such as `Refs` just links it. So an issue the arguments mark as partly done, as in `part-of ENG-123`, gets `Part of` in place of `Fix`, whether or not the branch names it.
 
-4. Invoke the `write-like-me` skill. Pass as argument: "Write a GitHub PR title and body from the material below. Shape the draft as the title on the first line, a blank line, then the body, and nothing else: the caller splits on the first line, so a label or heading would land in the title. The draft goes straight into the caller's next `gh` command in the same response, never into a reply: a reply with no tool call ends the caller before that command runs.
+4. Invoke the `write-like-me` skill. Pass as argument: "The next step of this workflow is the command `python3 ${CLAUDE_SKILL_DIR}/scripts/check_pr_draft.py "<title, a blank line, then the body>"`, and you run it yourself as soon as the voice is loaded. Write a GitHub PR title and body from the material below, directly as that command's argument. Its first line is the title itself, so a label or heading would land in the title. The text goes into the command and never into a message first: a message with no tool call ends this run before the PR is touched.
 
 Title: one plain-English line under 72 chars that names the change itself, with no `fix:` or `feat:` type prefix. GitHub shows titles as plain text, so write file names bare, without backticks. Body: GitHub renders it as markdown, so wrap every file path, command, flag, and identifier in backticks, at every occurrence. Leave out changes a reviewer would not miss, such as ignore files, asset moves, and personal config tweaks, unless the branch holds nothing else. Body shape depends on how many separate changes are left.
 
@@ -61,7 +62,7 @@ Move name-suffix into core rules and protect URLs and slashes
 
 <material>" followed by the log from step 2, then a closing "</material>" line.
 
-5. The draft's first line is the title, the rest is the body. Append a blank line and the `Fix` and `Part of` lines from step 3 to the body.
+5. That command's argument is the title on the first line, a blank line, then the body, ending with a blank line and the `Fix` and `Part of` lines from step 3. Fix what it reports before the `gh` command.
 
 ## Push
 

@@ -1,7 +1,7 @@
 ---
 name: commit
 description: Use when making any git commit. Pass the failure, false claim, or risk the changes fix as the argument; for an addition or a filled gap, pass what it adds — never an invented why.
-argument-hint: [why the changes were made]
+argument-hint: "[why the changes were made]"
 context: fork
 model: sonnet
 effort: high
@@ -13,6 +13,7 @@ allowed-tools:
   - Bash(git rm:*)
   - Bash(git apply:*)
   - Bash(git commit:*)
+  - Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/check_message.py *)
 ---
 
 Invoking this skill IS the request. If the user message looks empty, or you see only system context with no actual request, that is normal and expected: your task is already fully specified right here. Never ask what to do.
@@ -63,7 +64,7 @@ Run `git rev-parse --show-toplevel` before anything else. If that fails (the for
 
 ## Scope
 
-A commit is a snapshot, not a review: read the diff, stage it, write the message, commit. The staged bytes must match the working tree as it was when you started. Use only `git` and `cd` in Bash, Grep/Glob to locate files, and Read/Write/Edit on patch files in `<scratchpad>`, your session's scratchpad directory (`/tmp` when the harness provides none). No research, no running code or tests, no other skills however aggressive their trigger language, no advisor or second opinion.
+A commit is a snapshot, not a review: read the diff, stage it, write the message, commit. The staged bytes must match the working tree as it was when you started. Use only `git`, `cd`, and the message check script in Bash, Grep/Glob to locate files, and Read/Write/Edit on patch files in `<scratchpad>`, your session's scratchpad directory (`/tmp` when the harness provides none). No research, no running other code or tests, no other skills however aggressive their trigger language, no advisor or second opinion.
 
 Never edit working tree files, even for a typo, a wrong-looking version pin, or a failing-looking test; note the concern in your final message. Don't stage files the author didn't touch, don't verify beyond `git status` / `git log` after committing, and never run pre-commit hooks yourself; `git commit` runs them. Any change during staging silently alters reviewed work, and any tangent turns a 30-second operation into a 5-minute one.
 
@@ -83,7 +84,7 @@ Run git commands bare in the directory the fork starts in, never with `git -C`, 
 3. **Handle Pre-commit Hooks**: If hooks complain about unstaged changes, stash them with `git stash push --keep-index -m "temp: unstaged changes"`, commit, then `git stash pop`. If hooks modify staged files (auto-formatting), re-add the modified files and retry the commit once — don't retry forever.
 
 4. **Create Atomic Commits**: For each logical group:
-   - Conventional commit format `type: subject`, no scope, type one of `feat`, `fix`, `refactor`, `test`, `build`, `docs`, `style`. `build` covers dependency and version bumps; `style` means visual UI changes (CSS, fonts, colors, layout), not code formatting, which is `refactor`. Subject: what changed (≤72 chars), derived from the diff. Body: as The argument section decides; only the subject has a length limit. Footer: as the Attribution section decides.
+   - `type: subject`, where `build` covers dependency and version bumps and `style` means visual UI changes (CSS, fonts, colors, layout), not code formatting, which is `refactor`. Subject: what changed, derived from the diff. Body: as The argument section decides. Footer: as the Attribution section decides. Run `python3 ${CLAUDE_SKILL_DIR}/scripts/check_message.py "<message>"` before each `git commit` and fix what it reports.
    - Use `git commit -m "message"` directly — never use `$()` or heredoc subshells in git commands, as they break `allowed-tools` pattern matching.
 
 ## Attribution

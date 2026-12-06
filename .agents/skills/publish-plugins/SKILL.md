@@ -12,17 +12,7 @@ metadata:
 
 Prepare the repo's plugins for release: work out which ones changed, bump their versions, and check the manifests still describe what is on disk.
 
-Each plugin owns its version in its own `.claude-plugin/plugin.json`, and the repo-root `.claude-plugin/marketplace.json` carries no `version` fields:
-
-| Plugin                        | Manifest                                                         |
-| ----------------------------- | ---------------------------------------------------------------- |
-| `hal-skills`                  | `skills/.claude-plugin/plugin.json`                              |
-| `hal-output-styles`           | `plugins/hal-output-styles/.claude-plugin/plugin.json`           |
-| `hal-grammar-check`           | `plugins/hal-grammar-check/.claude-plugin/plugin.json`           |
-| `hal-session-auto-rename`     | `plugins/hal-session-auto-rename/.claude-plugin/plugin.json`     |
-| `hal-shell-mode-auto-suggest` | `plugins/hal-shell-mode-auto-suggest/.claude-plugin/plugin.json` |
-| `hal-subagent-rows`           | `plugins/hal-subagent-rows/.claude-plugin/plugin.json`           |
-| `hal-voice`                   | `plugins/hal-voice/.claude-plugin/plugin.json`                   |
+Each plugin owns its version in its own `.claude-plugin/plugin.json`, and the repo-root `.claude-plugin/marketplace.json` carries no `version` fields.
 
 ## 1. Find the changed plugins
 
@@ -55,39 +45,26 @@ Commit a bump made on its own through the `commit` skill with no argument: its s
 ## 4. Check the manifests are in sync
 
 ```bash
-python3 .claude/skills/publish-plugins/scripts/check_manifest_sync.py
+python3 .agents/skills/publish-plugins/scripts/check_manifest_sync.py
 ```
 
-Every plugin is described twice on purpose: once in its own `.claude-plugin/plugin.json` and once as an entry in `.claude-plugin/marketplace.json`. For each plugin the script checks that
-
-- both describe the same fields with the same values, apart from `version` and the directory listing fields `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl` (plugin.json only) and `source`, `category`, `tags`, `strict`, `defaultEnabled` (marketplace entry only — Claude Code ignores them in a plugin.json).
-- every component path either manifest declares exists on disk.
-- every skill directory in a plugin's root appears in both skill lists.
-
-It exits non-zero naming each problem. Fix the manifests it names, then run it again.
+`make test-python` runs this check too (`tests/skills/test_manifest_sync.py`). It also fails when `plugin.json`, `README.md`, or a plugin's own `README.md` lists skills in another order than the marketplace entry. Fix the files it names, then run it again.
 
 ## 5. Check the skill descriptions are in sync
 
 ```bash
-python3 .claude/skills/publish-plugins/scripts/check_skill_descriptions_sync.py
+python3 .agents/skills/publish-plugins/scripts/check_skill_descriptions_sync.py
 ```
 
-For every skill under `skills/`, check that `interface.short_description` in `agents/openai.yaml` matches its description in both `README.md` and `skills/README.md` exactly. Treat the README descriptions as the source of truth. Keep descriptions as single-line double-quoted strings. Fix missing entries or mismatches, then rerun until the check passes.
+`make test-python` also runs this check. Treat the README descriptions as the source of truth. Keep descriptions as single-line double-quoted strings. Fix missing entries or mismatches, then rerun until the check passes.
 
 ## 6. Validate
 
 ```bash
-claude plugin validate --strict .
-claude plugin validate --strict ./skills
-claude plugin validate --strict ./plugins/hal-output-styles
-claude plugin validate --strict ./plugins/hal-grammar-check
-claude plugin validate --strict ./plugins/hal-session-auto-rename
-claude plugin validate --strict ./plugins/hal-shell-mode-auto-suggest
-claude plugin validate --strict ./plugins/hal-subagent-rows
-claude plugin validate --strict ./plugins/hal-voice
+make lint-claude-code-mods
 ```
 
-The first call validates the marketplace manifest; the rest validate each plugin manifest. `--strict` fails on warnings too, such as a type error in a mod's TypeScript hooks module or its tests.
+`--strict` fails on warnings too, such as a type error in a mod's TypeScript hooks module or its tests.
 
 ## 7. Run the mod tests
 

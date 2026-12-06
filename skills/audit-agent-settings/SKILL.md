@@ -26,16 +26,16 @@ Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when avail
 
 Use targets already specified by the user. Otherwise, offer the existing targets with this session's platform first: Claude Code settings, Codex config, or both. Read one reference per target:
 
-- [references/claude-code.md](references/claude-code.md) for Claude Code's docs mirrors, settings scopes, validator, dead-key probe, and gotchas.
-- [references/codex.md](references/codex.md) for the same on Codex.
+- [references/claude-code.md](references/claude-code.md) for Claude Code's docs mirrors, settings scopes, validator, dead-key probe, and leave-alone example.
+- [references/codex.md](references/codex.md) for the same on Codex, plus its gotchas.
 
 Done when every target has its reference loaded.
 
 ## 2. Fetch ground truth
 
-Curl each raw markdown mirror the reference lists into `<scratchpad>`. `<scratchpad>` is your session's scratchpad directory, or `/tmp` when the harness provides none. `-f` makes a missing page a failed command instead of a silently saved 404 body. These files are the only acceptable source for the scan; the reference's installed-CLI probes verify behavior, they do not replace the files.
+Curl each raw markdown mirror the reference lists into `<scratchpad>`. `<scratchpad>` is your session's scratchpad directory, or `/tmp` when the harness provides none. These files are the only acceptable source for the scan; the reference's installed-CLI probes verify behavior, they do not replace the files.
 
-Follow the reference's notes on how keys and variables are laid out in those files, and grep them for the full lists. Read the full entry of every key the user sets, since the entries carry the defaults, deprecations, and precedence the index omits.
+Follow the reference's notes on how keys and variables are laid out in those files, and grep them for the full lists.
 
 ## 3. Collect the user's real config
 
@@ -49,7 +49,7 @@ Done when you hold one list of every key and env var the user sets, plus a short
 
 Two passes, both exhaustive:
 
-- **Validate (set → docs).** Check every user key against the fetched files. Treat absent, removed, deprecated, or no-effect keys as candidates for the reference's dead-key probe; confirm their installed behavior before proposing removal or migration. Named a live legacy alias → propose the migration. Default or semantics changed → flag it. No key skipped.
+- **Validate (set → docs).** Check every user key against its full entry in the fetched files, since the entries carry the defaults, deprecations, and precedence the index omits. Treat absent, removed, deprecated, or no-effect keys as candidates for the reference's dead-key probe; confirm their installed behavior before proposing removal or migration. Named a live legacy alias → propose the migration. Default or semantics changed → flag it. No key skipped.
 - **Discover (docs → unset).** Walk every documented key and variable once, applying the reference's scope restrictions and skipping administrator-only settings unless the user manages that scope. Keep a candidate only when a specific user fact argues for it, and name that fact in the item.
 
 ## 5. Report

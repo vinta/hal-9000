@@ -1,7 +1,7 @@
 ---
 name: refactor-skill
 description: Use when about to refactor or refine an existing skill, its SKILL.md or sibling files, from a full restructure down to a one-line wording fix; a change that looks too small to need this skill is not an exemption. Not for creating a skill from scratch
-argument-hint: [skill name | path/to/SKILL.md]
+argument-hint: "[skill name | path/to/SKILL.md]"
 allowed-tools:
   - WebFetch(domain:platform.claude.com)
   - WebFetch(domain:code.claude.com)
@@ -24,7 +24,7 @@ Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when avail
      - **A Claude model**: [references/claude-code.md](references/claude-code.md).
      - **A GPT model**: [references/codex.md](references/codex.md).
 
-3. **Audit.** Give every frontmatter key, body instruction, and sibling file in scope exactly one verdict, judged against its bar below. Done when nothing in scope lacks a verdict.
+3. **Audit.** Give exactly one verdict to everything in scope: each frontmatter key, each body instruction, each sibling file, and each instruction inside a sibling file the model reads. Judge each against its bar below. Done when nothing in scope lacks a verdict.
    - **contradiction**: conflicts with another instruction, or the frontmatter promises what the body does not deliver, such as a `context: fork` skill whose body assumes conversation history. Record both sides.
    - **delete**: fails the no-op test, meaning the model the skill targets would behave the same without it, or the fetched pages say to remove it because it was written for an earlier model's habits. Judge defaults against those pages, not memory. Covers explanations of what the model already knows, emphasis that carries no instruction, and sibling files neither `SKILL.md` nor the harness reaches.
    - **demote**: real content that only some runs of the skill reach. Destinations: a file under `references/` linked from `SKILL.md`, one level deep; a script under `scripts/` when the steps are deterministic; a separate skill only when it needs its own trigger or another skill must reach it. Name the destination.
@@ -35,7 +35,7 @@ Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when avail
    - **Frontmatter** (each key a decision, judged before the body): `disable-model-invocation: true` when only the user ever names the skill; omitted when the agent must reach the skill on its own, or another skill or a `CLAUDE.md` line invokes it. `user-invocable: false` when the human never runs it by hand. `context: fork` when the arguments fully specify the work and the body needs no conversation history. `model` and `effort` only when a run at the inherited value failed on the model the skill now runs on, since a level tuned on an earlier model does not carry over, and `model` only on a `context: fork` skill or one that owns the whole turn. `argument-hint` present when the skill takes arguments, absent when it does not.
    - **Description** (loaded into every session): every word does triggering work. Leads with when to use, names each distinct trigger once, marks the near miss it must not fire on. A user-invoked skill gets a one-line human-facing summary with no trigger list.
    - **Body** (in context from invocation to session end): actions, constraints, completion criteria, or reference every path through the skill needs. Require a fixed order only where correctness depends on it; route conditional workflows to supporting files. Written as standing instructions, since the body is never re-read.
-   - **Sibling files** (loaded only when reached): each has a pointer in `SKILL.md` stating what it is and when to read it, or for a script, when to run it. A file with no pointer is unreachable, unless the harness reads it itself, as Codex reads `agents/openai.yaml`.
+   - **Sibling files** (loaded only when reached): each has a pointer in `SKILL.md` stating what it is and when to read it, or for a script, when to run it. A file with no pointer is unreachable, unless the harness reads it itself, as Codex reads `agents/openai.yaml`. Inside a file the model reads, each instruction meets the body's bar for the runs that reach the file: the pointer shows the file is reachable, not that every line in it is needed.
 
 4. **Get decisions.** Reuse changes and verdicts the user already authorized. Resolve contradictions from instruction priority and explicit user intent where possible; for each unresolved one, ask with `AskUserQuestion` or `request_user_input`, each conflicting version an option. Present any remaining delete and demote proposals and collect sign-off; rewrites need none unless the user asked to review them first. Leave unapproved proposals untouched.
 
