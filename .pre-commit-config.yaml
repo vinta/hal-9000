@@ -17,9 +17,8 @@ repos:
 
   - repo: local
     hooks:
-      # CI runs these on PRs, but an agent can commit without opening one; the filter covers every path the tests read
-      - id: pytest
-        name: pytest
+      - id: run-python-test
+        name: run-python-test
         entry: make test-python
         language: unsupported
         pass_filenames: false
