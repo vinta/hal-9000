@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Check that every plugin's marketplace entry and its own plugin.json agree, and that both describe what is on disk."""
 
-from __future__ import annotations
-
 import json
 import sys
 from pathlib import Path
