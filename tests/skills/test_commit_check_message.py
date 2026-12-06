@@ -17,6 +17,9 @@ FOOTER = "Co-Authored-By: Claude <noreply@anthropic.com>"
         f"docs: tighten Codex instructions\n\n{FOOTER}",
         "build: bump ruff to 0.17.4",
         "chore: disable unused plugin",
+        "ci: pin the macOS runner",
+        "perf: cache the lookup",
+        "revert: use rsync for backups",
         "refactor: " + "x" * 62,
     ],
 )
@@ -27,7 +30,7 @@ def test_valid_messages_pass(message):
 @pytest.mark.parametrize(
     ("message", "expected"),
     [
-        ("perf: cache the lookup", "subject must start with"),
+        ("config: raise the timeout", "subject must start with"),
         ("fix(hal): handle missing config", "subject must start with"),
         ("Fix the thing", "subject must start with"),
         ("refactor: " + "x" * 63, "subject is 73 chars"),
@@ -43,7 +46,7 @@ def test_invalid_messages_report_the_problem(message, expected):
 
 def test_cli_exit_codes():
     good = subprocess.run([sys.executable, str(SCRIPT), "fix: x"], capture_output=True, text=True, check=False)  # noqa: S603 subprocess-without-shell-equals-true
-    bad = subprocess.run([sys.executable, str(SCRIPT), "perf: x"], capture_output=True, text=True, check=False)  # noqa: S603 subprocess-without-shell-equals-true
+    bad = subprocess.run([sys.executable, str(SCRIPT), "config: x"], capture_output=True, text=True, check=False)  # noqa: S603 subprocess-without-shell-equals-true
 
     assert (good.returncode, good.stdout) == (0, "\n")
     assert bad.returncode == 1
