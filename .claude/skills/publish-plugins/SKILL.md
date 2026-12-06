@@ -56,7 +56,7 @@ python3 .claude/skills/publish-plugins/scripts/check_manifest_sync.py
 python3 .claude/skills/publish-plugins/scripts/check_skill_descriptions_sync.py
 ```
 
-For every skill under `skills/`, check that `interface.short_description` in `agents/openai.yaml` matches its description in both `README.md` and `skills/README.md` exactly. Treat the README descriptions as the source of truth. Keep descriptions as single-line double-quoted strings. Fix missing entries or mismatches, then rerun until the check passes.
+`make test-python` also runs this check. Treat the README descriptions as the source of truth. Keep descriptions as single-line double-quoted strings. Fix missing entries or mismatches, then rerun until the check passes.
 
 ## 6. Validate
 
