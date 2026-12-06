@@ -11,5 +11,4 @@ paths:
 - **Deliberate deviations from upstream Ansible guidance — do not "fix" them**: `state: latest` for homebrew packages and `curl | sh` vendor install scripts are codified choices; `.ansible-lint` `skip_list` is the authority.
 - Every install task carries a comment with its upstream doc/repo URL directly above it; keep them current (the `upgrade-playbooks` skill repoints them).
 - **Adding a tool means updating CI too**: add the binary's `--version` call to the smoke-test step in `.github/workflows/bootstrap-macos.yml`.
-- **Never run the playbook for real** — it installs software on this machine; CI runs the full bootstrap.
-  - A dry-run via `cd playbooks && ansible-playbook site.yml --check --tags <role>` is fine.
+- Dry-run playbook changes with `cd playbooks && ansible-playbook site.yml --check --tags <role>`; a real run installs software on this machine.
