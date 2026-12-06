@@ -66,10 +66,11 @@ class TestDotfilesMutation:
 
 
 class TestValidatePath:
-    def test_valid_path_under_home(self, hal_instance):
-        home = str(Path.home())
-        path = Path(f"{home}/.zshrc")
-        hal_instance._validate_path(path)
+    def test_valid_path_under_home(self, hal_instance, tmp_path):
+        # A real ~/.zshrc may be a symlink into another checkout, which resolves outside both roots
+        home = tmp_path.resolve()
+        with patch("pathlib.Path.home", return_value=home):
+            hal_instance._validate_path(home / ".zshrc")
 
     def test_valid_path_under_repo_root(self, hal_instance, hal_module):
         path = Path(f"{hal_module.Settings.REPO_ROOT}/dotfiles/.zshrc")
@@ -89,9 +90,10 @@ class TestValidatePath:
         with pytest.raises(hal_module.PathNotAllowedError):
             hal_instance._expand_template("{{HOME}}/../../etc/crontab")
 
-    def test_normal_template_expansion(self, hal_instance):
-        result = hal_instance._expand_template("{{HOME}}/.zshrc")
-        assert result == Path.home() / ".zshrc"
+    def test_normal_template_expansion(self, hal_instance, tmp_path):
+        home = tmp_path.resolve()
+        with patch("pathlib.Path.home", return_value=home):
+            assert hal_instance._expand_template("{{HOME}}/.zshrc") == home / ".zshrc"
 
     def test_sibling_directory_sharing_home_prefix(self, hal_instance, hal_module, tmp_path):
         """A sibling whose name merely starts with the home directory's name is not under it.
