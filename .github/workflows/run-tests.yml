@@ -79,7 +79,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Validate plugins
-        run: make validate-claude-code-mods
+        run: make lint-claude-code-mods
 
       - name: Run mod tests
         run: make test-claude-code-mods

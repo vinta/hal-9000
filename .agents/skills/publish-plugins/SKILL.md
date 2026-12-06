@@ -61,7 +61,7 @@ python3 .agents/skills/publish-plugins/scripts/check_skill_descriptions_sync.py
 ## 6. Validate
 
 ```bash
-make validate-claude-code-mods
+make lint-claude-code-mods
 ```
 
 `--strict` fails on warnings too, such as a type error in a mod's TypeScript hooks module or its tests.
