@@ -46,13 +46,15 @@
         "difference",
         "compare",
         "pros-and-cons",
+        "blindspot",
+        "unknowns",
         "over-engineering",
         "yagni",
         "simplify",
         "best-practices",
         "research",
-        "blindspot",
-        "unknowns",
+        "sync",
+        "rebase",
         "write-like-me",
         "writing-voice",
         "technical-writing",
@@ -65,9 +67,7 @@
         "codex",
         "agents-md",
         "auto-memory",
-        "skill-md",
-        "sync",
-        "rebase"
+        "skill-md"
       ],
       "tags": [
         "git",
@@ -79,13 +79,15 @@
         "difference",
         "compare",
         "pros-and-cons",
+        "blindspot",
+        "unknowns",
         "over-engineering",
         "yagni",
         "simplify",
         "best-practices",
         "research",
-        "blindspot",
-        "unknowns",
+        "sync",
+        "rebase",
         "write-like-me",
         "writing-voice",
         "technical-writing",
@@ -96,9 +98,7 @@
         "claude-md",
         "agents-md",
         "auto-memory",
-        "skill-md",
-        "sync",
-        "rebase"
+        "skill-md"
       ]
     },
     {
