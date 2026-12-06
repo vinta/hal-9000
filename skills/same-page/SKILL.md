@@ -1,6 +1,6 @@
 ---
 name: same-page
-description: Restate the goals and the problem behind a request, one line per goal, so the user can catch a misread before work starts
+description: Make the agent restate your goals and the problem behind each, one line per goal, so you can catch a misread before work starts
 argument-hint: "[request]"
 disable-model-invocation: true
 ---
