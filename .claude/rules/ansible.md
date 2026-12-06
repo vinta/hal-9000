@@ -6,7 +6,7 @@ paths:
 
 # Ansible Playbooks
 
-- **Re-runs must succeed**: `hal update` re-runs the whole playbook regularly and CI fails on any failed task, so every task must be safe to repeat. Guard one-shot installers with `creates:` — re-running them re-downloads vendor scripts on every update, and some clobber state (the oh-my-zsh installer overwrites `~/.zshrc`). House style is an honest `changed_when:` that parses the tool's own already-up-to-date output (often on stderr, not stdout) so `hal update` output shows what actually changed, but a task reporting changed on every run is acceptable — there is no `changed=0` gate.
+- **Re-runs must succeed**: `hal update` re-runs the whole playbook regularly and CI fails on any failed task, so every task must be safe to repeat. House style is an honest `changed_when:` that parses the tool's own already-up-to-date output (often on stderr, not stdout) so `hal update` output shows what actually changed, but a task reporting changed on every run is acceptable — there is no `changed=0` gate.
 - **Install/upgrade pairs skip the double-run**: `register:` the install task and gate the upgrade task with `when: not <install>.changed`, so a fresh install isn't immediately "upgraded" again.
 - **Deliberate deviations from upstream Ansible guidance — do not "fix" them**: short module names (no FQCN), `state: latest` for homebrew packages, and `curl | sh` vendor install scripts are codified choices; `.ansible-lint` `skip_list` is the authority.
 - Every install task carries a comment with its upstream doc/repo URL directly above it; keep them current (the `upgrade-playbooks` skill repoints them).
