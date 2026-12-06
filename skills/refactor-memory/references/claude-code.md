@@ -8,7 +8,7 @@ Fetch the [auto memory guide](https://code.claude.com/docs/en/memory#auto-memory
 
 ## Index and links
 
-Each topic file should have exactly one index entry, and every index entry should point to an existing file. Headings and introductory text are not file entries. Check topic descriptions against their bodies and check that every `[[link]]` names a `name:` slug some memory carries, as the session's memory instructions define them; a filename is a broken link.
+Run `python3 ${CLAUDE_SKILL_DIR}/scripts/check_index.py <memory-dir>` before and after applying; it reports topic files without exactly one index entry, entries to missing files, and `[[links]]` that name no memory's `name:` slug. Check topic descriptions against their bodies.
 
 Past about twelve entries, group them under `##` headings by the subject a reader scans for. Move misplaced entries and fold headings with one or two entries into their nearest neighbor. Done when the index fits the load limits, each file has an entry, and no heading holds a stray.
 
@@ -24,4 +24,4 @@ For `CLAUDE.md` destinations, apply the keep bar from the `refactor-agents-md` s
 
 Use `AskUserQuestion` for contradictory claims and verdict selections, or plain text when unavailable. For multiple selections, use its multi-select support when available.
 
-Apply selected edits directly. Delete a topic file and its index entry together; repoint or remove incoming links. Re-read the affected files and verify that the index matches the directory and all selected verdicts landed.
+Apply selected edits directly. Delete a topic file and its index entry together; repoint or remove incoming links. Re-read the affected files, rerun the check script, and verify that all selected verdicts landed.

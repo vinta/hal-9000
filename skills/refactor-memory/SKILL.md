@@ -10,6 +10,7 @@ allowed-tools:
   - Edit(~/.claude/projects/*/memory/**)
   - Edit(~/.codex/memories/**)
   - Edit(~/.codex/AGENTS.md)
+  - Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/check_index.py *)
 ---
 
 # Overview
