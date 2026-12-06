@@ -8,7 +8,6 @@ Agentic skills sharpened by daily use:
 - [fuck-over-engineering](fuck-over-engineering/SKILL.md): Ranks what to cut in your codebase, deletes only what you pick
 - [best-practices](best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
 - [blindspot](blindspot/SKILL.md): Turns unknown unknowns into known unknowns, then lets you pick where to explore
-- [simple-english](simple-english/SKILL.md): Rewrites text in Global English: plain words, still native-sounding
 - [write-like-me](write-like-me/SKILL.md): Drafts or rewrites English prose in my own voice at native fluency
 - [audit-agent-settings](audit-agent-settings/SKILL.md): Audits your Claude Code or Codex settings against the latest docs
 - [refactor-agents-md](refactor-agents-md/SKILL.md): Refactors a CLAUDE.md or AGENTS.md so every line earns its always-loaded cost
