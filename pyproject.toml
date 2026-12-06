@@ -57,7 +57,14 @@ ignore = [
     "S101",    # assert is the standard for pytest
     "SLF001",  # testing private methods is intentional
     "PLR2004", # magic values are clear in test assertions
+    "I002",    # only shipped code needs the 3.9-safe annotations import
 ]
+".claude/**" = ["I002"]
+"scripts/**" = ["I002"]
+
+[tool.ruff.lint.isort]
+# Code under bin/, dotfiles/, plugins/, and skills/ runs on 3.9, where annotations must stay lazy
+required-imports = ["from __future__ import annotations"]
 
 [tool.ruff.format]
 docstring-code-format = true
