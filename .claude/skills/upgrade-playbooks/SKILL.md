@@ -61,17 +61,7 @@ When they differ, set the pin to brew's version. Never the reverse, and never to
 
 ## 5. Match CI's ansible-lint to uv.lock
 
-`.github/workflows/validate-playbooks.yml` runs the `ansible/ansible-lint` action, pinned to a commit SHA with its tag in a trailing comment. Upstream releases do not drive this pin either — `uv.lock` does, since it holds the ansible-lint `make lint` runs, and CI should lint with the same version.
-
-```bash
-grep -A1 '^name = "ansible-lint"' uv.lock
-```
-
-When that version differs from the action's tag comment, resolve the tag to its commit and repin `uses: ansible/ansible-lint@<sha> # v<version>`. Never the reverse: bumping `uv.lock` is not this skill's job.
-
-```bash
-gh api repos/ansible/ansible-lint/commits/v<version> --jq .sha
-```
+`uv run pytest tests/playbooks/test_ansible_lint_pin.py` fails when the `ansible/ansible-lint` action in `.github/workflows/validate-playbooks.yml` trails `uv.lock`; repin as its message says. Never bump `uv.lock` instead: that is not this skill's job.
 
 ## 6. Verify and commit
 
