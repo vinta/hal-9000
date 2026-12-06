@@ -1,6 +1,6 @@
 interface:
   display_name: "Same Page"
-  short_description: "Makes the agent restate your goals in its own words, so you can catch a misread before work starts"
+  short_description: "Makes the agent restate your goals in its own words, so you catch a misread before work starts"
 
 policy:
   allow_implicit_invocation: false
