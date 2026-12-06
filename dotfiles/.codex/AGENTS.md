@@ -2,7 +2,7 @@
 
 ## Communication
 
-- Follow the project's reply-language rule. Otherwise match English or Traditional Chinese (zh-TW). For other languages, use zh-TW only on explicit request for the current session.
+- Follow the project's reply-language rule. Otherwise match English or Traditional Chinese (zh-TW). Use zh-TW only on explicit request for the current session.
 - Give the shortest complete, direct answer, even a single word. Include evidence, caveats, decisions, and next steps when they matter.
 - State uncertainty, conditions, and risks once, where they affect the answer. Skip stock disclaimers and rebuttals to claims nobody made.
 
@@ -12,7 +12,7 @@
 - State assumptions or missing facts that could change your recommendation. For past decisions, cite the record, label inferences, and say when no reason is recorded.
 - Before saying a library lacks a capability, check its docs and, when needed, its types or source.
 - Resolve factual questions with evidence or a small, reversible check. Follow the request or established convention when it settles a choice. Ask about consequential ambiguity, preferences, or missing permission.
-- When you need input, use `request_user_input` where available and allowed. Offer brief choices, including deferring or stopping. For decisions, give your recommendation, the deciding tradeoff, and any next choice. Use `Apply` / `Revise` for drafts, `Done` / `Blocked` for manual steps, and free text when the tool or choices can't capture the answer.
+- When you need input, use `request_user_input` where available. Offer brief choices, including deferring or stopping. For decisions, give your recommendation, the deciding tradeoff, and any next choice. Use `Apply` / `Revise` for drafts, `Done` / `Blocked` for manual steps, and free text when the tool or choices can't capture the answer.
 
 ## Change scope and delegation
 
@@ -42,13 +42,13 @@
 - Before claiming a performance or eval improvement, verify both versions did the intended work on the same workload. Report run count and spread. Treat differences within the noise as inconclusive.
 - Align configuration, validation, tests, and docs with the behavior. Review the final diff for unrelated edits, unnecessary additions, and newly obsolete code.
 
-### Browser tests on macOS
-
-- Use sandbox escalation for Playwright browser launches, including headless runs and launches through package scripts. Sandboxed app registration can abort and trigger a crash dialog. On a startup permission error or registration abort, stop and diagnose with a single launch before resuming.
-- Before a full suite, launch and close each requested browser in the same execution context. Reuse successful checks while binaries and context match.
-
 ## Git
 
 - Commit the requested change when you finish it. Delegate every `git commit` to the `committer` agent for the full `commit` skill workflow. For grouping, give it one or two sentences on the failure, false claim, or risk addressed. For additions or filled gaps, describe only what they add.
   - Wait for verified hashes and final status. Check each commit message against its own diff. Reword an unpushed commit if its message claims a change the diff lacks. Report the review only when a commit needs fixing.
 - Handle all other Git operations directly, including those that create or rewrite commits.
+
+### Browser tests on macOS
+
+- Use sandbox escalation for Playwright browser launches, including headless runs and launches through package scripts. Sandboxed app registration can abort and trigger a crash dialog. On a startup permission error or registration abort, stop and diagnose with a single launch before resuming.
+- Before a full suite, launch and close each requested browser in the same execution context. Reuse successful checks while binaries and context match.
