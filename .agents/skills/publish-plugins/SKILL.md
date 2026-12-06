@@ -45,7 +45,7 @@ Commit a bump made on its own through the `commit` skill with no argument: its s
 ## 4. Check the manifests are in sync
 
 ```bash
-python3 .claude/skills/publish-plugins/scripts/check_manifest_sync.py
+python3 .agents/skills/publish-plugins/scripts/check_manifest_sync.py
 ```
 
 `make test-python` runs this check too (`tests/skills/test_manifest_sync.py`). Fix the manifests it names, then run it again.
@@ -53,7 +53,7 @@ python3 .claude/skills/publish-plugins/scripts/check_manifest_sync.py
 ## 5. Check the skill descriptions are in sync
 
 ```bash
-python3 .claude/skills/publish-plugins/scripts/check_skill_descriptions_sync.py
+python3 .agents/skills/publish-plugins/scripts/check_skill_descriptions_sync.py
 ```
 
 `make test-python` also runs this check. Treat the README descriptions as the source of truth. Keep descriptions as single-line double-quoted strings. Fix missing entries or mismatches, then rerun until the check passes.

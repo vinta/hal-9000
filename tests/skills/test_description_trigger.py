@@ -5,7 +5,7 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SHARED_SKILLS = sorted(REPO_ROOT.glob("skills/*/SKILL.md"))
-PROJECT_SKILLS = sorted(REPO_ROOT.glob(".claude/skills/*/SKILL.md"))
+PROJECT_SKILLS = sorted(REPO_ROOT.glob(".agents/skills/*/SKILL.md"))
 
 
 def frontmatter(path):
