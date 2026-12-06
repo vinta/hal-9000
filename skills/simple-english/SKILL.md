@@ -19,7 +19,7 @@ Write or rewrite the given text in Global English: the global-audience tier that
 
 ## Workflow
 
-1. **Load the rules.** Read [references/writing-rules.md](references/writing-rules.md) in full: sentence structure, word choice, the clarity helpers, tone, and the substitution table.
+1. **Load the rules.** Read [references/writing-rules.md](references/writing-rules.md) in full.
 
 2. **Collect the source.** Take the text from the conversation, or Read the files or sections the user pointed at. When the user wants new text drafted instead of existing text rewritten, collect the facts to state (from the conversation, code, or files) and treat them as the source for every later step. Done when you hold every passage to rewrite or every fact to state.
 
