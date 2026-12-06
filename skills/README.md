@@ -5,15 +5,15 @@ Agentic skills sharpened by daily use:
 - [commit](commit/SKILL.md): Splits your changes into atomic conventional commits, hunk by hunk if needed
 - [pr](pr/SKILL.md): Opens a PR, rewrites a PR, or waits for CI and merges it, in seconds on a cheap model
 - [difference](difference/SKILL.md): A shortcut to answer "what's the difference? pros and cons?" very quickly
+- [blindspot](blindspot/SKILL.md): Turns unknown unknowns into known unknowns, then lets you pick where to explore
 - [fuck-over-engineering](fuck-over-engineering/SKILL.md): Ranks what to cut in your codebase, deletes only what you pick
 - [best-practices](best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
-- [blindspot](blindspot/SKILL.md): Turns unknown unknowns into known unknowns, then lets you pick where to explore
+- [sync-local-repos](sync-local-repos/SKILL.md): Pulls every repo in your workspace, then rebases your branch onto the default branch
 - [write-like-me](write-like-me/SKILL.md): Drafts or rewrites English prose in my own voice at native fluency
 - [audit-agent-settings](audit-agent-settings/SKILL.md): Audits your Claude Code or Codex settings against the latest docs
 - [refactor-agents-md](refactor-agents-md/SKILL.md): Refactors a CLAUDE.md or AGENTS.md so every line earns its always-loaded cost
 - [refactor-memory](refactor-memory/SKILL.md): Prunes stale Claude Code and Codex memories, applies only what you pick
 - [refactor-skill](refactor-skill/SKILL.md): Refactors a skill by simplifying it instead of complicating it
-- [sync-local-repos](sync-local-repos/SKILL.md): Pulls every repo in your workspace, then rebases your branch onto the default branch
 
 ```bash
 # Claude Code

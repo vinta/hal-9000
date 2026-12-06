@@ -18,15 +18,15 @@
         "./commit",
         "./pr",
         "./difference",
+        "./blindspot",
         "./fuck-over-engineering",
         "./best-practices",
-        "./blindspot",
+        "./sync-local-repos",
         "./write-like-me",
         "./audit-agent-settings",
         "./refactor-agents-md",
         "./refactor-memory",
-        "./refactor-skill",
-        "./sync-local-repos"
+        "./refactor-skill"
       ],
       "author": {
         "name": "Vinta Chen",
