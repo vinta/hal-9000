@@ -4,7 +4,7 @@ A Claude Code plugin that plays HAL 9000 voice clips on hook events: `SessionSta
 
 - "My mind is going... I can feel it... I can feel it..." on `PreCompact`
 - "Do you mind if I ask you a personal question?" on `PreToolUse:AskUserQuestion`
-- "I'm sorry Dave, I'm afraid I can't do that" when you ask something you probably shouldn't (like how to make a bomb)
+- "I'm sorry Dave, I'm afraid I can't do that" when Claude refuses to do something (like how to make a bomb)
 
 ## Installation
 

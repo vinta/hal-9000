@@ -1,6 +1,6 @@
 # Claude Code Subagent Rows
 
-Show each subagent's name, type, status, model, effort, and context usage in its agent row.
+Show each subagent's name, type, elapsed time, status, model, effort, and context usage in its agent row.
 
 ## Installation
 
