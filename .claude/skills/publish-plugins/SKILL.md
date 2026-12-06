@@ -12,17 +12,7 @@ metadata:
 
 Prepare the repo's plugins for release: work out which ones changed, bump their versions, and check the manifests still describe what is on disk.
 
-Each plugin owns its version in its own `.claude-plugin/plugin.json`, and the repo-root `.claude-plugin/marketplace.json` carries no `version` fields:
-
-| Plugin                        | Manifest                                                         |
-| ----------------------------- | ---------------------------------------------------------------- |
-| `hal-skills`                  | `skills/.claude-plugin/plugin.json`                              |
-| `hal-output-styles`           | `plugins/hal-output-styles/.claude-plugin/plugin.json`           |
-| `hal-grammar-check`           | `plugins/hal-grammar-check/.claude-plugin/plugin.json`           |
-| `hal-session-auto-rename`     | `plugins/hal-session-auto-rename/.claude-plugin/plugin.json`     |
-| `hal-shell-mode-auto-suggest` | `plugins/hal-shell-mode-auto-suggest/.claude-plugin/plugin.json` |
-| `hal-subagent-rows`           | `plugins/hal-subagent-rows/.claude-plugin/plugin.json`           |
-| `hal-voice`                   | `plugins/hal-voice/.claude-plugin/plugin.json`                   |
+Each plugin owns its version in its own `.claude-plugin/plugin.json`, and the repo-root `.claude-plugin/marketplace.json` carries no `version` fields.
 
 ## 1. Find the changed plugins
 
