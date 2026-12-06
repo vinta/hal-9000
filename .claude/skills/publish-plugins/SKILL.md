@@ -61,17 +61,10 @@ python3 .claude/skills/publish-plugins/scripts/check_skill_descriptions_sync.py
 ## 6. Validate
 
 ```bash
-claude plugin validate --strict .
-claude plugin validate --strict ./skills
-claude plugin validate --strict ./plugins/hal-output-styles
-claude plugin validate --strict ./plugins/hal-grammar-check
-claude plugin validate --strict ./plugins/hal-session-auto-rename
-claude plugin validate --strict ./plugins/hal-shell-mode-auto-suggest
-claude plugin validate --strict ./plugins/hal-subagent-rows
-claude plugin validate --strict ./plugins/hal-voice
+make validate-claude-code-mods
 ```
 
-The first call validates the marketplace manifest; the rest validate each plugin manifest. `--strict` fails on warnings too, such as a type error in a mod's TypeScript hooks module or its tests.
+`--strict` fails on warnings too, such as a type error in a mod's TypeScript hooks module or its tests.
 
 ## 7. Run the mod tests
 
