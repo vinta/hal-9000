@@ -5,8 +5,8 @@ Agentic skills sharpened by daily use:
 - [commit](commit/SKILL.md): Splits your changes into atomic conventional commits, hunk by hunk if needed
 - [pr](pr/SKILL.md): Opens a PR, rewrites a PR, or waits for CI and merges it, in seconds on a cheap model
 - [difference](difference/SKILL.md): A shortcut to answer "what's the difference? pros and cons?" very quickly
-- [same-page](same-page/SKILL.md): Makes the agent restate your goals in its own words, so you can catch a misread before work starts
 - [blindspot](blindspot/SKILL.md): Turns unknown unknowns into known unknowns, then lets you pick where to explore
+- [same-page](same-page/SKILL.md): Makes the agent restate your goals in its own words, so you can catch a misread before work starts
 - [fuck-over-engineering](fuck-over-engineering/SKILL.md): Ranks what to cut in your codebase, deletes only what you pick
 - [best-practices](best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
 - [sync-local-repos](sync-local-repos/SKILL.md): Pulls every repo in your workspace, then rebases your branch onto the default branch
