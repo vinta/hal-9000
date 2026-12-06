@@ -3,7 +3,7 @@
     "ask": [
       "Bash(ansible-playbook *)",
       "Bash(hal update *)",
-      "Bash(*open-the-pod-bay-doors*)"
+      "Bash(open-the-pod-bay-doors *)"
     ]
   },
   "hooks": {
