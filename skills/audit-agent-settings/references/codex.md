@@ -26,21 +26,13 @@ Record `codex --version`, `codex --help`, and `codex doctor --help` before probi
 
 ## Config scopes
 
-Read the effective layers, not just `~/.codex/config.toml`. `$CODEX_HOME` defaults to `~/.codex`; resolve it before looking for files. Ordinary configuration precedence, highest first, is documented in [Config basics: Configuration precedence](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence):
+Read the effective layers, not just `~/.codex/config.toml`. `$CODEX_HOME` defaults to `~/.codex`; resolve it before looking for files. Ordinary configuration precedence, highest first, is documented in [Config basics: Configuration precedence](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence).
 
-1. Invocation flags and `-c` / `--config key=value` overrides, including aliases or wrappers that supply them.
-2. Trusted-project `.codex/config.toml` files from the project root through the working directory, with the nearest file winning.
-3. The selected `$CODEX_HOME/<name>.config.toml` profile file, supplied with `--profile <name>`.
-4. `$CODEX_HOME/config.toml`.
-5. Cloud-managed `config.toml` defaults delivered for the signed-in workspace.
-6. `/etc/codex/config.toml` on Unix, when present.
-7. Built-in defaults.
-
-Legacy managed defaults are a separate overlay: macOS `com.openai.codex:config_toml_base64` overrides `/etc/codex/managed_config.toml`, and these managed defaults override the ordinary base and CLI overrides at startup. They are not the lower-priority cloud defaults above. Read [Managed configuration: Managed defaults](https://learn.chatgpt.com/docs/enterprise/managed-configuration#managed-defaults-managed_configtoml) when these sources exist.
+Legacy managed defaults are a separate overlay: macOS `com.openai.codex:config_toml_base64` overrides `/etc/codex/managed_config.toml`, and these managed defaults override the ordinary base and CLI overrides at startup. They are not the lower-priority cloud-managed defaults in ordinary precedence. Read [Managed configuration: Managed defaults](https://learn.chatgpt.com/docs/enterprise/managed-configuration#managed-defaults-managed_configtoml) when these sources exist.
 
 Requirements constrain allowed values rather than supplying ordinary defaults. For local execution, their precedence is macOS `com.openai.codex:requirements_toml_base64`, then legacy managed fields reinterpreted as requirements, then cloud Agent Security requirements, then `/etc/codex/requirements.toml` on Unix. Composition is field-specific; rules and filesystem restrictions do not all follow scalar replacement. Read [Managed configuration: Locations and precedence](https://learn.chatgpt.com/docs/enterprise/managed-configuration#locations-and-precedence) and the reference's `requirements.toml` section. Inspect these sources when available, but propose administrator-only changes only when the user manages that scope. Do not infer a cloud or MDM policy's effective enforcement from a local file alone.
 
-Project layers cannot set `openai_base_url`, `chatgpt_base_url`, `apps_mcp_product_sku`, `model_provider`, `model_providers`, `notify`, `profile`, `profiles`, `experimental_realtime_ws_base_url`, or `otel`; Codex ignores them there and warns. Relative paths in project config resolve from its `.codex/` directory. Untrusted projects do not load project config, hooks, or rules. See [Advanced configuration: Project config files](https://learn.chatgpt.com/docs/config-file/config-advanced#project-config-files-codexconfigtoml).
+Relative paths in project config resolve from its `.codex/` directory. Untrusted projects do not load project config, hooks, or rules. See [Advanced configuration: Project config files](https://learn.chatgpt.com/docs/config-file/config-advanced#project-config-files-codexconfigtoml).
 
 Read workflow signals from the active user `AGENTS.override.md` or `AGENTS.md` under `$CODEX_HOME`, then project instruction files from the root through the working directory using the configured fallback names. Read referenced custom instruction files when configured. Read `.rules` files under `rules/` beside active config layers, including `$CODEX_HOME/rules/` and trusted project `.codex/rules/`. Inspect relevant summaries and entries under `$CODEX_HOME/memories/` as generated workflow context, not settings to rewrite. Fetch the Markdown twins for [Instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Rules](https://learn.chatgpt.com/docs/agent-configuration/rules), and [Local memory storage](https://learn.chatgpt.com/docs/customization/memories#local-memory-storage) for their loading rules.
 
