@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 import sys
 
-TYPES = ("feat", "fix", "refactor", "test", "build", "docs", "style")
+TYPES = ("build", "docs", "feat", "fix", "refactor", "style", "test")
 FOOTERS = (
     "Co-Authored-By: Claude <noreply@anthropic.com>",
     "Co-Authored-By: Codex <noreply@openai.com>",
