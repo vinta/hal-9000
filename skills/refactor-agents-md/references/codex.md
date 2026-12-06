@@ -1,12 +1,5 @@
 # Codex
 
-## Which files load
-
-- User-level: `$CODEX_HOME/AGENTS.override.md` if present, else `$CODEX_HOME/AGENTS.md`, with `~/.codex` as the default Codex home.
-- Project: from the project root down to the working directory, each directory contributes one file, the first of `AGENTS.override.md`, `AGENTS.md`, and the names in `project_doc_fallback_filenames`. Files closer to the working directory come later and override earlier ones.
-- Loading stops once the combined size reaches `project_doc_max_bytes`, 32 KiB by default.
-- `CLAUDE.md` loads only when `project_doc_fallback_filenames` lists it.
-
 ## Guides
 
 Reuse current guidance already fetched in the conversation; fetch missing sections needed for the audit. If a source is unavailable, disclose the gap and continue with available evidence.

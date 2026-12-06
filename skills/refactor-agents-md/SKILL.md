@@ -26,9 +26,9 @@ The file serves every agent and model that reads it, not only this session's. Th
 
 Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when available.
 
-1. **Pick the target and its readers.** If the invocation names a file, use it. Otherwise discover candidate files using the reader platforms' loading rules in the references below, and ask only if the target remains ambiguous. Resolve the readers from the invocation and context; ask only when uncertain. Read one reference per reader platform, both when both read the file:
-   - **Claude models:** [references/claude-code.md](references/claude-code.md) for which files load and when, its guides, its system-prompt probe, and its demote destinations.
-   - **GPT models:** [references/codex.md](references/codex.md) for which files load and when, its guides, and its demote destinations.
+1. **Pick the target and its readers.** If the invocation names a file, use it. Otherwise discover candidate files using the reader platforms' loading rules (https://code.claude.com/docs/en/memory.md for Claude models, https://learn.chatgpt.com/docs/agent-configuration/agents-md for GPT models), and ask only if the target remains ambiguous. Resolve the readers from the invocation and context; ask only when uncertain. Read one reference per reader platform, both when both read the file:
+   - **Claude models:** [references/claude-code.md](references/claude-code.md) for its guides, its system-prompt probe, and its demote destinations.
+   - **GPT models:** [references/codex.md](references/codex.md) for its guides and its demote destinations.
 
    For a targeted change, the verdicts below cover only the lines it adds or touches: the rest of the file stays as it is, and anything noticed there is a follow-up.
 
