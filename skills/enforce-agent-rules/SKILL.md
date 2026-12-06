@@ -28,9 +28,9 @@ Keep one file, `enforce-agent-rules-progress.md` at the repo root, as the only p
 1. **Inventory.** List every file in scope with its byte size and reach, and give every claim in it one class:
    - **restates**: says what code, types, or config already say.
    - **enforceable**: a machine can decide pass/fail. Its reach decides what it becomes: a lint rule, compiler check, typed API, or test; a script candidate; or a hook candidate.
-   - **judgment**: only a reader can decide. Stays as written.
+   - **judgment**: only a reader can decide, or the file is shipped and only a tool call shows the claim, so no check reaches it. Stays as written.
 
-   For each enforceable claim, run the check you would add over exactly the files its prose covers and record whether the convention holds today. One that already has violations goes in the report with them, never into a check that fails on day one. Done when the progress file holds every file's size and reach, every claim's class, and every enforceable claim's holds-today result.
+   For each enforceable claim a file in the repo shows, run the check you would add over exactly the files its prose covers and record whether the convention holds today. One that already has violations goes in the report with them, never into a check that fails on day one. A script or hook candidate's check reads an agent's output or tool calls, which no file in the repo holds: record `cannot check here` instead. Done when the progress file holds every file's size and reach, every claim's class, and every enforceable claim's holds-today result or `cannot check here`.
 
 2. **Checkpoint.** Before changing anything, ask the user once, in consecutive question calls with nothing else between them. Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex; with neither tool, print the questions as text and stop until the user answers. Ask one single-select question per proposed change, in file order, with these options:
    - enforceable claim: convert (add the check, cut the prose), cut only, skip
@@ -38,7 +38,7 @@ Keep one file, `enforce-agent-rules-progress.md` at the repo root, as the only p
    - hook candidate: add it and keep the prose, skip; where the check runs for every reader of the rule, also add it and cut the prose
    - restates claim: cut, skip
 
-   Each option that cuts or adds something shows, in its `preview` where the tool has one and printed before the question otherwise: the exact prose it cuts, a sketch of the check, script, or hook it adds with its failure message, the pointer line a script leaves behind, and whether the convention holds today.
+   Each option that cuts or adds something shows, in its `preview` where the tool has one and printed before the question otherwise: the exact prose it cuts, a sketch of the check, script, or hook it adds with its failure message, the pointer line a script leaves behind, and whether the convention holds today or `cannot check here`.
 
    Put every open decision in the same calls, each candidate answer an option: a file's reach, the runtime floor, the reason behind an exception the prose leaves unexplained, whether a hook asks or denies. A reason or a policy comes from the user, never from a guess. Done when every proposed change and open decision has the user's answer in the progress file.
 
