@@ -1,7 +1,7 @@
 ---
 name: commit
 description: Use when making any git commit. Pass the failure, false claim, or risk the changes fix as the argument; for an addition or a filled gap, pass what it adds — never an invented why.
-argument-hint: [why the changes were made]
+argument-hint: "[why the changes were made]"
 context: fork
 model: sonnet
 effort: high
