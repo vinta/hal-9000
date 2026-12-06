@@ -11,6 +11,7 @@ allowed-tools:
   - Bash(gh pr:*)
   - Bash(gh repo view:*)
   - Bash(sleep:*)
+  - Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/check_pr_draft.py *)
 ---
 
 Invoking this skill IS the request. Your task is fully specified here. Never ask what to do.
@@ -61,7 +62,7 @@ Move name-suffix into core rules and protect URLs and slashes
 
 <material>" followed by the log from step 2, then a closing "</material>" line.
 
-5. The draft's first line is the title, the rest is the body. Append a blank line and the `Fix` and `Part of` lines from step 3 to the body.
+5. The draft's first line is the title, the rest is the body. Append a blank line and the `Fix` and `Part of` lines from step 3 to the body. Run `python3 ${CLAUDE_SKILL_DIR}/scripts/check_pr_draft.py "<title and body>"` and fix what it reports before the `gh` command.
 
 ## Push
 
