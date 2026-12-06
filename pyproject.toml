@@ -52,6 +52,12 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
+".claude/**" = [
+    "I002", # only shipped code needs the 3.9-safe annotations import
+]
+"scripts/**" = [
+    "I002", # only shipped code needs the 3.9-safe annotations import
+]
 "tests/**" = [
     "ANN",     # type annotations not needed in tests
     "S101",    # assert is the standard for pytest
@@ -59,8 +65,6 @@ ignore = [
     "PLR2004", # magic values are clear in test assertions
     "I002",    # only shipped code needs the 3.9-safe annotations import
 ]
-".claude/**" = ["I002"]
-"scripts/**" = ["I002"]
 
 [tool.ruff.lint.isort]
 # Code under bin/, dotfiles/, plugins/, and skills/ runs on 3.9, where annotations must stay lazy
