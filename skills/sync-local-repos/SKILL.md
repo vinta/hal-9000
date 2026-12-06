@@ -22,12 +22,12 @@ Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when avail
    python3 ${CLAUDE_SKILL_DIR}/scripts/sync_local_repos.py "<folder>" "<working directory>"
    ```
 
-   It fast-forwards each main checkout's default branch (`pull --ff-only` when checked out, `fetch origin <def>:<def>` otherwise), then rebases the branch at the working directory onto `origin/<def>`. Done when it exits: 0 means every step succeeded, 1 means a `FAIL` repo line or a `STOP` line.
+   Done when it exits: 0 means every step succeeded, 1 means a `FAIL` repo line or a `STOP` line.
 
 3. Settle each `FAIL` and `STOP` line:
    - `FAIL` on a repo: report the git error; a checkout whose default branch diverged from origin needs the user's call.
-   - `STOP <upstream> has N commits <branch> lacks`: someone pushed work to the branch that this checkout does not have. Report the listed commits and ask the user before pulling them in. A remote that only holds the same commits rebased, or an older copy of them, does not stop the script: it adopts or rebases past them on its own.
-   - `STOP uncommitted changes`, `STOP merge commits`, `STOP conflict`: report the files or commits listed and ask the user how to proceed. A conflict was already aborted, so the branch is unchanged.
+   - `STOP <upstream> has N commits <branch> lacks`: someone pushed work to the branch that this checkout does not have. Report the listed commits and ask the user before pulling them in.
+   - `STOP uncommitted changes`, `STOP merge commits`, `STOP conflict`: report the files or commits listed and ask the user how to proceed.
 
 4. A rebased branch that was already pushed needs a force-push. Ask the user first, then push with a lease on the tip the remote holds, so a teammate's newer push makes it fail:
 
