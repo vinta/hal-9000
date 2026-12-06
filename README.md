@@ -48,6 +48,7 @@ Agentic skills sharpened by daily use:
 - [sync-local-repos](skills/sync-local-repos/SKILL.md): Pulls every repo in your workspace, then rebases your branch onto the default branch
 - [write-like-me](skills/write-like-me/SKILL.md): Drafts or rewrites English prose in my own voice at native fluency
 - [audit-agent-settings](skills/audit-agent-settings/SKILL.md): Audits your Claude Code or Codex settings against the latest docs
+- [enforce-agent-rules](skills/enforce-agent-rules/SKILL.md): Turns the agent rules a machine can check into tests, lints, hooks, and scripts
 - [refactor-agents-md](skills/refactor-agents-md/SKILL.md): Refactors a CLAUDE.md or AGENTS.md so every line earns its always-loaded cost
 - [refactor-memory](skills/refactor-memory/SKILL.md): Prunes stale Claude Code and Codex memories, applies only what you pick
 - [refactor-skill](skills/refactor-skill/SKILL.md): Refactors a skill by simplifying it instead of complicating it
