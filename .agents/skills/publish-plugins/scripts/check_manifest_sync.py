@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Check that every plugin's marketplace entry and its own plugin.json agree, and that both describe what is on disk."""
+"""Check that every plugin's marketplace entry and its own plugin.json agree, that both describe what is on disk, and that the READMEs list skills in their order."""
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -78,6 +79,29 @@ def check_skills_listed(entry: dict[str, Any], manifest: dict[str, Any], base: P
     return [f"{name}: {path} is missing from a skill list" for path in sorted(on_disk - (set(declared_paths(entry, "skills")) & set(declared_paths(manifest, "skills"))))]
 
 
+def readme_skill_order(readme: Path, base: Path) -> list[str]:
+    """Skills of the plugin at base that a README links as `- [name](.../SKILL.md)`, in the order listed."""
+    if not readme.exists():
+        return []
+
+    links = re.findall(r"^- \[[^\]]+\]\(([^)]+)/SKILL\.md\)", readme.read_text(), re.MULTILINE)
+    return [f"./{Path(link).name}" for link in links if (readme.parent / link).resolve().parent == base.resolve()]
+
+
+def check_skill_order(entry: dict[str, Any], manifest: dict[str, Any], base: Path) -> list[str]:
+    """plugin.json and every README that lists the plugin's skills keep the marketplace entry's order."""
+    expected = declared_paths(entry, "skills")
+    if not expected:
+        return []
+
+    name = entry["name"]
+    orders = {f"{name}'s plugin.json": declared_paths(manifest, "skills")}
+    for readme in (REPO_ROOT / "README.md", base / "README.md"):
+        orders[str(readme.relative_to(REPO_ROOT))] = readme_skill_order(readme, base)
+
+    return [f"{name}: {source} lists skills as {order}, the marketplace entry as {expected}" for source, order in orders.items() if order and order != expected]
+
+
 def main() -> int:
     entries = load(MARKETPLACE)["plugins"]
     problems = []
@@ -93,6 +117,7 @@ def main() -> int:
         problems += check_fields(entry, manifest, manifest_path.relative_to(REPO_ROOT))
         problems += check_paths_exist(entry, manifest, base)
         problems += check_skills_listed(entry, manifest, base)
+        problems += check_skill_order(entry, manifest, base)
 
     for problem in problems:
         print(problem)
@@ -100,7 +125,7 @@ def main() -> int:
     if problems:
         return 1
 
-    print(f"{len(entries)} plugins: marketplace entries and plugin manifests agree")
+    print(f"{len(entries)} plugins: marketplace entries, plugin manifests, and README skill lists agree")
     return 0
 
 

@@ -48,7 +48,7 @@ Commit a bump made on its own through the `commit` skill with no argument: its s
 python3 .agents/skills/publish-plugins/scripts/check_manifest_sync.py
 ```
 
-`make test-python` runs this check too (`tests/skills/test_manifest_sync.py`). Fix the manifests it names, then run it again.
+`make test-python` runs this check too (`tests/skills/test_manifest_sync.py`). It also fails when `plugin.json`, `README.md`, or a plugin's own `README.md` lists skills in another order than the marketplace entry. Fix the files it names, then run it again.
 
 ## 5. Check the skill descriptions are in sync
 
