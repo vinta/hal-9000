@@ -2,8 +2,6 @@
 
 ## Guides
 
-Reuse current guidance already fetched in the conversation; fetch missing sections needed for the audit. If a source is unavailable, disclose the gap and continue with available evidence.
-
 - For GPT behavior: https://developers.openai.com/api/docs/guides/latest-model. Always target the most capable GPT model identified by the current official guide and read its prompting best practices.
 - For refactoring criteria: find and fetch current official OpenAI guidance on refactoring skills and prompts for that model.
 - When moving guidance between files or resolving loading and precedence: https://learn.chatgpt.com/docs/agent-configuration/agents-md
