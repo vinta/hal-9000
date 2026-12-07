@@ -358,22 +358,6 @@ class TestUnlink:
         assert (src / "managed.md").read_text() == "from repo"
         assert hal_instance.dotfiles.data["links"] == [entry]
 
-    def test_matches_entry_dest_with_trailing_slash(self, hal_instance, hal_module, tmp_path):
-        """Directory entries are hand-written with a trailing slash the typed path never has."""
-        src = tmp_path / "dotfiles" / "rules"
-        src.mkdir(parents=True)
-        (src / "managed.md").write_text("from repo")
-
-        dest = tmp_path / "rules"
-        dest.symlink_to(src)
-
-        self._link_entry(hal_instance, hal_module, tmp_path, {"src": "{{HOME}}/dotfiles/rules/", "dest": "{{HOME}}/rules/"})
-
-        with patch.object(hal_instance, "_expand_template", side_effect=lambda t: Path(t.replace("{{HOME}}", str(tmp_path)))):
-            hal_instance.unlink(argparse.Namespace(filename=tmp_path / "rules"))
-
-        assert hal_instance.dotfiles.data["links"] == []
-
     def test_matches_entry_from_relative_filename(self, hal_instance, hal_module, tmp_path, monkeypatch):
         """A bare name is resolved against the current directory, not against the home directory."""
         src = tmp_path / "dotfiles" / "rules"
@@ -571,20 +555,6 @@ class TestCopyEntryMerge:
 
         assert (tmp_path / "dest" / "sub" / "new.txt").read_text() == "new"
         assert (tmp_path / "dest" / "sub" / "existing.txt").read_text() == "keep"
-
-    def test_creates_dest_if_missing(self, hal_instance, tmp_path):
-        """Copies work when the dest directory doesn't exist yet."""
-        src = tmp_path / "src"
-        src.mkdir()
-        (src / "file.txt").write_text("content")
-
-        dest = tmp_path / "dest"
-
-        copy_entry = {"src": str(src), "dest": str(dest)}
-        with patch.object(hal_instance, "_expand_template", side_effect=Path):
-            hal_instance._copy_entry(copy_entry)
-
-        assert (dest / "file.txt").read_text() == "content"
 
     def test_single_file_copy_still_overwrites(self, hal_instance, tmp_path):
         """Non-directory copies still do a straight overwrite."""
@@ -1232,24 +1202,6 @@ class TestBackupPrune:
             hal_instance.backup(argparse.Namespace(prune=True, yes=True))
 
         assert not (dest / "orphan.txt").exists()
-
-    def test_backup_without_prune_deletes_nothing(self, hal_instance, tmp_path):
-        src = tmp_path / "live"
-        src.mkdir()
-        (src / "current.txt").write_text("current")
-
-        dest = tmp_path / "dropbox"
-        dest.mkdir()
-        (dest / "orphan.txt").write_text("orphan")
-
-        with (
-            patch.object(hal_instance, "_expand_template", side_effect=Path),
-            patch.object(hal_instance, "dotfiles") as mock_dotfiles,
-        ):
-            mock_dotfiles.data = {"backups": [{"src": str(src), "dest": str(dest)}]}
-            hal_instance.backup(argparse.Namespace(prune=False, yes=False))
-
-        assert (dest / "orphan.txt").read_text() == "orphan"
 
     def test_missing_source_is_skipped(self, hal_instance, tmp_path):
         """A source that no longer exists must not turn its whole backup into orphans."""

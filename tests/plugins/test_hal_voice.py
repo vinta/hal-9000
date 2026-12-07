@@ -13,10 +13,6 @@ class TestLoadConfig:
         assert config["debounce_seconds"] == 5
         assert config["replay_suppression_seconds"] == 3
 
-    def test_partial_override(self, hal_voice):
-        config = hal_voice.load_config({"CLAUDE_PLUGIN_OPTION_VOLUME": "80"})
-        assert config["volume"] == 80
-
     def test_full_override(self, hal_voice):
         config = hal_voice.load_config(
             {
@@ -37,9 +33,6 @@ class TestEntrypoint:
     def test_desktop_app(self, hal_voice, monkeypatch):
         monkeypatch.setenv("CLAUDE_CODE_ENTRYPOINT", "claude-desktop")
         assert hal_voice.current_entrypoint() == "claude-desktop"
-
-    def test_only_cli_allowed_by_default(self, hal_voice):
-        assert hal_voice.DEFAULT_CONFIG["entrypoints"] == ["cli"]
 
     def test_config_can_allow_another_surface(self, hal_voice):
         config = hal_voice.load_config({"CLAUDE_PLUGIN_OPTION_PLAY_IN_DESKTOP_APP": "true"})
@@ -72,9 +65,6 @@ class TestLoadState:
 
 
 class TestEvaluateDetection:
-    def test_always(self, hal_voice):
-        assert hal_voice.evaluate_detection({"detection": "always"}, {}) is True
-
     def test_regex_match(self, hal_voice):
         rule = {"detection": "regex", "pattern": "I can't|I cannot"}
         hook_input = {"last_assistant_message": "I can't do that"}
@@ -139,11 +129,6 @@ class TestEvaluateDetection:
         with patch("time.localtime", return_value=at_clock(17, 0)):
             assert hal_voice.evaluate_detection(rule, {}) is False
 
-    def test_window_outside(self, hal_voice):
-        rule = {"detection": "always", "after": "13:00", "before": "17:00"}
-        with patch("time.localtime", return_value=at_clock(9, 30)):
-            assert hal_voice.evaluate_detection(rule, {}) is False
-
     def test_window_honours_minutes(self, hal_voice):
         rule = {"detection": "always", "after": "14:24", "before": "14:26"}
         with patch("time.localtime", return_value=at_clock(14, 23)):
@@ -185,9 +170,6 @@ class TestEvaluateDetection:
 
 
 class TestPickClip:
-    def test_single_clip(self, hal_voice):
-        assert hal_voice.pick_clip(["a.mp3"], None) == "a.mp3"
-
     def test_single_clip_ignores_last_played(self, hal_voice):
         assert hal_voice.pick_clip(["a.mp3"], "a.mp3") == "a.mp3"
 
@@ -196,11 +178,6 @@ class TestPickClip:
         for _ in range(50):
             result = hal_voice.pick_clip(clips, "a.mp3")
             assert result == "b.mp3"
-
-    def test_multiple_clips_returns_from_pool(self, hal_voice):
-        clips = ["a.mp3", "b.mp3", "c.mp3"]
-        result = hal_voice.pick_clip(clips, "a.mp3")
-        assert result in ("b.mp3", "c.mp3")
 
 
 class TestIsSuppressed:

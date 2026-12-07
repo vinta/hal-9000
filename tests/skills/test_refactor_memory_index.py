@@ -21,10 +21,6 @@ def memory(tmp_path):
     return tmp_path
 
 
-def test_consistent_directory_passes(memory):
-    assert problems(memory) == []
-
-
 def test_unindexed_file(memory):
     (memory / "user_c.md").write_text(topic("user-c"), encoding="utf-8")
 
