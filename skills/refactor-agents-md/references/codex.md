@@ -2,7 +2,7 @@
 
 ## Guides
 
-- For GPT behavior: https://developers.openai.com/api/docs/guides/latest-model. Always target the most capable GPT model identified by the current official guide and read its prompting best practices.
+- For GPT behavior, target GPT-6 Astra (`gpt-6-astra`) and read [its prompting best practices](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#prompting-best-practices).
 - For refactoring criteria: find and fetch current official OpenAI guidance on refactoring skills and prompts for that model.
 - When moving guidance between files or resolving loading and precedence: https://learn.chatgpt.com/docs/agent-configuration/agents-md
 
