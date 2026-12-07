@@ -169,7 +169,9 @@
       "Bash(cargo install *)",
       "Bash(gem install *)",
       "Bash(terraform *apply*)",
-      "Bash(terraform *destroy*)"
+      "Bash(terraform *destroy*)",
+      "Bash(terraform *force-unlock*)",
+      "Bash(terraform *-lock=false*)"
     ],
     "defaultMode": "auto"
   },
