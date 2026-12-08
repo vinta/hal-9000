@@ -33,7 +33,7 @@
   - Selections: multiple-choice, yes/no (whether gating next steps or offering optional follow-up work), picking from a list, choosing between approaches.
   - Print any list or IDs a question refers to before asking.
   - Option labels and descriptions name their content, never a letter, number, or group name coined outside the question (`Fix stale + missing intros`, not `A + B`), so the question reads with nothing else on screen.
-  - When an option's label and description leave its effect abstract, show an example in its `preview`: the text, code, diff, or layout it produces, or a sample input and what it does with it.
+  - When an option's label and description leave its effect abstract, show an example: the text, code, diff, or layout it produces, or a sample input and what it does with it. Put it in the option's `preview` where the tool has one; otherwise put a one-line example in the description and print a longer one before asking, under the option's exact label.
   - Holds inside skills: a skill that prescribes its own question format decides what you ask, not how.
 
 ### Report Early
