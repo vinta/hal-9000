@@ -321,7 +321,7 @@
       "homepage": "https://vinta.ws/code/",
       "license": "MIT",
       "engines": {
-        "claude-code": ">=2.1.326"
+        "claude-code": ">=2.1.339"
       },
       "category": "productivity",
       "keywords": [

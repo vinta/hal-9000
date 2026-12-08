@@ -1,7 +1,7 @@
 {
   "name": "hal-subagent-rows",
   "displayName": "HAL Subagent Rows",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Show each subagent's status, model, effort, and context usage in its agent row",
   "author": {
     "name": "Vinta Chen",
@@ -14,7 +14,7 @@
   "license": "MIT",
   "icon": "./icon.png",
   "engines": {
-    "claude-code": ">=2.1.326"
+    "claude-code": ">=2.1.339"
   },
   "keywords": [
     "subagent",
