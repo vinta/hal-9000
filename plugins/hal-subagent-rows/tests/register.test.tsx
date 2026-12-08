@@ -52,7 +52,7 @@ async function rowTexts($: Engine, agent: AgentInfo) {
   const ui = await mount($, agent)
   const found = await ui.findAll({ type: 'Text' })
   const [title, details] = found
-  const progress = found.find((element) => element.props.color === 'gray')
+  const progress = found.find((element) => element.props.color === 'blackBright')
   await ui.unmount()
   return { row: `${title?.text}${details?.text}`, progress: progress?.text }
 }
@@ -89,10 +89,10 @@ for (const [ms, elapsed] of [[42_000, '42s'], [185_000, '3m05s'], [3_780_000, '1
 
 test('colors the status, the model, and the context by usage', async ($, on) => {
   setup(on)
-  for (const [tokenCount, context, color] of [[24000, 'Context 12%', 'green'], [140000, 'Context 70%', 'yellow'], [180000, 'Context 90%', 'red']] as const) {
+  for (const [tokenCount, context, color] of [[24000, 'Context 12%', 'success'], [140000, 'Context 70%', 'warning'], [180000, 'Context 90%', 'error']] as const) {
     const ui = await mount($, makeAgent({ tokenCount }))
-    expect(await ui.find({ type: 'Text', text: /^working$/ })).toMatchObject({ props: { color: 'yellow' } })
-    expect(await ui.find({ type: 'Text', text: /^sonnet-5 high$/ })).toMatchObject({ props: { color: 'blue' } })
+    expect(await ui.find({ type: 'Text', text: /^working$/ })).toMatchObject({ props: { color: 'warning' } })
+    expect(await ui.find({ type: 'Text', text: /^sonnet-5 high$/ })).toMatchObject({ props: { color: 'suggestion' } })
     expect(await ui.find({ type: 'Text', text: new RegExp(`^${context}$`) })).toMatchObject({ props: { color } })
     await ui.unmount()
   }

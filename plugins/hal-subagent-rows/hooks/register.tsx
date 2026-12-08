@@ -1,11 +1,11 @@
 import type { AgentInfo, Register, Timer } from 'claude-code'
 
-const STATUS_COLORS: Record<string, string> = { working: 'yellow', waiting: 'white', completed: 'green', failed: 'red', killed: 'red' }
+const STATUS_COLORS: Record<string, string> = { working: 'warning', waiting: 'text', completed: 'success', failed: 'error', killed: 'error' }
 // Token count flat across this many samples marks a running subagent as waiting, usually on a tool call
 const WAIT_SAMPLES = 6
 
 function usageColor(pct: number) {
-  return pct >= 90 ? 'red' : pct >= 70 ? 'yellow' : 'green'
+  return pct >= 90 ? 'error' : pct >= 70 ? 'warning' : 'success'
 }
 
 function isLive(agent: AgentInfo) {
@@ -56,7 +56,7 @@ export const register: Register = (on) => {
     const status = agentState(agent)
     const model = agent.model.replace(/^claude-/, '')
     const ctxPct = Math.floor((agent.tokenCount / agent.contextWindowSize) * 100)
-    const separator = <Text color="white"> · </Text>
+    const separator = <Text color="text"> · </Text>
     // label falls back to description until the engine stores a progress summary
     const progress = agent.label.split('\n').find((line) => line.trim())?.trim()
 
@@ -74,16 +74,16 @@ export const register: Register = (on) => {
               {isLive(agent) ? separator : null}
               {isLive(agent) ? formatElapsed((await $.clock.now()) - agent.startTime) : null}
               {separator}
-              <Text color={STATUS_COLORS[status] ?? 'white'}>{status}</Text>
+              <Text color={STATUS_COLORS[status] ?? 'text'}>{status}</Text>
               {separator}
-              <Text color="blue">{agent.effort === undefined ? model : `${model} ${agent.effort}`}</Text>
+              <Text color="suggestion">{agent.effort === undefined ? model : `${model} ${agent.effort}`}</Text>
               {separator}
               <Text color={usageColor(ctxPct)}>{`Context ${ctxPct}%`}</Text>
             </Text>
           </Box>
         </Box>
         {progress && progress !== agent.description && progress !== title ? (
-          <Text color="gray" wrap="truncate-end">
+          <Text color="blackBright" wrap="truncate-end">
             {progress}
           </Text>
         ) : null}
