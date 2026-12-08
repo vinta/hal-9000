@@ -1,7 +1,7 @@
 {
   "name": "hal-session-auto-rename",
   "displayName": "HAL Session Auto-rename",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "description": "Automatically name each session and rename it as the conversation evolves",
   "author": {
     "name": "Vinta Chen",
@@ -13,6 +13,10 @@
   "supportUrl": "https://github.com/vinta/hal-9000/issues",
   "license": "MIT",
   "icon": "./icon.png",
+  "engines": {
+    "claude-code": ">=2.1.333"
+  },
+  "types": "./types/index.d.ts",
   "keywords": [
     "session",
     "session-title",

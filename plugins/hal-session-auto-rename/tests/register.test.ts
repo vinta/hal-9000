@@ -349,6 +349,49 @@ describe('user-named sessions', () => {
     expect(world.renames).toEqual([])
     expect(world.stored).toEqual({ s1: true })
   })
+
+  test('a fork that carries a name the user gave is never renamed', async ($, on) => {
+    const world = worldOf(on, undefined, { s1: true })
+    const clock = mock.clock(on)
+
+    world.sessionId = 's2'
+    await $.classic.SessionStart({ source: 'fork', session_title: 'my-name', session_id: 's2' })
+    await $.turn.complete(TURN)
+    await clock.settle()
+
+    expect(world.renames).toEqual([])
+    expect(world.stored).toEqual({ s1: true, s2: true })
+  })
+
+  for (const source of ['fork', 'resume'] as const) {
+    test(`a ${source} with no store entry that carries the plugin's own title keeps being renamed`, async ($, on) => {
+      const world = worldOf(on)
+      const clock = mock.clock(on)
+
+      await $.turn.complete(TURN)
+      await clock.settle()
+      await $.session.end({ reason: 'resume', sessionId: 's1', resume: { id: 's1' } })
+      world.sessionId = 's2'
+      world.title = 'Plan birthday party menu'
+      await $.classic.SessionStart({ source, session_title: 'debug-oauth-token-refresh', session_id: 's2' })
+      await $.turn.complete(TURN)
+      await clock.settle()
+
+      expect(world.renames).toEqual(['debug-oauth-token-refresh', 'plan-birthday-party-menu'])
+    })
+  }
+
+  test('the title /branch makes up is not taken for a name the user gave', async ($, on) => {
+    const world = worldOf(on, undefined, { s1: true })
+    const clock = mock.clock(on)
+
+    world.sessionId = 's2'
+    await $.classic.SessionStart({ source: 'fork', session_title: 'Fix the login page (Branch)', session_id: 's2' })
+    await $.turn.complete(TURN)
+    await clock.settle()
+
+    expect(world.renames).toEqual(['debug-oauth-token-refresh'])
+  })
 })
 
 describe('the rename reminder', () => {

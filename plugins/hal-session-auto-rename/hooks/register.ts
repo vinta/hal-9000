@@ -147,18 +147,39 @@ async function askOllama($: EngineInterface, model: string, prompt: string) {
   return generated.response
 }
 
+// The last title this plugin set, kept in the transcript: a fork gets a new session id, and a `--plugin-dir` copy has its own store
+const autoTitle = { plugin: 'hal-session-auto-rename', key: 'autoTitle' } as const
+// Claude Code's own title for a session made with /branch
+const BRANCH_TITLE_SUFFIX = ' (Branch)'
+
 // Per-session state lives in the module, so a hot reload, /clear, /resume, or /branch starts over with a fresh title on the next turn
 let lastSetTitle: string | undefined
 // The title as of the latest prompt; it can change without a /rename (accepting a plan retitles the session)
 let latestSeenTitle: string | undefined
 // /clear hands the new session the old session's title, which names a conversation that is gone
 let clearedSessionTitle: string | undefined
+// The title a resume or a fork started with, until the next title generation settles whose it is
+let carriedTitle: string | undefined
 // Undefined until this session's first title
 let turnsSinceTitle: number | undefined
 let isGenerating = false
 
 async function isUserOwned($: EngineInterface, sessionId: string) {
   return (await $.store.get(sessionId)) === true
+}
+
+// Runs after SessionStart, because an in-process /resume or /branch brings the kept title back only after that event
+async function claimCarriedTitle($: EngineInterface, sessionId: string) {
+  const title = carriedTitle
+  carriedTitle = undefined
+  if (!title || title.endsWith(BRANCH_TITLE_SUFFIX)) {
+    return
+  }
+  const ownTitle = (await $.store.get(sessionId)) ?? (await $.state.get(autoTitle)).value
+  // A title other than this plugin's last one was set by the user, before the fork or where this plugin wasn't loaded
+  if (ownTitle !== true && ownTitle !== title) {
+    await $.store.set(sessionId, true)
+  }
 }
 
 async function generateTitle($: EngineInterface, answer: string, backend: string, model: string) {
@@ -171,6 +192,7 @@ async function generateTitle($: EngineInterface, answer: string, backend: string
       return
     }
     const sessionId = await $.session.id()
+    await claimCarriedTitle($, sessionId)
     if (await isUserOwned($, sessionId)) {
       return
     }
@@ -193,6 +215,7 @@ async function generateTitle($: EngineInterface, answer: string, backend: string
     lastSetTitle = slug
     await $.command.run({ command: 'rename', args: slug })
     await $.store.set(sessionId, slug)
+    await $.state.set(autoTitle, slug, { lasts: 'transcript' })
   } finally {
     isGenerating = false
   }
@@ -235,15 +258,12 @@ export const register: Register = (on, options) => {
     if (e.source === 'clear') {
       clearedSessionTitle = e.session_title
     }
-    // A title at startup came from `--name`; a resumed title other than this plugin's last one was set by the user where this plugin wasn't loaded
+    // A title at startup came from `--name`
     if (e.source === 'startup' && e.session_title) {
       await $.store.set(e.session_id, true)
     }
-    if (e.source === 'resume' && e.session_title) {
-      const stored = await $.store.get(e.session_id)
-      if (stored !== true && stored !== e.session_title) {
-        await $.store.set(e.session_id, true)
-      }
+    if (e.source === 'resume' || e.source === 'fork') {
+      carriedTitle = e.session_title
     }
     return next(e)
   })
@@ -254,6 +274,7 @@ export const register: Register = (on, options) => {
     latestSeenTitle = undefined
     turnsSinceTitle = undefined
     clearedSessionTitle = undefined
+    carriedTitle = undefined
     return next(e)
   })
 

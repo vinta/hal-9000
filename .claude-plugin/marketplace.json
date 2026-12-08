@@ -229,6 +229,10 @@
       "repository": "https://github.com/vinta/hal-9000",
       "homepage": "https://vinta.ws/code/",
       "license": "MIT",
+      "engines": {
+        "claude-code": ">=2.1.333"
+      },
+      "types": "./types/index.d.ts",
       "category": "productivity",
       "keywords": [
         "session",
