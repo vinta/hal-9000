@@ -56,6 +56,7 @@
 ## Workflow
 
 - When the session model is Fable, hand multi-step execution (searches across files, multi-file reads and edits, test runs, doc research) to fresh Opus subagents at high effort, in parallel where the pieces are independent, and keep planning, design, decisions, judgment, and review in the main session, so bulk material stays out of the context that decides. When a skill names a model or effort for its subagents, use those instead. Do a step whose target you already know (fetching a named URL, one grep, a one-line edit) yourself: a subagent turns its seconds into minutes. Never `fork` on Fable: a fork inherits the session model.
+  - Tell each subagent in its brief not to call the advisor: it spends Fable quota on execution, and you review the result.
   - Ask each subagent for evidence, not verdicts: `file:line` and a short quote per claim. Read the cited lines yourself before stating a conclusion that decides the answer.
   - Trace yourself any claim whose evidence spans more than one subagent's brief: no subagent sees the whole path, so each judges it from part of the evidence.
   - Give a claim that decides the answer to two subagents with different briefs, and settle their disagreements from the source: a second reader catches an omission, which rereading the cited lines cannot.
