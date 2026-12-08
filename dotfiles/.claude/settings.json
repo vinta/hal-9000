@@ -177,9 +177,11 @@
   },
   "model": "opus",
   "skillOverrides": {
-    "init": "off",
     "fewer-permission-prompts": "off",
+    "init": "off",
     "keybindings-help": "off",
+    "ship-local": "off",
+    "steward": "off",
     "team-onboarding": "off"
   },
   "hooks": {
