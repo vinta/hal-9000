@@ -176,6 +176,10 @@
     "defaultMode": "auto"
   },
   "model": "opus",
+  "allowedMcpServers": [
+    { "serverUrl": "https://api.anthropic.com/*" },
+    { "serverUrl": "https://platform.claude.com/*" }
+  ],
   "skillOverrides": {
     "fewer-permission-prompts": "off",
     "init": "off",
