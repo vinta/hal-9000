@@ -98,51 +98,42 @@ function grammarPrompt(draft: string) {
   return GRAMMAR_PROMPT.replaceAll('{language}', language).replace('{latest_user_input}', draft.replaceAll('</input>', '').slice(0, 500))
 }
 
-function ollamaBody(prompt: string, stream: boolean, numPredict: number) {
-  // `think: false` disables reasoning tokens; `temperature: 0` and `num_predict` keep the output short
-  return JSON.stringify({
-    model,
-    prompt,
-    stream,
-    think: false,
-    keep_alive: '30m',
-    options: { temperature: 0, num_predict: numPredict },
-  })
-}
-
-// curl instead of $.http.fetch, which resolves only once the whole answer is in
-// cwd `/` because the session's may be deleted (a removed worktree), which fails the spawn with ENOENT
-function spawnOllama($: EngineInterface, body: string) {
-  return $.process.spawn({ argv: ['curl', '-sSN', '--fail-with-body', OLLAMA_URL, '-d', '@-'], cwd: '/', input: body })
+function ollamaRequest(prompt: string, stream: boolean, numPredict: number) {
+  return {
+    method: 'POST',
+    // Loading a cold model can outlast the default 30 s
+    timeoutMs: 120_000,
+    // `think: false` disables reasoning tokens; `temperature: 0` and `num_predict` keep the output short
+    body: JSON.stringify({
+      model,
+      prompt,
+      stream,
+      think: false,
+      keep_alive: '30m',
+      options: { temperature: 0, num_predict: numPredict },
+    }),
+  }
 }
 
 async function warmOllama($: EngineInterface) {
   // An empty draft loads the model and reads the prompt prefix every check shares, so the first check skips the cold start
   try {
-    const curl = spawnOllama($, ollamaBody(grammarPrompt(''), false, 1))
-    for await (const _ of curl) {
-    }
-    await curl.result
+    await $.http.fetch(OLLAMA_URL, ollamaRequest(grammarPrompt(''), false, 1))
   } catch {}
 }
 
 async function runOllama($: EngineInterface, prompt: string, mine: number): Promise<string[]> {
   // A typical reply is ~20 tokens and two issues ~60, while a 250-token runaway costs 12-20 s
-  const curl = spawnOllama($, ollamaBody(prompt, true, 150))
+  const reply = $.http.stream(OLLAMA_URL, ollamaRequest(prompt, true, 150))
   let ndjson = ''
   let answer = ''
-  let stderr = ''
   let shown = 0
-  for await (const chunk of curl) {
+  for await (const { text } of reply) {
     if (mine !== seq) {
-      // Closing the stream ends curl, and Ollama stops generating for a dropped connection
+      // Leaving the loop cancels the request, and Ollama stops generating for a dropped connection
       break
     }
-    if (chunk.stream === 'stderr') {
-      stderr += chunk.text
-      continue
-    }
-    ndjson += chunk.text
+    ndjson += text
     const objects = ndjson.split('\n')
     ndjson = objects.pop() ?? ''
     for (const object of objects) {
@@ -161,9 +152,10 @@ async function runOllama($: EngineInterface, prompt: string, mine: number): Prom
   if (mine !== seq) {
     return []
   }
-  const { code } = await curl.result
-  if (code !== 0) {
-    return [`ollama unreachable (${stderr.trim() || `curl exited ${code}`})`]
+  const { ok, status } = await reply.result
+  if (!ok) {
+    // An error status, e.g. 404 when the model is not pulled
+    return [`ollama unreachable (HTTP ${status})`]
   }
   return toLines(answer)
 }

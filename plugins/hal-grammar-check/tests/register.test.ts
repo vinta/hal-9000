@@ -138,3 +138,35 @@ test('a lone no issues is shown as is', { options: { model: 'claude/haiku' } }, 
 
   expect(await band.find({ type: 'Text', text: /^no issues$/ })).toBeDefined()
 })
+
+const OLLAMA = { options: { model: 'ollama/gemma4:31b-mlx' } }
+
+async function mountOllama($: Engine, on: On, response: { status: number; ok: boolean; text: string }) {
+  const requests: { url: string; body: unknown }[] = []
+  on('prompt.change', ($, e) => ({ text: e.text }))
+  on('http.fetch', ($, e) => {
+    requests.push({ url: e.url, body: JSON.parse(String(e.init?.body)) })
+    return { value: { headers: {}, ...response } }
+  })
+  const clock = mock.clock(on)
+  const band = await $.ui.mount({ plugin: 'hal-grammar-check', surface: 'terminal', component: 'AbovePrompt', props: ABOVE_PROMPT })
+
+  await change($)
+  await clock.advance(250)
+  await band.redraw(ABOVE_PROMPT)
+  return { band, requests }
+}
+
+test('ollama/gemma4:31b-mlx joins the streamed answer', OLLAMA, async ($, on) => {
+  const text = ['I "have" ', 'an apple => x', '\n'].map(response => `${JSON.stringify({ response })}\n`).join('')
+  const { band, requests } = await mountOllama($, on, { status: 200, ok: true, text })
+
+  expect(requests).toMatchObject([{ url: 'http://localhost:11434/api/generate', body: { model: 'gemma4:31b-mlx', stream: true } }])
+  expect(await band.find({ type: 'Text', text: 'I have an apple => x' })).toBeDefined()
+})
+
+test('an Ollama error status is shown', OLLAMA, async ($, on) => {
+  const { band } = await mountOllama($, on, { status: 404, ok: false, text: '{"error":"model not found"}' })
+
+  expect(await band.find({ type: 'Text', text: 'ollama unreachable (HTTP 404)' })).toBeDefined()
+})
