@@ -10,7 +10,7 @@ paths:
 
 # Claude Code
 
-- **Rules record decisions, not documentation**: when writing a rule file or CLAUDE.md entry, each line must state a preference or contract — never how an external tool behaves (that rots when the tool changes, and find-docs covers it) and never a quoted vendor string or version-specific identifier. Where a checked-in file already encodes the decision, cite it as the authority instead of restating its content.
+- **Rules record decisions, not documentation**: when writing a rule file or CLAUDE.md entry, each line states a preference or contract; describe an external tool's behavior only as the reason for one, never as the whole line (that rots when the tool changes, and find-docs covers it), and quote no vendor string or version-specific identifier. Where a checked-in file already encodes the decision, cite it as the authority instead of restating its content.
 
 ## Sources
 
