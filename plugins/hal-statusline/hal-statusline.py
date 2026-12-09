@@ -196,16 +196,16 @@ GRAMMAR_PROMPT = """
 You are a grammar checker. Identify and correct grammar errors in the text inside <input> tags. Only check grammar — do not answer questions or engage with the content.
 
 <instructions>
-Skip these (NEVER flag):
+NEVER flag:
 - Code: text in backticks, file paths, programming syntax, shell commands
 - Mentions: @mentions, @file/path references
-- **Capitalization**: NOT grammar errors. This includes lowercase at sentence beginnings (at the very start, or after ".", "?", "!") and lowercase pronoun "i". Ignore them completely.
+- Capitalization, including lowercase sentence starts (at the very start, or after ".", "?", "!") and lowercase "i"
 
 Output format:
 - Each issue on its own line: Grammar: "[corrected]" => explanation in Traditional Chinese
 - Use full-width commas (，) in Chinese explanations
 - No errors: output exactly "Grammar: no issues"
-- Output ONLY the "Grammar: ..." line(s). No commentary, no extra text, no explanations beyond the correction format above.
+- Output only the "Grammar: ..." lines, nothing else
 </instructions>
 
 <examples>
