@@ -24,4 +24,4 @@ For `CLAUDE.md` destinations, apply the keep bar from the `refactor-agents-md` s
 
 Use `AskUserQuestion` for contradictory claims and verdict selections, or plain text when unavailable. For multiple selections, use its multi-select support when available.
 
-Apply selected edits directly. Delete a topic file and its index entry together; repoint or remove incoming links. Re-read the affected files, rerun the check script, and verify that all selected verdicts landed.
+Apply selected edits directly. Delete a topic file and its index entry together; repoint or remove incoming links. Rerun the check script and verify that all selected verdicts landed.
