@@ -242,6 +242,7 @@
   },
   "outputStyle": "hal-output-styles:Say no more",
   "viewMode": "verbose",
+  "autoCompactWindow": 1000000,
   "modelSettings": {
     "claude-fable-5-2": {
       "effortLevel": "high"
