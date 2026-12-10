@@ -33,7 +33,7 @@ Done when every target has its reference loaded.
 
 ## 2. Fetch ground truth
 
-Curl each raw markdown mirror the reference lists into `<scratchpad>`. `<scratchpad>` is your session's scratchpad directory, or `/tmp` when the harness provides none. These files are the only acceptable source for the scan; the reference's installed-CLI probes verify behavior, they do not replace the files.
+Curl each raw markdown mirror the reference lists into `<scratchpad>`. `<scratchpad>` is your session's scratchpad directory. These files are the only acceptable source for the scan; the reference's installed-CLI probes verify behavior, they do not replace the files.
 
 Follow the reference's notes on how keys and variables are laid out in those files, and grep them for the full lists.
 

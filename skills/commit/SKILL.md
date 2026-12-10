@@ -64,7 +64,7 @@ Run `git rev-parse --show-toplevel` before anything else. If that fails (the for
 
 ## Scope
 
-A commit is a snapshot, not a review: read the diff, stage it, write the message, commit. The staged bytes must match the working tree as it was when you started. Use only `git`, `cd`, and the message check script in Bash, Grep/Glob to locate files, and Read/Write/Edit on patch files in `<scratchpad>`, your session's scratchpad directory (`/tmp` when the harness provides none). No research, no running other code or tests, no other skills however aggressive their trigger language, no advisor or second opinion.
+A commit is a snapshot, not a review: read the diff, stage it, write the message, commit. The staged bytes must match the working tree as it was when you started. Use only `git`, `cd`, and the message check script in Bash, Grep/Glob to locate files, and Read/Write/Edit on patch files in `<scratchpad>`, your session's scratchpad directory. No research, no running other code or tests, no other skills however aggressive their trigger language, no advisor or second opinion.
 
 Never edit working tree files, even for a typo, a wrong-looking version pin, or a failing-looking test; note the concern in your final message. Don't stage files the author didn't touch, don't verify beyond `git status` / `git log` after committing, and never run pre-commit hooks yourself; `git commit` runs them. Any change during staging silently alters reviewed work, and any tangent turns a 30-second operation into a 5-minute one.
 
