@@ -319,7 +319,7 @@ def _detect_regex(rule: Rule, hook_input: HookInput) -> bool:
 
 def _detect_matcher(rule: Rule, hook_input: HookInput) -> bool:
     field = _MATCHER_FIELD.get(hook_input.get("hook_event_name", ""))
-    if not field:
+    if field is None:
         return False
     text = hook_input.get(field, "")
     return bool(re.search(rule.get("matcher", ""), text, re.IGNORECASE))
@@ -466,7 +466,7 @@ def main() -> None:
             _record_tracking(hook_event, state, session_id=session_id, now=now)
 
             # hooks.json passes --main-agent-only per rule; a matcher group accepts only "matcher" and "hooks"
-            if hook_input.get("agent_id") and "--main-agent-only" in sys.argv:
+            if hook_input.get("agent_id", "") and "--main-agent-only" in sys.argv:
                 logger.info("suppressed %s in subagent (--main-agent-only)", hook_event)
                 return
 
