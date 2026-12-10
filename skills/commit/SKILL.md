@@ -60,7 +60,15 @@ Incorrect body: the session dates, the quoted rewrite, and the Dropbox path, as 
 
 ## Locate the repository
 
-Run `git rev-parse --show-toplevel` before anything else. If that fails (the fork started outside the repo), look for the repo in the directories of any file paths named in the argument before reporting "not a git repository".
+Repo root as of invocation:
+
+!`git rev-parse --show-toplevel || true`
+
+`git status --short` as of invocation (empty when the tree is clean):
+
+!`git status --short || true`
+
+If the root above is a `fatal: not a git repository` line (the fork started outside the repo), look for the repo in the directories of any file paths named in the argument before reporting "not a git repository".
 
 ## Scope
 
