@@ -60,7 +60,7 @@ def check_fields(entry: dict[str, Any], manifest: dict[str, Any], relative: Path
 def check_paths_exist(entry: dict[str, Any], manifest: dict[str, Any], base: Path) -> list[str]:
     """Every component path either manifest declares has to exist."""
     name = entry["name"]
-    problems = []
+    problems: list[str] = []
 
     for field in sorted(COMPONENT_PATH_FIELDS):
         for source, paths in (("the marketplace entry", declared_paths(entry, field)), (f"{name}'s plugin.json", declared_paths(manifest, field))):

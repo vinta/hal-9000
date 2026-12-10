@@ -87,7 +87,7 @@ def check_subcommand(subcommand: str, tool: str) -> str | None:
             return f"the command {description}"
     if tool == "curl":
         reason = check_curl(subcommand)
-        if reason:
+        if reason is not None:
             return reason
     # A secret file handed to scp, or posted as a request body, is the file itself leaving the machine.
     if tool in TRANSFER_TOOLS or re.search(r"@\S*\.env", subcommand):
@@ -116,10 +116,10 @@ def strip_commit_messages(command: str) -> str:
 def check(command: str) -> str | None:
     for subcommand in SUBCOMMAND_SEPARATOR_RE.split(strip_commit_messages(command)):
         tool = network_tool(subcommand)
-        if not tool:
+        if tool is None:
             continue
         reason = check_subcommand(subcommand, tool)
-        if reason:
+        if reason is not None:
             return reason
     return None
 
@@ -128,7 +128,7 @@ if __name__ == "__main__":
     data = json.load(sys.stdin)
     command = data.get("tool_input", {}).get("command", "")
     reason = check(command)
-    if reason:
+    if reason is not None:
         json.dump(
             {
                 "hookSpecificOutput": {

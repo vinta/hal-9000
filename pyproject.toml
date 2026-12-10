@@ -69,11 +69,12 @@ required-imports = ["from __future__ import annotations"]
 [tool.ruff.format]
 docstring-code-format = true
 
+[tool.ty.analysis]
+return-type-inference = "always"
+strict-equality-semantics = true
+strict-generic-narrowing = true
+
 [tool.ty.rules]
-blanket-ignore-comment = "error"
-division-by-zero = "error"
-missing-type-argument = "error"
-possibly-missing-attribute = "error"
-possibly-missing-import = "error"
-possibly-unresolved-reference = "error"
-unused-ignore-comment = "error"
+all = "error"
+# typing.override needs Python 3.12, but code under bin/, dotfiles/, plugins/, and skills/ runs on 3.9
+missing-override-decorator = "ignore"

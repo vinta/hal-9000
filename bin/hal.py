@@ -31,7 +31,7 @@ def abbreviate_home(path: Path) -> str:
 
 def paint(text: str, sgr: str) -> str:
     # NO_COLOR is the no-color.org opt-out; piped or captured output stays plain
-    if os.environ.get("NO_COLOR") or not sys.stdout.isatty():
+    if os.environ.get("NO_COLOR", "") or not sys.stdout.isatty():
         return text
     return f"\033[{sgr}m{text}\033[0m"
 
@@ -413,7 +413,7 @@ class HAL9000:
 
     def update(self, namespace: argparse.Namespace) -> None:
         which = shutil.which("ansible")
-        ansible_path = Path(which) if which else None
+        ansible_path = Path(which) if which is not None else None
         if ansible_path and not ansible_path.is_relative_to("/opt/homebrew/bin"):
             self._hal_says(f"Found ansible at: {abbreviate_home(ansible_path)}")
             self._hal_says("You should use Homebrew's ansible")

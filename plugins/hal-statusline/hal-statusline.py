@@ -16,7 +16,7 @@ import urllib.error
 import urllib.request
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
-from typing import TYPE_CHECKING, Literal, TypedDict
+from typing import TYPE_CHECKING, Literal, TypedDict, cast
 
 if TYPE_CHECKING:
     # NotRequired is 3.11+, but this runs under whatever `python3` resolves to, which on a stock macOS is 3.9
@@ -109,7 +109,7 @@ def cell_width(text: str) -> int:
 
 
 def wrap_cells(text: str, width: int) -> list[str]:
-    lines = [""]
+    lines: list[str] = [""]
     # A Latin word stays whole, while each CJK or full-width character is its own break point
     for token in re.findall(r"[^\s\u2e80-\ufaff\uff00-\uffef]+|\s+|.", text):
         if lines[-1] and cell_width(lines[-1] + token) > width:
@@ -269,14 +269,14 @@ def read_latest_user_input(transcript_path: str) -> tuple[str, str, bool]:
             if isinstance(content, str):
                 if content.startswith(NON_PROMPT_PREFIXES):
                     return "", "", True
-                return content[:500], entry.get("uuid", ""), False
+                return content[:500], cast("str", entry.get("uuid", "")), False
     return "", "", False
 
 
 def read_cache(cache_file: str) -> GrammarCache | None:
     try:
         with Path(cache_file).open() as f:
-            return json.load(f)
+            return cast("GrammarCache", json.load(f))
     except (FileNotFoundError, json.JSONDecodeError):
         return None
 
@@ -307,7 +307,7 @@ def run_ollama_grammar_model(prompt: str, model: str) -> str | None:
     req = urllib.request.Request("http://localhost:11434/api/generate", data=body, headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310 urlopen-with-scheme -- fixed localhost scheme
-            body_data: OllamaGenerateResponse = json.loads(resp.read())
+            body_data = cast("OllamaGenerateResponse", json.loads(resp.read()))
             return body_data["response"]
     except (TimeoutError, urllib.error.URLError):
         return None
@@ -478,7 +478,7 @@ def main() -> None:
         run_grammar_worker(sys.argv[2])
         return
 
-    data: StatusLineData = json.load(sys.stdin)
+    data = cast("StatusLineData", json.load(sys.stdin))
     logger.debug("data=%s", json.dumps(data))
 
     basic_info(data)
