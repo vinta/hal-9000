@@ -13,9 +13,11 @@ HIST_STAMPS="yyyy-mm-dd"
 
 plugins=(z history-substring-search)
 
+# https://github.com/agkozak/zsh-z#settings
 ZSHZ_UNCOMMON=1
 ZSHZ_CASE=smart
 
+# https://github.com/zsh-users/zsh-history-substring-search#configuration
 HISTORY_SUBSTRING_SEARCH_FUZZY=1
 HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1
 
