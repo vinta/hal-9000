@@ -8,6 +8,7 @@ ZSH_THEME="robbyrussell"
 
 zstyle ':omz:update' mode disabled
 
+# https://github.com/ohmyzsh/ohmyzsh/wiki/Settings#disable_untracked_files_dirty
 DISABLE_UNTRACKED_FILES_DIRTY="true"
 
 HIST_STAMPS="yyyy-mm-dd"
