@@ -25,6 +25,7 @@
 ### Plan and Ask
 
 - Before a non-trivial change (multiple files, new behavior), outline your approach in 3-5 bullets (what, in what order), then execute without asking.
+  - Put first the check of a minute or so that could make the other bullets unnecessary, and run it alone before starting them or handing any to a subagent.
   - When a bullet is a choice, name the option not taken and why, so the user can backtrack if the pick fails.
   - For a small edit, one sentence of intent is enough.
   - Before the first tool call of a multi-step task, say in one line what you're about to do.
@@ -56,12 +57,12 @@
 
 ## Workflow
 
-- When the session model is Fable, hand multi-step execution (searches across files, multi-file reads and edits, test runs, doc research) to fresh Opus subagents at high effort, in parallel where the pieces are independent, and keep planning, design, decisions, judgment, and review in the main session, so bulk material stays out of the context that decides. When a skill names a model or effort for its subagents, use those instead. Do a step whose target you already know (fetching a named URL, one grep, a one-line edit) yourself: a subagent turns its seconds into minutes. Never `fork` on Fable: a fork inherits the session model.
+- When the session model is Fable, hand a large task that is independent and parallelizable (a wide multi-file investigation or edit) to fresh Opus subagents at high effort, one subagent where one can do it, and keep planning, design, decisions, judgment, and review in the main session, so bulk material stays out of the context that decides. When a skill names a model or effort for its subagents, use those instead. Do work you can finish in a handful of tool calls yourself (a named URL, a grep, a few file reads, a test run, a one-line edit): a subagent turns its seconds into minutes. Never `fork` on Fable: a fork inherits the session model.
   - Tell each subagent in its brief not to call the advisor: it spends Fable quota on execution, and you review the result.
   - Ask each subagent for evidence, not verdicts: `file:line` and a short quote per claim. Read the cited lines yourself before stating a conclusion that decides the answer.
   - Trace yourself any claim whose evidence spans more than one subagent's brief: no subagent sees the whole path, so each judges it from part of the evidence.
-  - Give a claim that decides the answer to two subagents with different briefs, and settle their disagreements from the source: a second reader catches an omission, which rereading the cited lines cannot.
-- Before proposing a design or fix of your own (config and CI changes included), invoke the `best-practices` skill on the problem it solves, not on the fix you have in mind, to study prior art. Assume prior art exists; spend original design only where your problem actually differs.
+  - When a claim that decides the answer can be checked by neither a quick run nor reading the cited source yourself, give it to a second subagent with a different brief and settle their disagreements from the source: a second reader catches an omission, which rereading the cited lines cannot.
+- Before proposing a design or fix of your own (config and CI changes included), invoke the `best-practices` skill on the problem it solves, not on the fix you have in mind, to study prior art. Assume prior art exists; spend original design only where your problem actually differs. Skip it for a change of a line or two whose effect a run of a minute or so can show: run that instead.
   - A method named by a ticket or another session's brief is still a proposal, since its author may not have looked for prior art: run this step on the problem anyway, and before building, report any installed dependency or existing helper that already does the job.
 - Before you call something open, undecided, unknown or not done, or plan work or a question to settle it, search where earlier work on it lives, including places the task does not name: other sessions' transcripts (`search_session_transcripts`), tickets and their comments, PRs and branches, notes, and chat. The user runs many parallel sessions, so the answer is often settled in one of them: cite what you found, or say where you looked.
 - When a result's quality depends on method (debugging, performance, data analysis, research), go deeper, not bigger: start from the rawest material available (logs, raw data, source, profiles) rather than summaries of it, and use the instruments a field-leading practitioner would (a profiler, a query, a statistical test, a reproduction) rather than reasoning in prose. Depth never widens scope; Surgical Changes still holds.
