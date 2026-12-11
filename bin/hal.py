@@ -54,9 +54,7 @@ class Settings:
     # git reclaims loose objects and packs locally, so a copy-only backup keeps every
     # superseded one forever and they would drown out the orphans worth seeing.
     DIFF_IGNORE_PATTERNS: tuple[str, ...] = (".git",)
-    # A directory copy of at most this many files lists them under its summary line
     LISTED_COPIES: int = 10
-    # A directory copy of at least this many files gets a yellow, then bold red, count so a bulk copy stands out
     BULK_COPY_WARN: int = 10
     BULK_COPY_ALARM: int = 50
 
@@ -183,7 +181,6 @@ class Mirror:
             existed = dest.exists()
             copied: list[Path] = []
 
-            # copytree hands its copy_function plain strings
             def copy_file(source: str, target: str) -> None:
                 if self._copy_file_allow_overwrite(Path(source), Path(target)):
                     copied.append(Path(source).relative_to(src))
@@ -562,7 +559,7 @@ class HAL9000:
         namespace, extra_args = self.parser.parse_known_args()
 
         if extra_args and not namespace.passthrough:
-            self.parser.parse_args()  # Will error with usage message on unrecognized args
+            self.parser.parse_args()
 
         namespace.extra_args = extra_args
         try:

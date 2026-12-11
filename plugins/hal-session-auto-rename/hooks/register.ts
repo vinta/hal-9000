@@ -89,7 +89,6 @@ export function slugify(text: string) {
   return trimHyphens(head.includes('-') ? head.slice(0, head.lastIndexOf('-')) : head)
 }
 
-// Refusals and meta-commentary are sentence-length, so a structural size gate keeps them out of session names without guessing at wording
 function sanitize(raw: string) {
   const firstLine = raw.split(/[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/).map(line => line.trim()).find(Boolean) ?? ''
   const title = firstLine.replace(/^["'`]+|["'`]+$/g, '').replace(/\.+$/, '')
@@ -126,7 +125,6 @@ async function askClaude($: EngineInterface, model: string, prompt: string) {
 }
 
 async function askOllama($: EngineInterface, model: string, prompt: string) {
-  // `think: false` disables reasoning tokens; `temperature: 0` and a small `num_predict` keep the title short and deterministic
   const response = await $.http.fetch(OLLAMA_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -160,7 +158,6 @@ let latestSeenTitle: string | undefined
 let clearedSessionTitle: string | undefined
 // The title a resume or a fork started with, until the next title generation settles whose it is
 let carriedTitle: string | undefined
-// Undefined until this session's first title
 let turnsSinceTitle: number | undefined
 let isGenerating = false
 

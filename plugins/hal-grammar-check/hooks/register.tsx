@@ -113,7 +113,6 @@ function ollamaRequest(prompt: string, stream: boolean, numPredict: number) {
     method: 'POST',
     // Loading a cold model can outlast the default 30 s
     timeoutMs: 120_000,
-    // `think: false` disables reasoning tokens; `temperature: 0` and `num_predict` keep the output short
     body: JSON.stringify({
       model,
       prompt,
@@ -151,7 +150,6 @@ async function runOllama($: EngineInterface, prompt: string, mine: number): Prom
         answer += (JSON.parse(object) as { response?: string }).response ?? ''
       }
     }
-    // Show each line once the model finishes it, not word by word
     const finished = toLines(answer.slice(0, answer.lastIndexOf('\n') + 1))
     if (finished.length > shown) {
       shown = finished.length
@@ -170,7 +168,6 @@ async function runOllama($: EngineInterface, prompt: string, mine: number): Prom
   return toLines(answer)
 }
 
-// Set by register from the `model` and `language` options
 let backend = ''
 let model = ''
 let language = ''

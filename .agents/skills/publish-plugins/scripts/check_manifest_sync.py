@@ -10,13 +10,11 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[4]
 MARKETPLACE = REPO_ROOT / ".claude-plugin" / "marketplace.json"
 
-# Fields the marketplace entry owns on its own, so plugin.json never carries them.
 MARKETPLACE_ONLY_FIELDS = {"source", "category", "tags", "strict", "defaultEnabled"}
 
 # Fields plugin.json owns on its own: the version, and the listing fields Anthropic's directory reads only from plugin.json.
 PLUGIN_JSON_ONLY_FIELDS = {"version", "icon", "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl"}
 
-# Fields whose values are paths inside the plugin.
 COMPONENT_PATH_FIELDS = {"skills", "commands", "agents", "workflows", "hooks", "mcpServers", "lspServers", "outputStyles"}
 
 
@@ -58,7 +56,6 @@ def check_fields(entry: dict[str, Any], manifest: dict[str, Any], relative: Path
 
 
 def check_paths_exist(entry: dict[str, Any], manifest: dict[str, Any], base: Path) -> list[str]:
-    """Every component path either manifest declares has to exist."""
     name = entry["name"]
     problems: list[str] = []
 

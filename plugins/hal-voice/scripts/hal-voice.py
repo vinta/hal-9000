@@ -195,9 +195,7 @@ class CommonRule(TypedDict):
 
 
 class Rule(CommonRule, total=False):
-    # Required when detection is "matcher"
     matcher: str
-    # Required when detection is "regex"
     pattern: str
     # Optional on any detection, always as a pair: local "HH:MM" clock times, inclusive of `after` and exclusive of `before`
     after: str

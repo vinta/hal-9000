@@ -292,7 +292,6 @@ def write_cache(cache_file: str, payload: GrammarCache) -> None:
 
 
 def run_ollama_grammar_model(prompt: str, model: str) -> str | None:
-    # `think: false` disables reasoning tokens
     # `temperature: 0` and a `num_predict` cap keep output short and deterministic and prevent runaway generation from stalling the statusline
     body = json.dumps(
         {

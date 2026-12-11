@@ -133,7 +133,6 @@ class TestValidatePath:
 
 class TestUpdateSanitization:
     def test_extra_args_are_quoted(self, hal_instance, monkeypatch):
-        """extra_args with shell metacharacters must be quoted."""
         commands_run = []
 
         def mock_run(command, *, cwd=None, verbose=True):  # noqa: ARG001 unused-function-argument
@@ -320,7 +319,6 @@ class TestUnlink:
         assert hal_instance.dotfiles.data["links"] == []
 
     def test_moves_file_back_to_dest(self, hal_instance, hal_module, tmp_path):
-        """The single-file case the old copy2 handled keeps working under shutil.move."""
         src = tmp_path / "dotfiles" / ".zshrc"
         src.parent.mkdir(parents=True)
         src.write_text("from repo")
@@ -504,10 +502,7 @@ class TestMirrorLink:
 
 
 class TestCopyEntryMerge:
-    """_copy_entry merges directories instead of replacing them."""
-
     def test_preserves_dest_only_files(self, hal_instance, tmp_path):
-        """Files in dest that don't exist in src survive the sync."""
         src = tmp_path / "src"
         src.mkdir()
         (src / "from_src.txt").write_text("source content")
@@ -524,7 +519,6 @@ class TestCopyEntryMerge:
         assert (dest / "dest_only.txt").read_text() == "preserve me"
 
     def test_overwrites_matching_files(self, hal_instance, tmp_path):
-        """Files present in both src and dest get overwritten by src."""
         src = tmp_path / "src"
         src.mkdir()
         (src / "shared.txt").write_text("updated")
@@ -540,7 +534,6 @@ class TestCopyEntryMerge:
         assert (dest / "shared.txt").read_text() == "updated"
 
     def test_merges_nested_directories(self, hal_instance, tmp_path):
-        """Nested subdirectories are merged, not replaced."""
         src = tmp_path / "src" / "sub"
         src.mkdir(parents=True)
         (src / "new.txt").write_text("new")
@@ -557,7 +550,6 @@ class TestCopyEntryMerge:
         assert (tmp_path / "dest" / "sub" / "existing.txt").read_text() == "keep"
 
     def test_single_file_copy_still_overwrites(self, hal_instance, tmp_path):
-        """Non-directory copies still do a straight overwrite."""
         src = tmp_path / "src.txt"
         src.write_text("new content")
 
@@ -571,7 +563,6 @@ class TestCopyEntryMerge:
         assert dest.read_text() == "new content"
 
     def test_skips_ignored_single_file(self, hal_instance, tmp_path, capsys):
-        """Ignore patterns apply to single-file copies, not just directory trees."""
         src = tmp_path / ".DS_Store"
         src.write_text("junk")
         dest = tmp_path / "dest" / ".DS_Store"
@@ -602,7 +593,6 @@ class TestCopyEntryMerge:
         assert f"ignored {src / '.DS_Store'}" not in capsys.readouterr().out
 
     def test_patterns_are_glob_matched(self, hal_instance, hal_module, tmp_path):
-        """Patterns are globs, not literal names."""
         src = tmp_path / "src"
         src.mkdir()
         (src / "notes.tmp").write_text("scratch")
@@ -621,7 +611,6 @@ class TestCopyEntryMerge:
         assert not (dest / "notes.tmp").exists()
 
     def test_skips_ds_store(self, hal_instance, tmp_path):
-        """.DS_Store files in src are not copied to dest."""
         src = tmp_path / "src"
         src.mkdir()
         (src / ".DS_Store").write_text("junk")
@@ -655,7 +644,6 @@ class TestCopyEntryMerge:
         assert dest_file.read_text() == "new content"
 
     def test_overwrites_readonly_single_file(self, hal_instance, tmp_path):
-        """A single-file copy overwrites a read-only dest file, like the directory branch does."""
         src = tmp_path / "src.txt"
         src.write_text("new content")
 
@@ -670,7 +658,6 @@ class TestCopyEntryMerge:
         assert dest.read_text() == "new content"
 
     def test_skips_pycache_directory(self, hal_instance, tmp_path):
-        """__pycache__ directories in src are not copied to dest."""
         src = tmp_path / "src"
         (src / "__pycache__").mkdir(parents=True)
         (src / "__pycache__" / "mod.pyc").write_text("junk")
@@ -686,7 +673,6 @@ class TestCopyEntryMerge:
         assert not (dest / "__pycache__").exists()
 
     def test_skips_node_modules_directory(self, hal_instance, tmp_path):
-        """node_modules directories in src are not copied to dest."""
         src = tmp_path / "src"
         (src / "node_modules").mkdir(parents=True)
         (src / "node_modules" / "pkg.js").write_text("junk")
@@ -724,7 +710,6 @@ class TestSkipUnchanged:
         assert dest.read_text() == "BBBB"
 
     def test_copies_when_mtime_differs(self, hal_instance, tmp_path):
-        """Same size but different mtime still copies."""
         src = tmp_path / "src.txt"
         src.write_text("AAAA")
         dest = tmp_path / "dest.txt"
@@ -738,7 +723,6 @@ class TestSkipUnchanged:
         assert dest.read_text() == "AAAA"
 
     def test_copies_when_size_differs(self, hal_instance, tmp_path):
-        """Same mtime but different size still copies."""
         src = tmp_path / "src.txt"
         src.write_text("AAAA")
         dest = tmp_path / "dest.txt"
@@ -752,7 +736,6 @@ class TestSkipUnchanged:
         assert dest.read_text() == "AAAA"
 
     def test_skips_unchanged_files_inside_directory(self, hal_instance, tmp_path):
-        """Directory copies skip unchanged files but still copy changed ones."""
         src = tmp_path / "src"
         src.mkdir()
         (src / "same.txt").write_text("AAAA")
@@ -847,7 +830,6 @@ class TestSkipUnchanged:
         ]
 
     def test_reports_new_empty_directory_as_copy(self, hal_module, tmp_path):
-        """A directory created at dest counts as a copy even with no files in it."""
         said = []
         src = tmp_path / "src"
         src.mkdir()
@@ -877,7 +859,6 @@ class TestSkipUnchanged:
         assert first_lines[2].endswith(f" \033[1;31m({hal_module.Settings.BULK_COPY_ALARM} files)\033[0m")
 
     def test_no_color_keeps_terminal_output_plain(self, hal_module, tmp_path, monkeypatch):
-        """NO_COLOR turns color off even on a terminal."""
         monkeypatch.setenv("NO_COLOR", "1")
         monkeypatch.setattr(hal_module.sys.stdout, "isatty", lambda: True)
         said = []
@@ -894,7 +875,6 @@ class TestCopyEntryGlob:
     """_copy_entry expands a single `*`, copying each match with the star spliced into dest."""
 
     def test_pattern_copies_each_match(self, hal_instance, tmp_path):
-        """Each file matching the src pattern is copied; non-matching files are left alone."""
         src_dir = tmp_path / "projects"
         src_dir.mkdir()
         (src_dir / "acme.code-workspace").write_text("acme")
@@ -938,7 +918,6 @@ class TestCopyEntryGlob:
         assert (dest_dir / "acme" / "tmp" / "notes.txt").read_text() == "notes"
 
     def test_pattern_no_matches_is_noop(self, hal_instance, tmp_path):
-        """A pattern that matches nothing copies nothing and does not create the dest."""
         src_dir = tmp_path / "projects"
         src_dir.mkdir()
         dest_dir = tmp_path / "dropbox"
@@ -1002,7 +981,6 @@ class TestBackupRestore:
         assert dest.read_text() == "live data"
 
     def test_backup_preserves_dest_only_files(self, hal_instance, tmp_path):
-        """Backup is additive: files already in the backup destination survive."""
         src = tmp_path / "live"
         src.mkdir()
         (src / "current.txt").write_text("current")
@@ -1099,7 +1077,6 @@ class TestBackupRestore:
         assert local.read_text() == "untouched"
 
     def test_sync_ignores_backups(self, hal_instance, tmp_path):
-        """sync only processes links, never backup entries."""
         src = tmp_path / "live.txt"
         src.write_text("live data")
         dest = tmp_path / "dropbox" / "live.txt"
@@ -1185,7 +1162,6 @@ class TestBackupPrune:
         assert (dest / "orphan.txt").read_text() == "orphan"
 
     def test_yes_skips_confirmation(self, hal_instance, tmp_path):
-        """--yes deletes orphans without prompting."""
         src = tmp_path / "live"
         src.mkdir()
 
@@ -1674,7 +1650,6 @@ class TestBackupPrune:
 
 class TestArgParsing:
     def test_unknown_args_rejected_for_link(self, hal_module):
-        """Non-update commands should reject unknown arguments."""
         sys.argv = ["hal", "link", "--bogus", "somefile"]
         hal = hal_module.HAL9000()
         with pytest.raises(SystemExit) as exc_info:
@@ -1682,7 +1657,6 @@ class TestArgParsing:
         assert exc_info.value.code == 2
 
     def test_unknown_args_rejected_for_sync(self, hal_module):
-        """sync should also reject unknown arguments."""
         sys.argv = ["hal", "sync", "--unknown"]
         hal = hal_module.HAL9000()
         with pytest.raises(SystemExit) as exc_info:
@@ -1706,7 +1680,6 @@ class TestArgParsing:
         assert exc_info.value.code == 2
 
     def test_unknown_args_pass_through_for_update(self, hal_module, monkeypatch):
-        """update forwards unrecognized arguments instead of rejecting them."""
         forwarded = []
         monkeypatch.setattr(hal_module.HAL9000, "update", lambda _self, namespace: forwarded.append(namespace.extra_args))
         monkeypatch.setattr(sys, "argv", ["hal", "update", "--tags", "python"])

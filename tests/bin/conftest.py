@@ -7,7 +7,6 @@ import pytest
 
 @pytest.fixture
 def hal_module():
-    """Import bin/hal.py as a module."""
     hal_path = Path(__file__).resolve().parent.parent.parent / "bin" / "hal.py"
     spec = importlib.util.spec_from_file_location("hal", hal_path)
     assert spec is not None
@@ -20,5 +19,4 @@ def hal_module():
 
 @pytest.fixture
 def hal_instance(hal_module):
-    """Create a HAL9000 instance."""
     return hal_module.HAL9000()

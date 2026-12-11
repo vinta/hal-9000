@@ -25,13 +25,11 @@ SUBCOMMAND_SEPARATOR_RE = re.compile(r"&&|\|\||;|\||&|\n")
 # A leading `VAR=value` assignment, plus the wrappers that run their argument as the actual command, so the real binary can be found.
 COMMAND_PREFIX_RE = re.compile(r"^(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+|(?:timeout|time|nice|nohup|stdbuf|command|builtin|noglob|sudo|xargs)\s+)+")
 
-# The tools that move a file as itself, rather than sending a request that happens to have a body.
 TRANSFER_TOOLS = frozenset({"scp", "rsync"})
 
 URL_RE = re.compile(r"\bhttps?://([^/\s\"'`)]+)")
 LOCAL_HOST_RE = re.compile(r"(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\]|host\.docker\.internal)(?::\d+)?$")
 
-# Each entry is (regex, what the shape does) and is only consulted once the command is known to reach the network.
 EGRESS_SHAPES = [
     (re.compile(r"(?:^|\s)(?:-d|--data|--data-binary|--data-raw|--data-urlencode)\s*@"), "uploads a local file as the request body"),
     (re.compile(r"(?:^|\s)(?:-F|--form)\s*\S*=@"), "attaches a local file as a multipart form field"),

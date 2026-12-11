@@ -1,5 +1,4 @@
 #!/bin/bash
-# Install HAL 9000 statusline into Claude Code
 set -e
 
 REMOTE_URL="https://raw.githubusercontent.com/vinta/hal-9000/main/plugins/hal-statusline/hal-statusline.py"
