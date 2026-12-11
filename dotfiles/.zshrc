@@ -43,7 +43,7 @@ git_prompt_info() {
 PROMPT="%(?:%{$fg_bold[green]%}➜:%{$fg_bold[red]%}➜) %{$fg[yellow]%}%~%{$reset_color%}"
 PROMPT+='$(k8s_prompt_info)' # Must use single quote
 PROMPT+='$(git_prompt_info)' # Must use single quote
-PROMPT+=' '
+PROMPT+=" "
 
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
