@@ -3,6 +3,7 @@ typeset -U path PATH
 
 export ZSH="$HOME/.oh-my-zsh"
 
+# https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="robbyrussell"
 
 zstyle ':omz:update' mode disabled
