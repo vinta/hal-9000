@@ -6,6 +6,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="robbyrussell"
 
+# https://github.com/ohmyzsh/ohmyzsh/wiki/Settings#omzupdate-mode
 zstyle ':omz:update' mode disabled
 
 # https://github.com/ohmyzsh/ohmyzsh/wiki/Settings#disable_untracked_files_dirty
