@@ -76,6 +76,16 @@ Text: the ui tests work locally but the api mock return 500 on staging
 Output:
 the api mock "returns" 500 => 三人称単数の mock には returns を使う
 </example>
+<example comment="a correct question stays 'no issues'; never invent a fix">
+Text: did our hooks catch the typo before the commit?
+Output:
+no issues
+</example>
+<example comment="chat shorthand and hyphenated words are not errors">
+Text: what follow-up is left? headless at least?
+Output:
+no issues
+</example>
 </examples>
 
 Write every explanation after " => " in {language}. Keep the quoted correction in the user's words and keep "no issues" in English.
