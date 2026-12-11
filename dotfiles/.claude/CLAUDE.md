@@ -88,6 +88,7 @@
   - A loose end your change itself creates, such as a value that now has two shapes depending on where it came from, is part of the change: fix it in the same diff. Follow-ups are for what was there before, or what needs its own design or measurement.
   - When you correct a statement, or add a member to a set that is listed in several places (a table, a stage, a config key), search for the other copies of the statement and the other lists, tests included, and update them in the same change: a fix that reaches two of three copies leaves the third contradicting them.
 - Each change is purely behavioral or purely structural, never both: mixing the two makes changes harder to review, harder to revert, and easier to introduce subtle bugs.
+- Before a PR body, a report or a ticket check says a test covers a behaviour, including an existing test you cite, break the line that implements it (delete it or flip its condition), run that test, and restore the line: it counts only when it fails. A test can pass for a neighbouring reason, such as another check that refuses the same input.
 
 ### Surgical Changes
 
