@@ -13,9 +13,9 @@ Audit the agent-facing prose in the scope and replace as much of it as possible 
 
 A check enforces a rule only where the rule's reader runs, so give every file a **reach** before judging its claims:
 
-- **repo**: read by agents working in this repo (its instruction files, project rules, project skills). This repo's tests, lints, and CI can enforce any claim a file in the repo shows. A claim only a tool call shows is a hook candidate, as under global reach, kept in the project's own agent config.
-- **shipped**: installed into other projects (published skills, plugins, templates), where this repo's tests never run. Only a claim about the shipped files themselves (frontmatter, manifests, lists kept in sync) moves into this repo's tests. A runtime instruction, one that tells a user's agent what to do, is a **script candidate** when its pass/fail can be decided mechanically from that agent's output: a script shipped beside the text and tested in this repo, with a one-line pointer in place of the prose. Write it for the runtime floor the repo sets for shipped code. Every other runtime instruction stays prose.
-- **global**: loaded in every project on the user's machine (user-level rules and instruction files the repo holds, as a dotfiles repo does). Only a claim about those files themselves moves into this repo's tests. A rule is a **hook candidate** when its pass/fail can be decided mechanically from a tool call or an edited file. It becomes a permission rule when a command pattern is enough and a hook otherwise, kept in the user-level agent config the repo holds; a hook gets its test in this repo. The rule's prose stays unless the check runs in every agent and session that loads the rule. Every other global rule stays prose.
+- **repo**: Read by agents working in this repo (its instruction files, project rules, project skills). This repo's tests, lints, and CI can enforce any claim a file in the repo shows. A claim only a tool call shows is a hook candidate, as under global reach, kept in the project's own agent config.
+- **shipped**: Installed into other projects (published skills, plugins, templates), where this repo's tests never run. Only a claim about the shipped files themselves (frontmatter, manifests, lists kept in sync) moves into this repo's tests. A runtime instruction, one that tells a user's agent what to do, is a **script candidate** when its pass/fail can be decided mechanically from that agent's output: a script shipped beside the text and tested in this repo, with a one-line pointer in place of the prose. Write it for the runtime floor the repo sets for shipped code. Every other runtime instruction stays prose.
+- **global**: Loaded in every project on the user's machine (user-level rules and instruction files the repo holds, as a dotfiles repo does). Only a claim about those files themselves moves into this repo's tests. A rule is a **hook candidate** when its pass/fail can be decided mechanically from a tool call or an edited file. It becomes a permission rule when a command pattern is enough and a hook otherwise, kept in the user-level agent config the repo holds; a hook gets its test in this repo. The rule's prose stays unless the check runs in every agent and session that loads the rule. Every other global rule stays prose.
 
 Take each file's reach from what the repo declares: a manifest or marketplace file that publishes a directory, a link map that installs files into the home directory. A reach or a runtime floor the repo does not settle is an open decision for the checkpoint.
 
@@ -26,9 +26,9 @@ Keep one file, `enforce-agent-rules-progress.md` at the repo root, as the only p
 ## Steps
 
 1. **Inventory.** List every file in scope with its byte size and reach, and give every claim in it one class:
-   - **restates**: says what code, types, or config already say.
-   - **enforceable**: a machine can decide pass/fail. Its reach decides what it becomes: a lint rule, compiler check, typed API, or test; a script candidate; or a hook candidate.
-   - **judgment**: only a reader can decide, or the file is shipped and only a tool call shows the claim, so no check reaches it. Stays as written.
+   - **restates**: Says what code, types, or config already say.
+   - **enforceable**: A machine can decide pass/fail. Its reach decides what it becomes: a lint rule, compiler check, typed API, or test; a script candidate; or a hook candidate.
+   - **judgment**: Only a reader can decide, or the file is shipped and only a tool call shows the claim, so no check reaches it. Stays as written.
 
    For each enforceable claim a file in the repo shows, run the check you would add over exactly the files its prose covers and record whether the convention holds today. One that already has violations goes in the report with them, never into a check that fails on day one. A script or hook candidate's check reads an agent's output or tool calls, which no file in the repo holds: record `cannot check here` instead. Done when the progress file holds every file's size and reach, every claim's class, and every enforceable claim's holds-today result or `cannot check here`.
 
