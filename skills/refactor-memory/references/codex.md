@@ -2,13 +2,13 @@
 
 ## Target and evidence
 
-Fetch the [Codex memory guide](https://learn.chatgpt.com/docs/customization/memories). Use the memory directory and update contract supplied in the active session. If no location is supplied, inspect `$CODEX_HOME/memories/`, with `~/.codex` as the default Codex home.
+Follow the active session's update contract. Use the directory the user or session specifies. Otherwise check the [Codex memory guide](https://learn.chatgpt.com/docs/customization/memories.md#local-memory-storage), client and effective settings to identify the active store under `$CODEX_HOME` (default `~/.codex`). Check for both `memories/` and `memories_v2/`. During migration, the client can write to both while reading from only one.
 
 Before promising a change, state whether the session permits direct application or writing an update note. For note-only updates, describe the action as submitting a request and reserve completion claims for verified generated results.
 
 Storage is shared across projects by default. Unless the user names another scope, audit the current project's entries and applicable user preferences. A directory argument selects storage, not an all-project audit. Expand to the whole store only when requested, and preserve the scope of project-specific claims.
 
-Use the supplied memory summary, or read `memory_summary.md` if it was not supplied. Search `MEMORY.md` for the selected project, paths, and topics, then read the matching sections in full. Follow their evidence references only as needed to verify claims. For a whole-store audit, inventory the full registry. Compare with applicable `AGENTS.md` files and the repositories the entries describe.
+Use the supplied summary or read the active store's summary. For stores with `memory_summary.md` and `MEMORY.md`, search `MEMORY.md` for the selected project, paths and topics. For other layouts, locate the corresponding entries using the session's guidance. Read matching sections in full and follow evidence references as needed to verify claims. For a whole-store audit, inventory the full registry. Compare with applicable `AGENTS.md` files and the repositories the entries describe.
 
 When the update mechanism uses change notes, inspect relevant existing notes alongside generated memory. Honor explicit superseding requests within their selected scope, preserve unrelated decisions, and avoid resubmitting an unchanged request.
 
