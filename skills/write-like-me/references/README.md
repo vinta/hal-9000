@@ -9,7 +9,7 @@ Where the voice evidence in [style-spec.md](style-spec.md) and [exemplars.md](ex
 
 ## Published sources
 
-Every quote in these files comes from published text:
+Every quote in these files comes from published text, except the chat lines marked as quoted with approval:
 
 - Blog posts on vinta.ws:
   - [Claude Code and Codex: Things I Learned After Using Them Every Day](https://vinta.ws/code/claude-code-useful-plugins-skills-and-mcps.html) — the heaviest-weight source, the actively maintained current voice
