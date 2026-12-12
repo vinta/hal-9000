@@ -46,7 +46,7 @@ Offer the top unexplored areas by number and name, plus "Enough, hand off". Give
 
 In the first round, also ask a past-tense premortem question such as "It's three months later and this failed. What broke?" Treating failure as a given invites a concrete explanation. The answer may reveal the real goal, so update the ranking. Add one question about the user's goal or familiarity only if research left it unclear.
 
-Wait for the user's choice. If they say "You pick", explore the highest-ranked open area and record that choice as an assumption.
+Wait for the user's choice. If they say "You pick", explore the highest-ranked open area and record the pick as a named assumption.
 
 ## Explore one level at a time
 
@@ -56,7 +56,7 @@ Stop and say why when the user chooses "Enough", a round uncovers nothing new or
 
 ## Hand off
 
-- **Map** — Summarize what each exploration settled. Give each unexplored area its usual default. List each assumption you made as a separate bullet and cite sources for further reading.
+- **Map** — Explored areas with what each exploration settled. Unexplored areas, each with the usual practice as its default. Named assumptions, with every open point you resolved by guessing as its own bullet. Sources, so the user can dig deeper.
 - **Prompt draft** — Write a prompt the user can send. Incorporate what was settled and list open questions with their defaults.
 - **Next steps** — Offer to stress-test decisions with `grilling`, get recommendations through `best-practices` or enter plan mode. Leave those steps to the user to request.
 
