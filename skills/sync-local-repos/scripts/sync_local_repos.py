@@ -2,7 +2,8 @@
 """Fast-forward the default branch from origin in the repo at argv[1], or in every
 repo directly inside it when it is a plain folder, then rebase the branch checked
 out at argv[2] onto origin's default branch.
-Prints STOP and exits 1 whenever the rebase needs a human decision."""
+Exits 1 when a repo line says FAIL, or when the rebase needs a human decision
+and prints STOP."""
 
 from __future__ import annotations
 
