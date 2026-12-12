@@ -8,9 +8,6 @@ curl -sfL https://learn.chatgpt.com/docs/config-file/config-basic.md -o <scratch
 curl -sfL https://learn.chatgpt.com/docs/config-file/config-advanced.md -o <scratchpad>/codex-config-advanced.md
 curl -sfL https://learn.chatgpt.com/docs/config-file/config-reference.md -o <scratchpad>/codex-config-reference.md
 curl -sfL https://learn.chatgpt.com/docs/config-file/environment-variables.md -o <scratchpad>/codex-environment-variables.md
-
-rg -n '^## |^[[:space:]]+key:' <scratchpad>/codex-config-reference.md
-rg -n '^## |^\|[[:space:]]*`[A-Z][A-Z0-9_]*`' <scratchpad>/codex-environment-variables.md
 ```
 
 Keep the `config.toml` and `requirements.toml` inventories separate. Check for one `key:` per `ConfigTable` object. Keys can use either quote style and repeat within or across sections. Read every matching object through its closing `},` and follow its explanatory links. Match placeholders such as `model_providers.<id>.env_key` to actual table names. Include the user-defined variable names those entries reference alongside the public environment table rows.
