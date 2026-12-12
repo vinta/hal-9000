@@ -32,23 +32,23 @@ Even for a one-line edit, read the full text of each guide the references requir
 
 ## Audit
 
-- **Frontmatter** — Judge each key before the body. Check how users, other skills and instruction files invoke the skill.
+- **Frontmatter**: Judge each key before the body. Check how users, other skills and instruction files invoke the skill.
   - Set `disable-model-invocation: true` for manual-only skills. Omit it if the model should select the skill or if another skill, `CLAUDE.md` or `AGENTS.md` calls it.
   - Set `user-invocable: false` when the user never runs the skill by hand.
   - Include `argument-hint` when the skill takes arguments. Otherwise omit it.
   - Use `context: fork` when the arguments fully specify the work and it needs no conversation history.
   - Pin `model` or `effort` only after the inherited setting failed on the current model. Earlier tuning may no longer apply. Pin `model` only for a fork or a skill that owns the whole turn.
-- **Description** — Lead with when to use the skill. Name each trigger once and distinguish the closest request that should skip it. For manual-only skills, write a one-line summary for the user.
-- **Body** — Keep actions, constraints, completion criteria and pointers every run needs. Require a fixed order only where correctness depends on it. Write standing instructions because the body stays in context without being reread.
-- **Supporting files** — Check that `SKILL.md` says what each file provides and when to read or run it. Exempt files the platform reads directly, such as Codex's `agents/openai.yaml`, from the link requirement. Apply the body's criteria to instructions in each file for the runs that reach it.
+- **Description**: Lead with when to use the skill. Name each trigger once and distinguish the closest request that should skip it. For manual-only skills, write a one-line summary for the user.
+- **Body**: Keep actions, constraints, completion criteria and pointers every run needs. Require a fixed order only where correctness depends on it. Write standing instructions because the body stays in context without being reread.
+- **Supporting files**: Check that `SKILL.md` says what each file provides and when to read or run it. Exempt files the platform reads directly, such as Codex's `agents/openai.yaml`, from the link requirement. Apply the body's criteria to instructions in each file for the runs that reach it.
 
 Give every item in scope exactly one verdict. Cover each frontmatter key, body instruction and supporting file, plus each instruction inside files the model reads.
 
-- **Contradiction** — Two instructions cannot both hold, or the body breaks a frontmatter promise, as when a fork relies on conversation history. Record both sides.
-- **Delete** — Removing it changes nothing for any reader, or a guide recommends retiring an older model's workaround and no reader still needs it. Check defaults against the guides. Look for familiar explanations, empty emphasis, repeated examples of the same case, unreachable files and text duplicating a script or file the skill uses. Preserve when to run a script and how to act on its output.
-- **Demote** — Link conditional guidance directly from `SKILL.md` to a file under `references/`. Move deterministic checks to `scripts/`, even if every run needs them. Propose a separate skill only when the workflow needs its own trigger or another skill must invoke it.
-- **Rewrite** — Preserve the meaning while meeting the guides. Replace feature lists with triggers, give steps completion criteria and explain the desired behavior behind prohibitions or emphatic rules. Trim repetition, familiar definitions and empty emphasis. Retain reasons and the only example of each distinct case, since both steer behavior. Prefer wording a guide tested for this instruction if all readers allow it. Otherwise use the shortest equivalent. Address the model as "you" and refer to the human as "the user", preserving the speaker's voice in quotes.
-- **Keep** — At least one reader needs it, it works for the others and no shorter wording works as well.
+- **Contradiction**: Two instructions cannot both hold, or the body breaks a frontmatter promise, as when a fork relies on conversation history. Record both sides.
+- **Delete**: Removing it changes nothing for any reader, or a guide recommends retiring an older model's workaround and no reader still needs it. Check defaults against the guides. Look for familiar explanations, empty emphasis, repeated examples of the same case, unreachable files and text duplicating a script or file the skill uses. Preserve when to run a script and how to act on its output.
+- **Demote**: Link conditional guidance directly from `SKILL.md` to a file under `references/`. Move deterministic checks to `scripts/`, even if every run needs them. Propose a separate skill only when the workflow needs its own trigger or another skill must invoke it.
+- **Rewrite**: Preserve the meaning while meeting the guides. Replace feature lists with triggers, give steps completion criteria and explain the desired behavior behind prohibitions or emphatic rules. Trim repetition, familiar definitions and empty emphasis. Retain reasons and the only example of each distinct case, since both steer behavior. Prefer wording a guide tested for this instruction if all readers allow it. Otherwise use the shortest equivalent. Address the model as "you" and refer to the human as "the user", preserving the speaker's voice in quotes.
+- **Keep**: At least one reader needs it, it works for the others and no shorter wording works as well.
 
 ## Get decisions and apply changes
 

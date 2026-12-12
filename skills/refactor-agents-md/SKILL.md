@@ -39,16 +39,16 @@ Even for a one-line edit, read the full text of each guide the references requir
 
 ## Audit
 
-- **User-level** — Keep guidance that applies across all projects.
-- **Project-level** — Keep what readers can't infer from the code, such as a one-sentence project description, unexpected commands, domain concepts or gotchas. Propose deleting restatements of the code and volatile details like file trees because they go stale.
+- **User-level**: Keep guidance that applies across all projects.
+- **Project-level**: Keep what readers can't infer from the code, such as a one-sentence project description, unexpected commands, domain concepts or gotchas. Propose deleting restatements of the code and volatile details like file trees because they go stale.
 
 Give every instruction in scope exactly one verdict.
 
-- **Contradiction** — Two instructions or reader requirements cannot both hold. Record both sides.
-- **Delete** — Removing it changes nothing for any reader, or a guide recommends retiring an older model's workaround and no reader still needs it. Check defaults against the guides. Look for vague advice like "write clean code" and repeated examples of the same case. If deletion depends on the shipped system prompt, run the Claude Code reference's probe for every Claude reader.
-- **Demote** — Only some paths or tasks need it. Choose a destination from the references that reaches every reader when needed. Propose a skill for a multi-step workflow. If no destination reaches all readers, keep the instruction in place.
-- **Rewrite** — Preserve the meaning while meeting the guides. Trim repetition, familiar definitions and empty emphasis. Retain reasons and the only example of each distinct case, since both steer behavior. Prefer wording a guide tested for this instruction if all readers allow it. Otherwise use the shortest equivalent. Address the model as "you" and refer to the human as "the user", preserving the speaker's voice in quotes.
-- **Keep** — At least one reader needs it, it works for the others and no shorter wording works as well.
+- **Contradiction**: Two instructions or reader requirements cannot both hold. Record both sides.
+- **Delete**: Removing it changes nothing for any reader, or a guide recommends retiring an older model's workaround and no reader still needs it. Check defaults against the guides. Look for vague advice like "write clean code" and repeated examples of the same case. If deletion depends on the shipped system prompt, run the Claude Code reference's probe for every Claude reader.
+- **Demote**: Only some paths or tasks need it. Choose a destination from the references that reaches every reader when needed. Propose a skill for a multi-step workflow. If no destination reaches all readers, keep the instruction in place.
+- **Rewrite**: Preserve the meaning while meeting the guides. Trim repetition, familiar definitions and empty emphasis. Retain reasons and the only example of each distinct case, since both steer behavior. Prefer wording a guide tested for this instruction if all readers allow it. Otherwise use the shortest equivalent. Address the model as "you" and refer to the human as "the user", preserving the speaker's voice in quotes.
+- **Keep**: At least one reader needs it, it works for the others and no shorter wording works as well.
 
 ## Get decisions and apply changes
 

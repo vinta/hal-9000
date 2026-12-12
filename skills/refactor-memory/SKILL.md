@@ -36,11 +36,11 @@ Inventory entries as the reference directs. Check claims against applicable inst
 
 Give every entry in scope exactly one verdict, with its location and evidence.
 
-- **Contradiction** — A claim conflicts with another memory, a current instruction or the code it describes. Record both sides.
-- **Delete** — No future action depends on it. Look for completed work, settled questions and facts you confirmed a lookup would recover. Delete outright without leaving a completion or sync record.
-- **Rewrite** — The claim is sound but its recall cue disagrees with the body, a reference is broken, a date is relative or duplicate entries should merge.
-- **Promote** — A standing instruction changes future behavior and is missing from its destination. Name the destination using the platform reference. Use a skill for a multi-step workflow. Tool behavior alone doesn't qualify.
-- **Keep** — The entry earns its place in the index or summary as written.
+- **Contradiction**: A claim conflicts with another memory, a current instruction or the code it describes. Record both sides.
+- **Delete**: No future action depends on it. Look for completed work, settled questions and facts you confirmed a lookup would recover. Delete outright without leaving a completion or sync record.
+- **Rewrite**: The claim is sound but its recall cue disagrees with the body, a reference is broken, a date is relative or duplicate entries should merge.
+- **Promote**: A standing instruction changes future behavior and is missing from its destination. Name the destination using the platform reference. Use a skill for a multi-step workflow. Tool behavior alone doesn't qualify.
+- **Keep**: The entry earns its place in the index or summary as written.
 
 Run the platform's index or summary checks. Check discoverability, project scope, duplicate claims and evidence links. Propose layout changes where needed.
 

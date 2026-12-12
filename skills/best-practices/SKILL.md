@@ -20,8 +20,8 @@ Check the project's dependencies, versions, helpers and configuration. Include r
 
 Dedicate a query to pitfalls, such as "common mistakes with X" or "X gotchas in production". Issue threads, migration guides and postmortems often cover failures that introductory docs miss.
 
-- **Narrow** — If one tool's docs or issue tracker can settle the whole request, research it yourself. Run independent lookups in parallel.
-- **Broad** — For design choices, alternatives or setups spanning tools, split the work into 2–4 distinct queries. A CI design question stays broad even if it includes a single CLI check. Alongside the pitfalls query, dedicate one to how leading open source projects or production teams solve the problem. Their practice can differ from official guidance.
+- **Narrow**: If one tool's docs or issue tracker can settle the whole request, research it yourself. Run independent lookups in parallel.
+- **Broad**: For design choices, alternatives or setups spanning tools, split the work into 2–4 distinct queries. A CI design question stays broad even if it includes a single CLI check. Alongside the pitfalls query, dedicate one to how leading open source projects or production teams solve the problem. Their practice can differ from official guidance.
 
 ## Run the research
 

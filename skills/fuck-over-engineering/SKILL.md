@@ -29,10 +29,10 @@ A cut must remove lines or concepts. Moving code between files alone saves neith
 
 ## Verify each finding
 
-- **Usage** — Cite caller or implementation counts. Trace dynamic dispatch, entry points, hooks and tests beyond text matches. Report uncertain counts as unknown. A published package can have external callers, so keep public exports unless you have evidence beyond zero internal callers.
-- **Unreachable inputs** — For an unreachable branch or unset flag, cite what rules out the input. Check upstream validation, all assignment sites or the commit that introduced it.
-- **Replacements** — Check that the replacement preserves behavior. For `stdlib:` and `native:`, verify the feature and its availability in supported versions against current docs, using `find-docs` when available. Cite the feature and version.
-- **External effects** — Where code declares resources, schemas or scheduled jobs, state what each cut would change outside the repo or what remains unknown. Removing or renaming a declaration can destroy or replace the underlying resource.
+- **Usage**: Cite caller or implementation counts. Trace dynamic dispatch, entry points, hooks and tests beyond text matches. Report uncertain counts as unknown. A published package can have external callers, so keep public exports unless you have evidence beyond zero internal callers.
+- **Unreachable inputs**: For an unreachable branch or unset flag, cite what rules out the input. Check upstream validation, all assignment sites or the commit that introduced it.
+- **Replacements**: Check that the replacement preserves behavior. For `stdlib:` and `native:`, verify the feature and its availability in supported versions against current docs, using `find-docs` when available. Cite the feature and version.
+- **External effects**: Where code declares resources, schemas or scheduled jobs, state what each cut would change outside the repo or what remains unknown. Removing or renaming a declaration can destroy or replace the underlying resource.
 
 ## Report ranked cuts
 
