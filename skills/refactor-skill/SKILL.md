@@ -1,6 +1,6 @@
 ---
 name: refactor-skill
-description: Use when about to refactor or refine an existing skill, its SKILL.md or sibling files, from a full restructure down to a one-line wording fix; a change that looks too small to need this skill is not an exemption. Not for creating a skill from scratch
+description: Use when auditing or editing an existing skill's SKILL.md or supporting files, even for a one-line fix or layout change. Skip requests to create a skill or simply read or run one.
 argument-hint: "[skill name | path/to/SKILL.md]"
 allowed-tools:
   - WebFetch(domain:platform.claude.com)
@@ -9,34 +9,53 @@ allowed-tools:
   - Edit(**/skills/**)
 ---
 
-# Overview
+# Refactor a skill
 
-Refactor a skill. Conditional material moves behind a pointer; unnecessary material leaves the skill.
-
-## Instructions
+Judge each instruction against every model that uses the skill. Keep shared instructions in `SKILL.md` and link to conditional guidance where readers need it.
 
 Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when available.
 
-1. **Pick the target.** If the invocation names one, resolve it to its `SKILL.md`. Otherwise ask which skill. For a full audit, read `SKILL.md` and every sibling file in its directory. For a targeted change, read `SKILL.md`, affected files, and references needed to assess their interactions. That change sets the scope: the verdicts below cover the lines it adds or touches, the rest of the skill stays as it is, and anything noticed there is a follow-up.
+## Identify the skill and its readers
 
-2. **Fetch the guides.** The platform and model guides below calibrate the delete, demote, and rewrite verdicts. Read each page's full text, not a fetch tool's summary of it: a summary misquotes long pages and misses parts of them.
-   - For Claude, use the target skill's `model:` frontmatter, defaulting to `fable` when unset or `inherit`. For GPT, target `gpt-6.3-astra`. Follow the matching reference:
-     - **A Claude model**: [references/claude-code.md](references/claude-code.md).
-     - **A GPT model**: [references/codex.md](references/codex.md).
+Identify the skill and its readers from the request and context. Ask only about remaining ambiguity. Resolve the skill name or path to its `SKILL.md`.
 
-3. **Audit.** Give exactly one verdict to everything in scope: each frontmatter key, each body instruction, each sibling file, and each instruction inside a sibling file the model reads. Judge each against its bar below. Done when nothing in scope lacks a verdict.
-   - **contradiction**: conflicts with another instruction, or the frontmatter promises what the body does not deliver, such as a `context: fork` skill whose body assumes conversation history. Record both sides.
-   - **delete**: fails the no-op test, meaning the model the skill targets would behave the same without it, or the fetched pages say to remove it because it was written for an earlier model's habits. Judge defaults against those pages, not memory. Covers explanations of what the model already knows, emphasis that carries no instruction, sibling files neither `SKILL.md` nor the harness reaches, an example of a case the line's other examples already show, and text restating what a script the skill runs or a file it reads already says, except when to run the script and how to act on its output.
-   - **demote**: real content that only some runs of the skill reach, or a check a script can decide, even when every run reaches it. Destinations: a file under `references/` linked from `SKILL.md`, one level deep; a script under `scripts/` when the steps are deterministic; a separate skill only when it needs its own trigger or another skill must reach it. Name the destination.
-   - **rewrite**: right meaning, phrasing falls short of the fetched pages: a description that names features instead of triggers, a step with no completion criterion, a prohibition with no positive target, a rule shouted in capitals instead of explained. Also a rewrite when the line carries words that fail the no-op test on their own: a duplicate of another line, a definition of a term the model knows, or emphasis; a rationale, or the only example of a case, stays, since both steer the model. Among wordings that pass the bar, the shortest wins. Voice follows the system prompt: the body addresses the model as "you" and names the human as "the user", so "I" or "my" for the human, and "Claude" or "the agent" for the model, are rewrites; words quoted as user speech keep their own voice.
-   - **keep**: earns its cost as written, and no shorter wording has the same effect.
+Read both references for a shared skill. Otherwise read only the relevant one.
 
-   The bar per part:
-   - **Frontmatter** (each key a decision, judged before the body): `disable-model-invocation: true` when only the user ever names the skill; omitted when the agent must reach the skill on its own, or another skill or a `CLAUDE.md` line invokes it. `user-invocable: false` when the human never runs it by hand. `context: fork` when the arguments fully specify the work and the body needs no conversation history. `model` and `effort` only when a run at the inherited value failed on the model the skill now runs on, since a level tuned on an earlier model does not carry over, and `model` only on a `context: fork` skill or one that owns the whole turn. `argument-hint` present when the skill takes arguments, absent when it does not.
-   - **Description** (loaded into every session): every word does triggering work. Leads with when to use, names each distinct trigger once, marks the near miss it must not fire on. A user-invoked skill gets a one-line human-facing summary with no trigger list.
-   - **Body** (in context from invocation to session end): actions, constraints, completion criteria, or reference every path through the skill needs. Require a fixed order only where correctness depends on it; route conditional workflows to supporting files. Written as standing instructions, since the body is never re-read.
-   - **Sibling files** (loaded only when reached): each has a pointer in `SKILL.md` stating what it is and when to read it, or for a script, when to run it. A file with no pointer is unreachable, unless the harness reads it itself, as Codex reads `agents/openai.yaml`. Inside a file the model reads, each instruction meets the body's bar for the runs that reach the file: the pointer shows the file is reachable, not that every line in it is needed.
+- [Claude Code](references/claude-code.md) covers platform and model guides. Use the target skill's `model` field, defaulting to `fable` when absent or set to `inherit`.
+- [Codex](references/codex.md) covers skill and prompting guidance for `gpt-6.3-astra`.
 
-4. **Get decisions.** Reuse changes and verdicts the user already authorized. Resolve contradictions from instruction priority and explicit user intent where possible; for each unresolved one, ask with `AskUserQuestion` or `request_user_input`, each conflicting version an option. Present any remaining delete and demote proposals and collect sign-off; rewrites need none unless the user asked to review them first. Leave unapproved proposals untouched.
+For a full audit, read every file in the skill directory. For a targeted edit, read `SKILL.md`, the affected files and any references needed to understand their interactions, but audit and change only lines the request adds or touches. Report unrelated findings as follow-ups.
 
-5. **Rewrite.** Apply the authorized changes, the resolved contradictions, the rewrites, and the signed-off deletes and demotes in one pass, without asking again. Apply only those: anything else noticed while editing is a follow-up to report in the final message. Keep the directory name and the `name` field, since renaming changes the slash command. Done when every audited item landed where its verdict says: kept, rewritten, demoted, or deleted. When the description changed, name a trigger test in the final message: `claude plugin eval` with a `tool_used: Skill` grader in Claude Code, or the `skill-creator` skill's forward-testing in Codex.
+## Fetch the guides
+
+Even for a one-line edit, read the full text of each guide the references require for this task. Where a reference names sections, read those sections in full. Summaries can omit or misquote instructions. Reuse current pages already read in this conversation. Proceed once you've read every applicable guide for each reader or told the user which pages failed to load.
+
+## Audit
+
+- **Frontmatter** — Judge each key before the body. Check how users, other skills and instruction files invoke the skill.
+  - Set `disable-model-invocation: true` for manual-only skills. Omit it if the model should select the skill or if another skill, `CLAUDE.md` or `AGENTS.md` calls it.
+  - Set `user-invocable: false` when the user never runs the skill by hand.
+  - Include `argument-hint` when the skill takes arguments. Otherwise omit it.
+  - Use `context: fork` when the arguments fully specify the work and it needs no conversation history.
+  - Pin `model` or `effort` only after the inherited setting failed on the current model. Earlier tuning may no longer apply. Pin `model` only for a fork or a skill that owns the whole turn.
+- **Description** — Lead with when to use the skill. Name each trigger once and distinguish the closest request that should skip it. For manual-only skills, write a one-line summary for the user.
+- **Body** — Keep actions, constraints, completion criteria and pointers every run needs. Require a fixed order only where correctness depends on it. Write standing instructions because the body stays in context without being reread.
+- **Supporting files** — Check that `SKILL.md` says what each file provides and when to read or run it. Exempt files the platform reads directly, such as Codex's `agents/openai.yaml`, from the link requirement. Apply the body's criteria to instructions in each file for the runs that reach it.
+
+Give every item in scope exactly one verdict. Cover each frontmatter key, body instruction and supporting file, plus each instruction inside files the model reads.
+
+- **Contradiction** — Two instructions cannot both hold, or the body breaks a frontmatter promise, as when a fork relies on conversation history. Record both sides.
+- **Delete** — Removing it changes nothing for any reader, or a guide recommends retiring an older model's workaround and no reader still needs it. Check defaults against the guides. Look for familiar explanations, empty emphasis, repeated examples of the same case, unreachable files and text duplicating a script or file the skill uses. Preserve when to run a script and how to act on its output.
+- **Demote** — Link conditional guidance directly from `SKILL.md` to a file under `references/`. Move deterministic checks to `scripts/`, even if every run needs them. Propose a separate skill only when the workflow needs its own trigger or another skill must invoke it.
+- **Rewrite** — Preserve the meaning while meeting the guides. Replace feature lists with triggers, give steps completion criteria and explain the desired behavior behind prohibitions or emphatic rules. Trim repetition, familiar definitions and empty emphasis. Retain reasons and the only example of each distinct case, since both steer behavior. Prefer wording a guide tested for this instruction if all readers allow it. Otherwise use the shortest equivalent. Address the model as "you" and refer to the human as "the user", preserving the speaker's voice in quotes.
+- **Keep** — At least one reader needs it, it works for the others and no shorter wording works as well.
+
+## Get decisions and apply changes
+
+Honor prior approvals. Resolve conflicts by instruction priority and explicit user intent. For each unresolved conflict, offer the competing versions as choices. Get approval for remaining deletions and demotions, showing each proposed destination. Rewrites need approval only if the user requested review.
+
+Check references before removing or moving guidance. Apply the requested changes, resolved conflicts, rewrites and approved deletions or demotions together. Update affected pointers. Keep the directory name and `name` field to preserve the slash command. Verify the diff against each verdict and leave unapproved proposals untouched.
+
+When a change addresses a mistake in this session, check the rest of the session's work for the same mistake. Fix or report each recurrence before replying.
+
+If the description changed, name a trigger test in the final message. Use `claude plugin eval` with a `tool_used: Skill` grader in Claude Code or the `skill-creator` skill's forward-testing in Codex.
