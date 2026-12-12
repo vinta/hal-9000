@@ -20,12 +20,12 @@ Leave correctness, security and performance findings to a code review. Preserve 
 
 A cut must remove lines or concepts. Moving code between files alone saves neither. Favor a few substantial cuts.
 
-- `delete:` — Remove dead code, unused flexibility, speculative features or unreachable branches without replacement.
-- `reuse:` — Replace custom or near-duplicate code with a helper already in the repo or an installed dependency. Name the helper.
-- `stdlib:` — Replace custom code or a dependency with a standard library function. Name the function.
-- `native:` — Replace code or a dependency with a platform feature. Name the feature.
-- `yagni:` — Look for abstractions with one implementation, factories with one product, wrappers that only delegate, files with one export, unused settings or flags and layers with one caller.
-- `shrink:` — Show the same logic in fewer lines with no loss of readability. A two-line saving qualifies only if it removes a concept.
+- `delete`: Remove dead code, unused flexibility, speculative features or unreachable branches without replacement.
+- `reuse`: Replace custom or near-duplicate code with a helper already in the repo or an installed dependency. Name the helper.
+- `stdlib`: Replace custom code or a dependency with a standard library function. Name the function.
+- `native`: Replace code or a dependency with a platform feature. Name the feature.
+- `yagni`: Look for abstractions with one implementation, factories with one product, wrappers that only delegate, files with one export, unused settings or flags and layers with one caller.
+- `shrink`: Show the same logic in fewer lines with no loss of readability. A two-line saving qualifies only if it removes a concept.
 
 ## Verify each finding
 
