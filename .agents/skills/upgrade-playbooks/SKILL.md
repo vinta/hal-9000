@@ -20,7 +20,7 @@ Drift takes three forms, and all three are checked against the same source — t
 
 A **release line** is the version prefix a project treats as a stable series: Node `24.x`, Python `3.14.x`, kubectl `1.35.x`. Every bump stays inside the line (`24.15.0` -> `24.18.0` is in-line for Node because Node's line is the major). When a newer line exists (Node 26, Python 3.15, kubectl 1.36), keep the pin on its current line and report the newer line in the final summary so the user can decide.
 
-## 1. Scan
+## Scan
 
 ```bash
 grep -rn -E '^# https?://|^- name:' playbooks/roles/*/tasks/main.yml
@@ -28,7 +28,7 @@ grep -rn -E '^# https?://|^- name:' playbooks/roles/*/tasks/main.yml
 
 Adjacent line numbers pair each URL with the task it documents. Done when every install task is listed with its role, its doc URL, and any version pinned in its name, command body, or download URL.
 
-## 2. Read the upstream docs
+## Read the upstream docs
 
 Take all three answers from each doc URL, fetching its page once:
 
@@ -38,16 +38,16 @@ Take all three answers from each doc URL, fetching its page once:
 
 Done when every task has today's version, install commands, and final URL, each from a fetch made in this run. Anything recalled from training data is stale by definition.
 
-## 3. Edit
+## Edit
 
 Apply version and link drift, matching the surrounding task style:
 
 - **Version**: Replace the old version at every occurrence in the role: the task `name:`, each command line, and any URL. Done when grepping the file for the old version returns nothing.
 - **Link**: Repoint the `#` comment at the URL that resolved.
 
-Keep each task's install method, and note each tool whose page recommends a different macOS method for §7. A page that ranks nothing recommends every method it lists, so note a tool only when its task's method is no longer among them.
+Keep each task's install method, and note each tool whose page recommends a different macOS method for Offer method switches. A page that ranks nothing recommends every method it lists, so note a tool only when its task's method is no longer among them.
 
-## 4. Match the collection pin to brew's ansible
+## Match the collection pin to brew's ansible
 
 `playbooks/collections/requirements.yml` pins `community.general`, the collection supplying the `homebrew`, `homebrew_tap`, and `homebrew_cask` modules the roles install through. Upstream releases do not drive this pin — the brew-installed ansible does. Locally, `ansible-playbook` and `make lint` both load the copy brew bundles; only CI, which has no brew, installs the pin. So a pin that disagrees with brew means CI validates different module code than `ansible-playbook` executes here, silently.
 
@@ -57,18 +57,18 @@ ansible-galaxy collection list community.general
 
 When they differ, set the pin to brew's version. Never the reverse, and never to the newest release on Galaxy — a pin ahead of brew drifts from what runs here just as badly as one behind it. Editing the pin is all it takes: CI installs it on its next run.
 
-## 5. Match CI's ansible-lint to uv.lock
+## Match CI's ansible-lint to uv.lock
 
 `uv run pytest tests/playbooks/test_ansible_lint_pin.py` fails when the `ansible/ansible-lint` action in `.github/workflows/validate-playbooks.yml` differs from the version in `uv.lock`; repin as its message says. Never bump `uv.lock` instead: that is not this skill's job.
 
-## 6. Verify and commit
+## Verify and commit
 
 Run `make lint`. Then create one commit per tool with the `commit` skill, passing what moved, e.g. `bump kubectl to v1.35.7` or `install foundryup from getfoundry.sh`. A collection pin bump and an action repin are each their own commit, separate from any role.
 
-## 7. Offer method switches
+## Offer method switches
 
-Once §6's commits are made, ask the user with `AskUserQuestion` in Claude Code or `request_user_input` in Codex whether to switch each tool noted in §3, one question per tool, up to four per call in Claude Code and three in Codex. Each question offers keeping the current method and switching to the page's recommended one, quoting the recommended commands in that option's `preview`; when the switch would cost something the task has, such as a version pin Homebrew cannot hold or a script's self-update, say so in the option's description.
+Once the commits from Verify and commit are made, ask the user with `AskUserQuestion` in Claude Code or `request_user_input` in Codex whether to switch each tool noted in Edit, one question per tool, up to four per call in Claude Code and three in Codex. Each question offers keeping the current method and switching to the page's recommended one, quoting the recommended commands in that option's `preview`; when the switch would cost something the task has, such as a version pin Homebrew cannot hold or a script's self-update, say so in the option's description.
 
-For each yes, adopt the upstream commands; a script install points its `creates:` guard at the binary the script produces. A Homebrew install uses the `homebrew` module at `state: latest`, which also replaces any separate upgrade task, as fnm and bun show; a formula from the project's own tap takes a `homebrew_tap` task above it. Then run `make lint` and commit each switched tool as in §6.
+For each yes, adopt the upstream commands; a script install points its `creates:` guard at the binary the script produces. A Homebrew install uses the `homebrew` module at `state: latest`, which also replaces any separate upgrade task, as fnm and bun show; a formula from the project's own tap takes a `homebrew_tap` task above it. Then run `make lint` and commit each switched tool as in Verify and commit.
 
 Close with a summary: what changed per tool, which tools were already current, which method switches the user declined, and any newer release lines waiting on the user.
