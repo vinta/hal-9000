@@ -65,5 +65,6 @@
 ## Browser tests on macOS
 
 - Use sandbox escalation for Playwright browser launches, including headless runs and launches through package scripts. Sandboxed app registration can abort and trigger a crash dialog.
-- Before a full suite, launch and close each requested browser in the same execution context. Reuse successful checks while binaries and context match.
-- On a startup permission error or registration abort, stop and diagnose with a single launch before resuming.
+- Before a full suite, launch and close each requested browser one at a time in the same execution context. Reuse successful checks while binaries and context match.
+- Stop at the first startup failure and diagnose it from the full logs. Never use system Chrome as a fallback.
+- Escalation can leave sandbox restrictions in place. If permissions block access to browser files or startup (e.g. `blocked by sandbox`, `Operation not permitted`), or registration aborts, report browser checks as blocked. Stop all browser launches, including retries and other browsers, until permissions change.
