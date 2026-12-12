@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Enforce Agent Rules
 
-Audit the agent-facing prose in the scope and replace as much of it as possible with tests, lints, types, hooks, and scripts: an agent can skip prose, and a failing check stops it. The argument is the scope; without one, every file an agent loads on its own anywhere in the repo: `AGENTS.md` and `CLAUDE.md` files, rule files, skills, subagent definitions, and output styles. Docs written for people (READMEs, architecture and spec docs) are out of scope, though a rule in agent prose about keeping one in sync is in.
+Audit the agent-facing prose in the scope and replace as much of it as possible with tests, lints, types, hooks, and scripts: an agent can skip prose, and a failing check stops it. The best outcome is instruction files that hold only what no check can catch. The argument is the scope; without one, every file an agent loads on its own anywhere in the repo: `AGENTS.md` and `CLAUDE.md` files, rule files, skills, subagent definitions, and output styles. Docs written for people (READMEs, architecture and spec docs) are out of scope, though a rule in agent prose about keeping one in sync is in.
 
 ## Reach
 
