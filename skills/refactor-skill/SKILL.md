@@ -21,7 +21,7 @@ Identify the skill and its readers from the request and context. Ask only about 
 
 Read both references for a shared skill. Otherwise read only the relevant one.
 
-- [Claude Code](references/claude-code.md) covers platform and model guides. Use the target skill's `model` field, defaulting to `fable` when absent or set to `inherit`.
+- [Claude Code](references/claude-code.md) covers platform and model guides and frontmatter fields.
 - [Codex](references/codex.md) covers skill and prompting guidance for `gpt-6.3-astra`.
 
 For a full audit, read every file in the skill directory. For a targeted edit, read `SKILL.md`, the affected files and any references needed to understand their interactions, but audit and change only lines the request adds or touches. Report unrelated findings as follow-ups.
@@ -32,11 +32,7 @@ Even for a one-line edit, read the full text of each guide the references requir
 
 ## Audit
 
-- **Frontmatter**: Judge each key before the body. Check how users, other skills and instruction files invoke the skill.
-  - Set `disable-model-invocation: true` for manual-only skills. Omit it if the model should select the skill or if another skill, `CLAUDE.md` or `AGENTS.md` calls it.
-  - Include `argument-hint` when the skill takes arguments. Otherwise omit it.
-  - Use `context: fork` when the arguments fully specify the work and it needs no conversation history.
-  - Pin `model` or `effort` only after the inherited setting failed on the current model. Earlier tuning may no longer apply. Pin `model` only for a fork or a skill that owns the whole turn.
+- **Frontmatter**: Judge each key before the body, using the field rules in the references. Check how users, other skills and instruction files invoke the skill.
 - **Description**: Lead with when to use the skill. Name each trigger once and distinguish the closest request that should skip it. For manual-only skills, write a one-line summary for the user.
 - **Body**: Keep actions, constraints, completion criteria and pointers every run needs. Require a fixed order only where correctness depends on it. Write standing instructions because the body stays in context without being reread.
 - **Supporting files**: Check that `SKILL.md` says what each file provides and when to read or run it. Exempt files the platform reads directly, such as Codex's `agents/openai.yaml`, from the link requirement. Apply the body's criteria to instructions in each file for the runs that reach it.

@@ -28,7 +28,7 @@ Use the named file or discover candidates using the platform's loading rules. In
 
 Read both references for a shared file. Otherwise read only the relevant one.
 
-- [Claude Code](references/claude-code.md) covers guides, the system-prompt probe and demotion options. For file discovery, check [Claude Code's loading rules](https://code.claude.com/docs/en/memory.md).
+- [Claude Code](references/claude-code.md) covers file discovery, guides, the system-prompt probe and demotion options.
 - [Codex](references/codex.md) covers file discovery, guides and demotion options.
 
 Read the file. For a targeted edit, audit and change only lines the request adds or touches. Report unrelated findings as follow-ups.

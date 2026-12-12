@@ -7,6 +7,8 @@ Each URL below ends in `.md`, which returns the page as raw Markdown: download i
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
 - The page for each Claude reader, regardless of which model this session runs on, plus any earlier model's page it names as its baseline: `https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-<model-id>.md`
 
+For file discovery, check [Claude Code's loading rules](https://code.claude.com/docs/en/memory.md).
+
 ## System-prompt probe
 
 A delete that rests on the shipped system prompt already saying the same thing needs evidence from every Claude reader, because the prompt differs per model. Ask each Claude reader, the session's own model included when it is one, to quote the sentence of its prompt that carries the line. State each item in your own words, so an echo of the item cannot pass as a quote, and add one decoy per batch: an instruction you invent, so no prompt carries it. Pass `--safe-mode` so the answer reflects the shipped prompt alone, since print mode otherwise loads CLAUDE.md files, plugins, and output styles too; `--no-session-persistence --max-turns 1` keep the probe from leaving a transcript or running tools; and always pass `--model <model-id>` since print mode otherwise inherits the settings.json default:
