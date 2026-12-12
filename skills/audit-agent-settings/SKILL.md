@@ -1,6 +1,6 @@
 ---
 name: audit-agent-settings
-description: Use when auditing Claude Code or Codex settings and env vars against the latest docs to suggest tailored changes
+description: Use when auditing Claude Code or Codex settings or environment variables against current docs. Skip single-option lookups and direct edits that need no audit.
 allowed-tools:
   - Bash(curl -sfL https://code.claude.com/*)
   - Bash(curl -sfL https://learn.chatgpt.com/*)
@@ -16,56 +16,36 @@ allowed-tools:
   - Read(~/.codex/**)
 ---
 
-# Audit Agent Settings
+# Audit agent settings
 
-Scan the platform's docs exhaustively, cross-reference them against the user's real config, deliver a ranked report, and apply what the user picks. Tie every suggestion to a named user fact — tailored, not generic.
+Use the platforms the user names. Otherwise offer the available targets, current platform first, with an option to audit both. Ask with `AskUserQuestion` in Claude Code or `request_user_input` in Codex when available, otherwise in plain text.
 
-Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when available. Use plain text when the tool is unavailable.
+Read each selected platform's reference for its sources, configuration layers, probes and validation.
 
-## 1. Pick the targets
+- [Codex](references/codex.md) covers profiles, project trust, managed policy and authentication.
+- [Claude Code](references/claude-code.md) covers settings scopes, environment overrides and schema checks.
 
-Use targets already specified by the user. Otherwise, offer the existing targets with this session's platform first: Claude Code settings, Codex config, or both. Read one reference per target:
+## Gather evidence
 
-- [references/claude-code.md](references/claude-code.md) for Claude Code's docs mirrors, settings scopes, validator, dead-key probe, and leave-alone example.
-- [references/codex.md](references/codex.md) for the same on Codex, plus its gotchas.
+Run the reference's download and inventory commands in the session scratchpad. Fetch fresh raw Markdown with `curl` on every audit. Use only those files for the documentation scan. WebFetch can pass long pages to another model in 100,000-character chunks. It once invented `rubyCrimsionPath` when asked to continue a list. Installed CLI checks establish behavior separately.
 
-Done when every target has its reference loaded.
+Verify the downloads and inventory every documented key and variable. If a page fails or its format changes, recover the missing entries from the official mirrors or identify the coverage gap in the report.
 
-## 2. Fetch ground truth
+Inspect each available configuration layer and the client's launch environment. Track the source and effective value of every setting and variable, including overridden and ignored entries. For secrets, check only names and presence. If a dotfiles repo owns a file, inspect the repo copy, `git diff` and `git diff --cached` for that file.
 
-Curl each raw markdown mirror the reference lists into `<scratchpad>`. `<scratchpad>` is your session's scratchpad directory. These files are the only acceptable source for the scan; the reference's installed-CLI probes verify behavior, they do not replace the files.
+Use the listed instructions, rules and memories to identify how the user works, including hooks, plugins, aliases, permissions, models, terminals and background jobs.
 
-Follow the reference's notes on how keys and variables are laid out in those files, and grep them for the full lists.
+## Compare in both directions
 
-## 3. Collect the user's real config
+- **Configured → documented.** Read the full entry for every configured key and variable. Flag changed defaults or semantics. For missing, deprecated, removed or ineffective settings, search all downloaded files and related official pages, then use the platform's probes. Verify installed behavior before proposing removal or migration. Propose migrating working legacy aliases. Mark inconclusive cases as unresolved.
+- **Documented → unset.** Review every remaining entry once. Respect scope restrictions and skip admin-only suggestions unless the user manages that scope. Recommend a change only when a specific fact about this user's workflow supports it.
 
-Read every config scope the reference lists, where it exists. When a dotfiles repo is the source of truth, read the repo copy and run `git diff` on it — uncommitted drift matters in step 6.
+## Report and apply
 
-Read the platform's instruction files, rules, and memory the reference lists. These carry the workflow signals that make suggestions tailored: plugins, hooks, shell aliases, permission style, model choice, terminal, background-agent habits.
+Rank current problems by impact. Group suggestions under security, workflow and small ideas. Close with settings worth leaving alone because a change would disrupt the user's workflow. For each item, name the key or variable, explain its effect in one line and cite the user fact behind the recommendation.
 
-Done when you hold one list of every key and env var the user sets, plus a short profile of how they work.
+For a report-only request, stop after the report. Otherwise honor prior choices and ask for any remaining picks grouped as above.
 
-## 4. Cross-reference
+Before editing a tracked file with uncommitted changes, distinguish user edits from CLI writes. Honor explicit commit exclusions. Commit confirmed user edits separately first and leave automatic or uncertain changes uncommitted.
 
-Two passes, both exhaustive:
-
-- **Validate (set → docs).** Check every user key against its full entry in the fetched files, since the entries carry the defaults, deprecations, and precedence the index omits. Treat absent, removed, deprecated, or no-effect keys as candidates for the reference's dead-key probe; confirm their installed behavior before proposing removal or migration. Named a live legacy alias → propose the migration. Default or semantics changed → flag it. No key skipped.
-- **Discover (docs → unset).** Walk every documented key and variable once, applying the reference's scope restrictions and skipping administrator-only settings unless the user manages that scope. Keep a candidate only when a specific user fact argues for it, and name that fact in the item.
-
-## 5. Report
-
-Open with problems in the current config, ranked by impact. Then grouped suggestions: security, workflow, small ideas. Close with leave-alone items — attractive switches that break something the user relies on (the reference has an example).
-
-Each item carries the key, what it does in one line, and the user fact that makes it relevant.
-
-## 6. Apply
-
-Apply picks already authorized by the user; otherwise, collect picks grouped like the report using the selection method above. Before editing a tracked settings file with uncommitted changes, distinguish user-authored edits from CLI-written changes, following the reference's drift guidance where provided. Commit only identified user-authored edits first as their own commit, honoring explicit commit exclusions; leave automatic or uncertain changes uncommitted.
-
-Apply the picks and validate with the reference's validator after edits. Say which picks land later, per the reference.
-
-## Gotchas
-
-- WebFetch and similar fetch tools answer through a separate model call, not the raw page, and read a long page 100,000 characters per call. The scan greps every key and reads whole entries, which needs the raw text in a file, and a "continue the list" prompt has fabricated plausible keys (observed: `rubyCrimsionPath`). Fetch the raw markdown mirror with curl and read it yourself.
-- Undocumented is not the same as dead. A key can live on a different docs page than the fetched files. Grep all the fetched files, then check the platform's other docs pages the reference points to and run its dead-key probe before you call a key dead.
-- Docs churn fast. Results from a previous audit go stale; fetch fresh files every run, and treat remembered page content as expired.
+Apply only the selected changes at the intended scope. Read back the diff, run the platform's validator and report what took effect, what needs a restart or new session and what remains unverified.
