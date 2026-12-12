@@ -56,6 +56,8 @@ Honor prior approvals. Resolve conflicts by instruction priority and explicit us
 
 Check references before removing or moving guidance. Apply the requested changes, resolved conflicts, rewrites and approved deletions or demotions together. Update affected pointers. Keep the directory name and `name` field to preserve the slash command. Verify the diff against each verdict and leave unapproved proposals untouched.
 
+When the user asks to rewrite the whole skill, or to shorten or condense it, apply the changes by following [references/rewrite.md](references/rewrite.md). It covers the whole-file rewrite and the eval runs before and after it.
+
 When a change addresses a mistake in this session, check the rest of the session's work for the same mistake. Fix or report each recurrence before replying.
 
 If the description changed, name a trigger test in the final message. Use `claude plugin eval` with a `tool_used: Skill` grader in Claude Code or the `skill-creator` skill's forward-testing in Codex.
