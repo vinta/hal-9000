@@ -56,6 +56,7 @@
 
 ## Git
 
+- Never merge a PR or enable auto-merge without user's explicit confirmation for that specific PR. Following a workflow that includes merging does not count as confirmation.
 - Commit the requested change when complete. Delegate every `git commit` to the `committer` agent for the full `commit` skill workflow.
 - For grouping, give the agent one or two sentences on the failure, false claim, or risk addressed. For additions or filled gaps, describe only what they add.
 - Wait for verified hashes and final status. Check each commit message against its own diff. Reword unpushed commits that claim changes the diff lacks. Report the review only if a commit needs fixing.
