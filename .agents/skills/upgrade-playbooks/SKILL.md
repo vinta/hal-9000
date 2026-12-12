@@ -12,7 +12,7 @@ metadata:
 
 Close the **drift** between each install task in `playbooks/roles/*/tasks/main.yml` and the upstream docs it cites, then commit per tool.
 
-Drift takes three forms, and all three are read off the same page — the `#` comment URL above the task:
+Drift takes three forms, and all three are checked against the same source — the `#` comment URL above the task:
 
 - **Version drift**: The pin trails the newest release of its **release line**.
 - **Method drift**: Upstream now recommends a different way to install.
@@ -30,13 +30,13 @@ Adjacent line numbers pair each URL with the task it documents. Done when every 
 
 ## 2. Read the upstream docs
 
-Fetch each doc URL once for all three answers:
+Take all three answers from each doc URL, fetching its page once:
 
 - **Newest tag inside the release line**: `gh api repos/OWNER/REPO/releases --jq '.[].tag_name'` for a `github.com/OWNER/REPO` link, WebFetch otherwise.
 - **The install commands the page currently recommends for macOS**: Quote them verbatim, including which method the page calls recommended when it ranks them.
 - **Where the URL lands**: `curl -sIL -o /dev/null -w '%{http_code} %{url_effective}\n' URL`.
 
-Done when every task has today's version, install commands, and final URL confirmed from its page. Anything recalled from training data is stale by definition.
+Done when every task has today's version, install commands, and final URL, each from a fetch made in this run. Anything recalled from training data is stale by definition.
 
 ## 3. Edit
 
@@ -59,7 +59,7 @@ When they differ, set the pin to brew's version. Never the reverse, and never to
 
 ## 5. Match CI's ansible-lint to uv.lock
 
-`uv run pytest tests/playbooks/test_ansible_lint_pin.py` fails when the `ansible/ansible-lint` action in `.github/workflows/validate-playbooks.yml` trails `uv.lock`; repin as its message says. Never bump `uv.lock` instead: that is not this skill's job.
+`uv run pytest tests/playbooks/test_ansible_lint_pin.py` fails when the `ansible/ansible-lint` action in `.github/workflows/validate-playbooks.yml` differs from the version in `uv.lock`; repin as its message says. Never bump `uv.lock` instead: that is not this skill's job.
 
 ## 6. Verify and commit
 
