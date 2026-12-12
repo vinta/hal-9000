@@ -37,8 +37,8 @@ Use the listed instructions, rules and memories to identify how the user works, 
 
 ## Compare in both directions
 
-- **Configured → documented.** Read the full entry for every configured key and variable. Flag changed defaults or semantics. For missing, deprecated, removed or ineffective settings, search all downloaded files and related official pages, then use the platform's probes. Verify installed behavior before proposing removal or migration. Propose migrating working legacy aliases. Mark inconclusive cases as unresolved.
-- **Documented → unset.** Review every remaining entry once. Respect scope restrictions and skip admin-only suggestions unless the user manages that scope. Recommend a change only when a specific fact about this user's workflow supports it.
+- **Configured → documented**: Read the full entry for every configured key and variable. Flag changed defaults or semantics. For missing, deprecated, removed or ineffective settings, search all downloaded files and related official pages, then use the platform's probes. Verify installed behavior before proposing removal or migration. Propose migrating working legacy aliases. Mark inconclusive cases as unresolved.
+- **Documented → unset**: Review every remaining entry once. Respect scope restrictions and skip admin-only suggestions unless the user manages that scope. Recommend a change only when a specific fact about this user's workflow supports it.
 
 ## Report and apply
 
