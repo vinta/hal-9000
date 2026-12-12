@@ -16,7 +16,7 @@ Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when avail
    - `all` or no argument, working directory not inside a git repo: The working directory, whose repos sit directly inside it.
    - `all` or no argument, working directory inside a repo: The folder holding the main checkout and its sibling repos, normally the main checkout's parent. When that folder holds no other repo, the repo is probably linked into the real folder by a symlink: find it with `find ~ -maxdepth 3 -lname <main checkout> 2>/dev/null` and use the symlink's folder. When neither gives a folder of sibling repos, ask the user which folder to sync.
 
-2. Run `scripts/sync_local_repos.py` from this skill's folder with that folder and the working directory:
+2. Run `scripts/sync_local_repos.py` from this skill's folder:
 
    ```bash
    python3 ${CLAUDE_SKILL_DIR}/scripts/sync_local_repos.py "<folder>" "<working directory>"
