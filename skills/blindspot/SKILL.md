@@ -1,6 +1,6 @@
 ---
 name: blindspot
-description: Use when the user asks for a blindspot pass, wants to find unknown unknowns or signals unfamiliarity with a domain, tool or codebase area before starting work. Use best-practices for tool recommendations and grilling to stress-test decisions.
+description: Use when the user asks for a blindspot pass, wants to find unknown unknowns or signals unfamiliarity with a domain, tool or codebase area ("never used X", "first time doing Y", "no idea where to start", "don't know what I don't know") before starting work. Use best-practices for tool recommendations and grilling to stress-test decisions.
 argument-hint: "[unfamiliar topic, tool, or codebase area]"
 allowed-tools:
   - WebSearch
@@ -8,7 +8,7 @@ allowed-tools:
 
 # Find the user's blind spots
 
-Surface questions the user hasn't thought to ask and assumptions they left unstated or got wrong. Signals include "I've never used X", "It's my first time doing Y" and "I have no idea where to start".
+Surface questions the user hasn't thought to ask and assumptions they left unstated or got wrong.
 
 Give the user enough context to write a better prompt. Let them choose what to explore while leaving decisions open. Save tutorials and plans for separate requests.
 
