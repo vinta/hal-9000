@@ -10,8 +10,6 @@ metadata:
 
 # Publish Plugins
 
-Prepare the repo's plugins for release: work out which ones changed, bump their versions, and check the manifests still describe what is on disk.
-
 Each plugin owns its version in its own `.claude-plugin/plugin.json`, and the repo-root `.claude-plugin/marketplace.json` carries no `version` fields.
 
 ## 1. Find the changed plugins
@@ -48,7 +46,7 @@ Commit a bump made on its own through the `commit` skill with no argument: its s
 python3 .agents/skills/publish-plugins/scripts/check_manifest_sync.py
 ```
 
-`make test-python` runs this check too (`tests/skills/test_manifest_sync.py`). It also fails when `plugin.json`, `README.md`, or a plugin's own `README.md` lists skills in another order than the marketplace entry. Fix the files it names, then run it again.
+Fix the files it names, then run it again.
 
 ## 5. Check the skill descriptions are in sync
 
@@ -56,7 +54,7 @@ python3 .agents/skills/publish-plugins/scripts/check_manifest_sync.py
 python3 .agents/skills/publish-plugins/scripts/check_skill_descriptions_sync.py
 ```
 
-`make test-python` also runs this check. Treat the README descriptions as the source of truth. Keep descriptions as single-line double-quoted strings. Fix missing entries or mismatches, then rerun until the check passes.
+Treat the README descriptions as the source of truth. Keep descriptions as single-line double-quoted strings. Fix missing entries or mismatches, then rerun until the check passes.
 
 ## 6. Validate
 
@@ -72,7 +70,7 @@ make lint-claude-code-mods
 make test-claude-code-mods
 ```
 
-This runs `claude plugin test` on every plugin with a `tests/` directory, which is what the `claude-code-tests` CI job runs too. Fix the failing test or the module, then rerun until every test passes; a command that fails to start is not a pass.
+Fix the failing test or the module, then rerun until every test passes; a command that fails to start is not a pass.
 
 ## 8. Check the skills still group for other agents
 
