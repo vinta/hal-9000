@@ -12,7 +12,7 @@ metadata:
 
 Each plugin owns its version in its own `.claude-plugin/plugin.json`, and the repo-root `.claude-plugin/marketplace.json` carries no `version` fields.
 
-## 1. Find the changed plugins
+## Find the changed plugins
 
 ```bash
 git diff --name-only origin/main...
@@ -20,7 +20,7 @@ git diff --name-only origin/main...
 
 `skills/**` belongs to `hal-skills`, `plugins/<name>/**` to that plugin. Only the plugins with changes are candidates for a bump.
 
-## 2. Check what is already bumped
+## Check what is already bumped
 
 For each candidate, compare the working-tree version against `origin/main`:
 
@@ -30,7 +30,7 @@ git show origin/main:skills/.claude-plugin/plugin.json
 
 If a plugin's version already differs from `origin/main`, it was bumped for unreleased work. **Do not bump it again.** Only bump a plugin whose version still matches `origin/main`. Check each candidate independently — a change under `skills/` says nothing about whether `hal-voice` needs a bump.
 
-## 3. Bump
+## Bump
 
 - **Patch** (0.2.0 -> 0.2.1): Bug fixes, config changes, style cleanup.
 - **Minor** (0.2.0 -> 0.3.0): New features, new hooks, new commands.
@@ -40,7 +40,7 @@ When a change makes a plugin rely on a Claude Code feature it did not use before
 
 Commit a bump made on its own through the `commit` skill with no argument: its subject already says why a bump exists.
 
-## 4. Check the manifests are in sync
+## Check the manifests are in sync
 
 ```bash
 python3 .agents/skills/publish-plugins/scripts/check_manifest_sync.py
@@ -48,7 +48,7 @@ python3 .agents/skills/publish-plugins/scripts/check_manifest_sync.py
 
 Fix the files it names, then run it again.
 
-## 5. Check the skill descriptions are in sync
+## Check the skill descriptions are in sync
 
 ```bash
 python3 .agents/skills/publish-plugins/scripts/check_skill_descriptions_sync.py
@@ -56,7 +56,7 @@ python3 .agents/skills/publish-plugins/scripts/check_skill_descriptions_sync.py
 
 Treat the README descriptions as the source of truth. Keep descriptions as single-line double-quoted strings. Fix missing entries or mismatches, then rerun until the check passes.
 
-## 6. Validate
+## Validate
 
 ```bash
 make lint-claude-code-mods
@@ -64,7 +64,7 @@ make lint-claude-code-mods
 
 `--strict` fails on warnings too, such as a type error in a mod's TypeScript hooks module or its tests.
 
-## 7. Run the mod tests
+## Run the mod tests
 
 ```bash
 make test-claude-code-mods
@@ -72,7 +72,7 @@ make test-claude-code-mods
 
 Fix the failing test or the module, then rerun until every test passes; a command that fails to start is not a pass.
 
-## 8. Check the skills still group for other agents
+## Check the skills still group for other agents
 
 ```bash
 npx -y skills@latest add . -l
