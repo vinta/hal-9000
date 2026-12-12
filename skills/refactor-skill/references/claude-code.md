@@ -20,6 +20,6 @@ Fetch these platform guides:
 ## Frontmatter
 
 - Set `disable-model-invocation: true` for manual-only skills. Omit it if the model should select the skill or if another skill, `CLAUDE.md` or `AGENTS.md` calls it.
-- Include `argument-hint` when the skill takes arguments. Otherwise omit it.
+- Include `argument-hint` only when the skill takes arguments.
 - Use `context: fork` when the arguments fully specify the work and it needs no conversation history.
 - Pin `model` or `effort` only after the inherited setting failed on the current model. Earlier tuning may no longer apply. Pin `model` only for a fork or a skill that owns the whole turn.
