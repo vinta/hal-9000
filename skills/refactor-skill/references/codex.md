@@ -2,8 +2,8 @@
 
 Reuse current guidance already fetched in the conversation; fetch missing guidance needed for the audit:
 
-- Read [GPT-6 Astra's prompting best practices](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#prompting-best-practices) for `gpt-6-astra`.
-- Find and read current OpenAI guidance on refactoring skills and prompts that applies to GPT-6 Astra.
+- Read [GPT-6.3 Astra's prompting best practices](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#prompting-best-practices) for `gpt-6.3-astra`.
+- Find and read current OpenAI guidance on refactoring skills and prompts that applies to GPT-6.3 Astra.
 
 Apply these checks within the requested scope:
 
