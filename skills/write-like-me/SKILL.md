@@ -43,7 +43,7 @@ Return the text in full with those fixes and nothing else, so the user can paste
 - **Detail is voice**: State only what the reader sees or acts on. Timings, thresholds, an edge case the tool already handles, how it works inside, or a fact another section already states: the user deletes them all, even when each sentence is short and correct. A code fix earns a README sentence only when it changes what the reader sees or controls. The test is whether the reader does something differently, not length: a why that decides between two options the reader has stays, even as a second sentence (the setup-token line: `/login` inside the sandbox leaves a credentials file the agent can read, so the token wins).
 - **Signature moves are a menu, never a mandate**: Reach for one only where the content calls for it. A draft with zero jokes in the user's voice beats one with a manufactured joke.
 - **What the user deleted stays deleted**: When the user deletes a caveat, qualifier, or fact you added, never re-add or re-offer it in a later draft.
-- **Swap assistant-register tells for the user's forms:**
+- **Swap assistant-register tells for the user's forms**:
 
 | Instead of                               | Write                                                                                                                                            |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
