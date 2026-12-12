@@ -34,7 +34,6 @@ Even for a one-line edit, read the full text of each guide the references requir
 
 - **Frontmatter**: Judge each key before the body. Check how users, other skills and instruction files invoke the skill.
   - Set `disable-model-invocation: true` for manual-only skills. Omit it if the model should select the skill or if another skill, `CLAUDE.md` or `AGENTS.md` calls it.
-  - Set `user-invocable: false` when the user never runs the skill by hand.
   - Include `argument-hint` when the skill takes arguments. Otherwise omit it.
   - Use `context: fork` when the arguments fully specify the work and it needs no conversation history.
   - Pin `model` or `effort` only after the inherited setting failed on the current model. Earlier tuning may no longer apply. Pin `model` only for a fork or a skill that owns the whole turn.
