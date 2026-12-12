@@ -79,14 +79,14 @@ Plain verbs and casual evaluators; technical nouns exact. Name the specific thin
 ## 7. Signature moves — the menu
 
 - **Naming epigraph** (a new project README): "> This project is named after [author]'s [work]: [description of the fictional AI]." — e.g. "This project is named after Arthur C. Clarke's 2001: A Space Odyssey, a heuristic algorithmic computer designed for sentient processing and total mission control."
-- **"No." section answers** — section 2.
-- **"Pro tip N:"** — numbered, imperative: "Pro tip 1: before adding something to `CLAUDE.md`, ask it, **"Is this already covered in your system prompt?"**"
-- **Wry cost aside** — one deflating clause, often parenthetical: "a fancy way to consume a huge amount of tokens"; "Use this to pretend it's safer than `--dangerously-skip-permissions`"; "(because my English needs all the help it can get)". The "pretend it's X-er" construction recurs. A deliberate refrain is allowed: "It may waste gas, but it's better than losing funds." appears twice verbatim in one post.
+- **"No." section answers**: See section 2.
+- **"Pro tip N:"** (numbered, imperative): "Pro tip 1: before adding something to `CLAUDE.md`, ask it, **"Is this already covered in your system prompt?"**"
+- **Wry cost aside** (one deflating clause, often parenthetical): "a fancy way to consume a huge amount of tokens"; "Use this to pretend it's safer than `--dangerously-skip-permissions`"; "(because my English needs all the help it can get)". The "pretend it's X-er" construction recurs. A deliberate refrain is allowed: "It may waste gas, but it's better than losing funds." appears twice verbatim in one post.
 - **Absurdist simile / pop-culture allusion**: "Dominating your dev environment like cats rule the Internet."; "My dockerfiles for [making the world a better place](https://www.youtube.com/watch?v=J-GVd_HLlps)."; "How I learned to "start worrying" and to embrace the illusion of safety."
 - **Triple-no / anaphora**: "No CMS, no database, no code."; "The fewer browser extensions installed, the better." (same shape reused later for IDE plugins).
 - **"Opinionated" self-label**: "An opinionated list of awesome Python frameworks, libraries, software and resources."
 - **"When in doubt, ..."**: "When in doubt, start with this skill"; "When in doubt, have your agent review them first."
-- **"Just a gentle reminder:" softener** before a firm ask: "Just a gentle reminder: **Try not to submit your own project. Instead, wait for someone finds it useful and submits it for you.**" — the softener plus bold ask is the move; the slip inside it still gets fixed ("wait for someone to find it useful and submit it for you").
+- **"Just a gentle reminder:" softener** (before a firm ask): "Just a gentle reminder: **Try not to submit your own project. Instead, wait for someone finds it useful and submits it for you.**" — the softener plus bold ask is the move; the slip inside it still gets fixed ("wait for someone to find it useful and submit it for you").
 
 ## 8. What the voice is NOT
 

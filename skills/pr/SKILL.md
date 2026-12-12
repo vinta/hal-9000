@@ -102,7 +102,7 @@ The arguments may name the PR by number or URL, as in `merge 173` or `merge http
    - `gh pr merge --merge --delete-branch`. When the arguments named the PR, add `--match-head-commit` with the commit from step 3: no local `HEAD` was compared there, and the flag makes GitHub refuse the merge if the PR's head moved after the checks were read.
    - `git rev-parse --verify --quiet refs/heads/<headRefName from step 1>`, alone in its Bash call. `gh` deletes the local branch and removes its worktree only where the checkout allows, and it reports a finished cleanup only on a terminal, so its silence here proves nothing.
    - Report that the PR is merged, then the local side as that command showed it:
-     - No output: no local branch is left, and no worktree of it either, since git refuses to delete a branch a worktree has checked out.
-     - A commit: the local branch is still there. If `gh pr merge` printed a `skipping local delete` warning, quote it and the `To finish cleanup` command under it word for word.
-     - `not a git repository`: the shell is outside the repository, so a local branch or worktree of the PR, if one exists, is still there.
+     - No output: No local branch is left, and no worktree of it either, since git refuses to delete a branch a worktree has checked out.
+     - A commit: The local branch is still there. If `gh pr merge` printed a `skipping local delete` warning, quote it and the `To finish cleanup` command under it word for word.
+     - `not a git repository`: The shell is outside the repository, so a local branch or worktree of the PR, if one exists, is still there.
 7. Otherwise, report each check it printed with its bucket and link. Take no other action.

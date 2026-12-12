@@ -10,5 +10,5 @@ paths:
 - **Install/upgrade pairs skip the double-run**: `register:` the install task and gate the upgrade task with `when: not <install>.changed`, so a fresh install isn't immediately "upgraded" again.
 - **Deliberate deviations from upstream Ansible guidance — do not "fix" them**: `state: latest` for homebrew packages and `curl | sh` vendor install scripts are codified choices; `.ansible-lint` `skip_list` is the authority.
 - Every install task carries a comment with its upstream doc/repo URL directly above it; keep them current (the `upgrade-playbooks` skill repoints them).
-- **Adding a tool means updating CI too**: add the binary's `--version` call to the smoke-test step in `.github/workflows/bootstrap-macos.yml`.
+- **Adding a tool means updating CI too**: Add the binary's `--version` call to the smoke-test step in `.github/workflows/bootstrap-macos.yml`.
 - Dry-run playbook changes with `cd playbooks && ansible-playbook site.yml --check --tags <role>`; a real run installs software on this machine.

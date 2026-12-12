@@ -20,10 +20,10 @@ Just type. The grammar-check result of your prompt shows up above the prompt box
 
 Set them in `/config`:
 
-- `model`: which of the two models below checks your draft, default `claude/haiku`.
+- `model`: Which of the two models below checks your draft, default `claude/haiku`.
   - `claude/haiku` runs on your Claude account. It bills one call every time you pause typing.
   - `ollama/gemma4:31b-mlx` runs on your local Ollama at `localhost:11434`. It's the free, offline choice.
-- `language`: which language the explanations are in, default `English`. One of `English`, `Traditional Chinese`, `Simplified Chinese`, `Japanese`, or `Korean`.
+- `language`: Which language the explanations are in, default `English`. One of `English`, `Traditional Chinese`, `Simplified Chinese`, `Japanese`, or `Korean`.
 
 Pick `ollama/gemma4:31b-mlx` to keep everything on your machine. That needs a local [Ollama](https://ollama.com/) with the model pulled:
 

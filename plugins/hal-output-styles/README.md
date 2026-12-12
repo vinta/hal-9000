@@ -2,8 +2,8 @@
 
 Output styles for Claude Code. Both keep Claude Code's built-in coding instructions and only change how Claude writes.
 
-- [**Say no more**](output-styles/say-no-more.md): telegraphic responses, as if every word cost money. All technical substance stays; only fluff dies. Inspired by [caveman](https://github.com/JuliusBrussee/caveman).
-- [**ASD-STE100**](output-styles/asd-ste100.md): responses in [ASD-STE100](https://www.asd-ste100.org/) Simplified Technical English.
+- [**Say no more**](output-styles/say-no-more.md): Telegraphic responses, as if every word cost money. All technical substance stays; only fluff dies. Inspired by [caveman](https://github.com/JuliusBrussee/caveman).
+- [**ASD-STE100**](output-styles/asd-ste100.md): Responses in [ASD-STE100](https://www.asd-ste100.org/) Simplified Technical English.
 
 ## Installation
 
