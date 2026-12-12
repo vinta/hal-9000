@@ -3,12 +3,12 @@
 ## Download and inventory
 
 ```bash
-curl -sfL https://code.claude.com/docs/en/settings.md -o cc-docs-settings.md
-curl -sfL https://code.claude.com/docs/en/settings-reference.md -o cc-docs-settings-reference.md
-curl -sfL https://code.claude.com/docs/en/env-vars.md -o cc-docs-env-vars.md
+curl -sfL https://code.claude.com/docs/en/settings.md -o <scratchpad>/cc-docs-settings.md
+curl -sfL https://code.claude.com/docs/en/settings-reference.md -o <scratchpad>/cc-docs-settings-reference.md
+curl -sfL https://code.claude.com/docs/en/env-vars.md -o <scratchpad>/cc-docs-env-vars.md
 
-rg -n '^### `' cc-docs-settings-reference.md
-sed -n '/^## Variables$/,/^## /p' cc-docs-env-vars.md | rg '^\| `'
+rg -n '^### `' <scratchpad>/cc-docs-settings-reference.md
+sed -n '/^## Variables$/,/^## /p' <scratchpad>/cc-docs-env-vars.md | rg '^\| `'
 ```
 
 Read `settings.md` in full for scope and precedence. Match each “Settings index” row to its complete level-three section in `settings-reference.md`. In `env-vars.md`, each row under “Variables” is a complete entry. Later tables include examples of subprocess variables. Find related pages on permissions, hooks and sandboxing in [the docs index](https://code.claude.com/docs/llms.txt) and fetch their `.md` mirrors.

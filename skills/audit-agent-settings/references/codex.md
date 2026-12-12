@@ -3,14 +3,14 @@
 ## Download and inventory
 
 ```bash
-curl -sfL https://learn.chatgpt.com/llms.txt -o codex-llms.txt
-curl -sfL https://learn.chatgpt.com/docs/config-file/config-basic.md -o codex-config-basic.md
-curl -sfL https://learn.chatgpt.com/docs/config-file/config-advanced.md -o codex-config-advanced.md
-curl -sfL https://learn.chatgpt.com/docs/config-file/config-reference.md -o codex-config-reference.md
-curl -sfL https://learn.chatgpt.com/docs/config-file/environment-variables.md -o codex-environment-variables.md
+curl -sfL https://learn.chatgpt.com/llms.txt -o <scratchpad>/codex-llms.txt
+curl -sfL https://learn.chatgpt.com/docs/config-file/config-basic.md -o <scratchpad>/codex-config-basic.md
+curl -sfL https://learn.chatgpt.com/docs/config-file/config-advanced.md -o <scratchpad>/codex-config-advanced.md
+curl -sfL https://learn.chatgpt.com/docs/config-file/config-reference.md -o <scratchpad>/codex-config-reference.md
+curl -sfL https://learn.chatgpt.com/docs/config-file/environment-variables.md -o <scratchpad>/codex-environment-variables.md
 
-rg -n '^## |^[[:space:]]+key:' codex-config-reference.md
-rg -n '^## |^\|[[:space:]]*`[A-Z][A-Z0-9_]*`' codex-environment-variables.md
+rg -n '^## |^[[:space:]]+key:' <scratchpad>/codex-config-reference.md
+rg -n '^## |^\|[[:space:]]*`[A-Z][A-Z0-9_]*`' <scratchpad>/codex-environment-variables.md
 ```
 
 Keep the `config.toml` and `requirements.toml` inventories separate. Check for one `key:` per `ConfigTable` object. Keys can use either quote style and repeat within or across sections. Read every matching object through its closing `},` and follow its explanatory links. Match placeholders such as `model_providers.<id>.env_key` to actual table names. Include the user-defined variable names those entries reference alongside the public environment table rows.
@@ -32,7 +32,7 @@ Record `codex --version` and check `codex --help` and `codex doctor --help` befo
 
 - Read the config and ignored-key details in `codex doctor --all`. Separate config failures from unrelated auth, connectivity and runtime diagnostics. Review output before sharing, even with the redacted `--json` report. See [doctor](https://learn.chatgpt.com/docs/developer-commands.md#codex-doctor).
 - For flags, read both stage and value in `codex features list`. A removed flag such as `responses_websockets` can still display `true`. Distinguish removed flags from deprecated ones such as `web_search_cached` and `web_search_request`. Check each command's help before attributing its output to a selected profile. Without `--profile` support, doctor and features cannot verify that profile.
-- For disputed keys, inspect the property and referenced definitions after `curl -sfL https://learn.chatgpt.com/docs/config-schema.json -o codex-config-schema.json`. The schema can still list obsolete fields such as `profiles`. Resolve `command -v codex` through symlinks or launchers before checking `strings -a /path/to/real/codex`. Look for nearby diagnostics. A string may belong to a migration or warning, and a missing string alone proves nothing.
+- For disputed keys, inspect the property and referenced definitions after `curl -sfL https://learn.chatgpt.com/docs/config-schema.json -o <scratchpad>/codex-config-schema.json`. The schema can still list obsolete fields such as `profiles`. Resolve `command -v codex` through symlinks or launchers before checking `strings -a /path/to/real/codex`. Look for nearby diagnostics. A string may belong to a migration or warning, and a missing string alone proves nothing.
 - Corroborate with a controlled load. For example, doctor can report `experimental_instructions_file` as ignored while a missing `model_instructions_file` stops loading. Use a separate, pre-created `CODEX_HOME`, a disposable working directory and fake credentials for experiments that can write state, including MCP, feature, plugin and login changes.
 
 ## Validate changes
