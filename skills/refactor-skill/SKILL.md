@@ -56,8 +56,15 @@ Honor prior approvals. Resolve conflicts by instruction priority and explicit us
 
 Check references before removing or moving guidance. Apply the requested changes, resolved conflicts, rewrites and approved deletions or demotions together. Update affected pointers. Keep the directory name and `name` field to preserve the slash command. Verify the diff against each verdict and leave unapproved proposals untouched.
 
-When the user asks to rewrite the whole skill, or to shorten or condense it, apply the changes by following [references/rewrite.md](references/rewrite.md). It covers the whole-file rewrite and the eval runs before and after it.
-
 When a change addresses a mistake in this session, check the rest of the session's work for the same mistake. Fix or report each recurrence before replying.
 
 If the description changed, name a trigger test in the final message. Use `claude plugin eval` with a `tool_used: Skill` grader in Claude Code or the `skill-creator` skill's forward-testing in Codex.
+
+## Rewrite whole files on request
+
+When the user asks to rewrite the whole skill, or to shorten or condense it, apply the changes as a whole-file rewrite, since verdicts leave structure and wording in place.
+
+1. **Baseline**: When the skill has eval cases, run them on the unedited skill, at least three runs per case, with `claude plugin eval` in Claude Code or the `skill-creator` skill's forward-testing in Codex.
+2. **Rewrite**: List every behavior each file asks for, with its conditions, exceptions, reasons and quoted phrases. Write the shortest file that asks for the same list: one home per behavior, sections in the order a run meets them and no closing list that restates earlier steps. Keep the description and every phrase in quotation marks word for word unless the user asked to change them, since triggering depends on that wording.
+3. **Rerun**: Run the same cases and compare case by case. A gap no larger than the spread between the baseline's own runs is no result. When a case drops, restore the dropped text it exercises and rerun that case.
+4. **Report**: Give each file's word count before and after, what the rewrite dropped, grouped by kind, and each case's result. When the skill has no eval cases or they could not run, say the cut is unverified and name a prompt that would exercise each dropped group.
