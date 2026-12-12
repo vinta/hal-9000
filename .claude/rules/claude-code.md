@@ -11,6 +11,7 @@ paths:
 # Claude Code
 
 - **Rules record decisions, not documentation**: When writing a rule file or CLAUDE.md entry, each line states a preference or contract; describe an external tool's behavior only as the reason for one, never as the whole line (that rots when the tool changes, and find-docs covers it), and quote no vendor string or version-specific identifier. Where a checked-in file already encodes the decision, cite it as the authority instead of restating its content.
+- **A list item's lead-in ends with a colon outside it, and the text after starts with a capital**: Write `**Label**: Text` whether the lead-in is bold, a code span or a link, and put a gloss in parentheses before the colon, as in `**Label** (gloss): Text`. A dash, or a period or colon inside the bold, reads as a different kind of list, so every item in a list takes this one form.
 
 ## Sources
 
