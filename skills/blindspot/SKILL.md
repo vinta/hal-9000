@@ -1,64 +1,63 @@
 ---
 name: blindspot
-description: Use when the user asks for a blindspot pass or to find their unknown unknowns, or signals unfamiliarity with a domain, tool, or codebase area ("never used X", "first time doing Y", "no idea where to start", "don't know what I don't know") before working there. Maps the areas their request leaves unnamed, purpose and shape before mechanics, shows how people usually answer each and why, and asks which to explore next, so unknown unknowns become known unknowns they can prompt with. Recommendations on a tool already chosen belong to best-practices
+description: Use when the user asks for a blindspot pass, wants to find unknown unknowns or signals unfamiliarity with a domain, tool or codebase area before starting work. Use best-practices for tool recommendations and grilling to stress-test decisions.
 argument-hint: "[unfamiliar topic, tool, or codebase area]"
 allowed-tools:
   - WebSearch
 ---
 
-# Blindspot
+# Find the user's blind spots
 
-The user is about to work in territory they don't know. Two kinds of blindness live there: unknown unknowns (questions they don't know exist) and unknown knowns (assumptions too obvious to write down, and things they're sure of that are wrong). Convert the first into known unknowns, name the second, then hand back a map they can prompt with.
+Surface questions the user hasn't thought to ask and assumptions they left unstated or got wrong. Signals include "I've never used X", "It's my first time doing Y" and "I have no idea where to start".
 
-Boundaries: this skill goes wide over the areas the user's request leaves unnamed, one paragraph each; `best-practices` goes deep on a topic the user has already named. `grilling` stress-tests decisions the user can defend; this skill maps territory where they can't decide yet, so it asks which direction to explore, never which option to pick. Neither a tutorial nor a plan.
+Give the user enough context to write a better prompt. Let them choose what to explore while leaving decisions open. Save tutorials and plans for separate requests.
 
-## Workflow
+## Research what the request leaves out
 
-### 1. Recon
+Look for what a practitioner would consider before starting. Verify facts yourself. Asking the user for something the repo or docs already answer wastes a round.
 
-Facts are your job, never the user's. Sweep before writing anything:
+- **Goal** — Trace the request back through the project's records, asking what each goal serves. Start with the broadest question still open.
+- **Premises** — Turn assumptions in the request, design docs, decision records and past choices into questions. These can reveal alternatives that API docs and pitfall searches miss.
+- **Other fields** — Describe the work as an action. A quarterly review might mean persuading busy people that one thing caused another. Look for fields that do that work and borrow their methods in the user's language.
+- **Repository** — For existing patterns, conventions and related solutions, use `Explore` in Claude Code or an `explorer` subagent in Codex.
+- **Tools and domain** — Use `find-docs` for current APIs and configuration. Search for "X gotchas" or "X common mistakes" with `WebSearch` in Claude Code or `web_search` in Codex. Issue threads and postmortems often cover failures that introductory docs miss.
 
-- **Goal**: the goal the request serves, climbed one level at a time through the request and the repo's records until they run out. The map sits at the highest level still open; the request's own wording is usually the lowest.
-- **Premises**: what the request and the repo's design records (ADRs, docs, past decisions) take as settled, restated as questions. Premises are the source of idea-level areas; docs and pitfall searches yield mechanics.
-- **Fields**: the request's noun restated as a verb (a quarterly review: getting busy people to believe a story about cause and effect), and the other fields whose work is that verb. Borrow each field's methods, not its voice.
-- **Repo**: the `Explore` agent in Claude Code or an `explorer` subagent in Codex, for existing patterns, conventions, and adjacent solutions.
-- **Tools and domain**: `find-docs` for current APIs and config; `WebSearch` in Claude Code or `web_search` in Codex for pitfalls ("X gotchas", "X common mistakes") — pitfalls live in issue threads and post-mortems, not getting-started docs.
+Before presenting findings, trace each area that could change the ranking to a source or premise. Flag gaps where research turned up nothing. Ground every factual claim in what you checked. A question can rest on the premise it examines.
 
-Recon hunts for the areas a practitioner in any of those fields would have on their list that the request never mentions. Done when every area that could reorder the map has its source, recon or a premise, or a note that recon found nothing.
+## Show the findings before asking
 
-### 2. Show the territory
+Show the findings in one reply before asking any questions. Keep each reply and the final handoff under a page. Start with bullets naming assumptions and missing information that could change the approach. Keep points the user can settle with a short answer in those bullets. Turn questions needing investigation into numbered areas.
 
-Before any question, one reply the user reads, under a page:
+Rank areas by level, then by how much each answer could change the remaining questions.
 
-- **Framing**: the assumptions the request takes for granted, and the missing information that would change the approach, as bullets. These are the unknown knowns; naming them is the point. A premise the user can settle with a word or a fact stays here; one that takes a dig to answer is an area.
-- **Areas**: numbered, ranked by altitude, then by how much the answer would reorder the rest of the map. Altitudes, top down: what the thing is for and what "better" means; which shape it could take and who owns what; mechanics (APIs, limits, schemas, code seams, tool picks). Mechanics become areas only when nothing above them is open; until then a mechanic recon turned up is one line inside the area it would answer. Idea-level: "is the model a classifier that settles what rules can't, or an author that rewrites the text?"; mechanic: "does the provider accept a string-enum root schema?". Each area is one paragraph: the question an expert would ask here, how people usually answer it and why, and what in this repo or situation makes it bite, with its source: recon or the premise it restates. Where the request already matches usual practice, one line saying so. "No significant unknowns here" is a valid result; a manufactured concern erodes trust faster than a short map.
+- **Purpose first** — What is this for? What would count as better?
+- **Design next** — What forms could it take? Who owns what? For example, should a model classify cases that rules can't settle or rewrite the text?
+- **Implementation last** — Which APIs, limits, schemas, code boundaries or tools matter? For example, does the provider accept a string enum as the root schema?
 
-### 3. Ask which direction
+Give implementation details their own numbers only once higher-level questions are settled. Until then, mention each relevant detail in one line under the question it affects.
+
+Give each area one paragraph with the question an expert would ask, the usual answer and why, what makes it matter here, and the source or premise. Where the request already follows common practice, say so in one line. If nothing significant is missing, say so and hand off. Inventing concerns erodes trust.
+
+## Ask where to explore
 
 Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when available.
 
-Offer the top unexplored areas by number, plus "Enough, hand off". Each option is an area and its description that area's why in one line; every option names an area the reply above explained. The user is choosing where to look, so labels stay unranked: no "(Recommended)". A free-text answer reaches any numbered area.
+Offer the top unexplored areas by number and name, plus "Enough, hand off". Give each a one-line reason to explore it. Offer only areas already explained, without a "(Recommended)" label. Accept any area number in free text.
 
-Round 1 adds one premortem question phrased in past tense — "it's three months later and this failed: what broke?" — past tense recruits prospective hindsight; "what could go wrong" is measurably weaker. Its answer often names the real goal, so re-rank the areas by it. If the user's goal or familiarity is still unclear after recon, round 1 also carries one calibration question.
+In the first round, also ask a past-tense premortem question such as "It's three months later and this failed. What broke?" Treating failure as a given invites a concrete explanation. The answer may reveal the real goal, so update the ranking. Add one question about the user's goal or familiarity only if research left it unclear.
 
-"You pick" means take the top-ranked area and record the pick as a named assumption.
+Wait for the user's choice. If they say "You pick", explore the highest-ranked open area and record that choice as an assumption.
 
-### 4. Dig, then repeat
+## Explore one level at a time
 
-Explore the picked area one altitude down, never two: a goal-level area opens into the shapes it could take; a shape-level area opens into what each costs to build. Only at mechanics does a tool or setup choice go to the `best-practices` skill; anything else gets the same recon one level down. Show what turned up in the shape of step 2 (sub-areas join the numbered map, unpicked areas stay on it, re-ranked), then ask again. Stop when the user picks "Enough", when a round surfaces nothing new, or when what's left is cheaper to learn while building — say which.
+For a goal, investigate possible designs. For a design, examine what each option costs to build. Use `best-practices` for a tool or setup choice only at the implementation level. Otherwise repeat the research at the next level.
 
-### 5. Hand off
+Stop and say why when the user chooses "Enough", a round uncovers nothing new or the remaining questions are cheaper to answer while building. Otherwise show the updated findings in the same format. Add new questions to the numbered list, retain unchosen areas and rerank. Ask where to explore next.
 
-End with:
+## Hand off
 
-1. **Territory map**: explored areas with what each dig settled; unexplored areas, each with the usual practice as its default; named assumptions — every open point this skill resolved by guessing gets its own bullet; recon sources cited so the user can dig deeper.
-2. **Sharpened prompt draft** the user could send: explored areas resolved inline, unexplored ones listed as open questions with their defaults.
-3. **Offers, not auto-runs**: stress-test the now-visible decisions with the `grilling` skill, get recommendations via `best-practices`, or enter plan mode.
+- **Map** — Summarize what each exploration settled. Give each unexplored area its usual default. List each assumption you made as a separate bullet and cite sources for further reading.
+- **Prompt draft** — Write a prompt the user can send. Incorporate what was settled and list open questions with their defaults.
+- **Next steps** — Offer to stress-test decisions with `grilling`, get recommendations through `best-practices` or enter plan mode. Leave those steps to the user to request.
 
-Every explored area lands in the map or the prompt draft — a dig that shapes nothing was a wasted round.
-
-## Constraints
-
-- Ask only what recon can't answer: a question the codebase or docs already answer wastes a round and erodes trust.
-- Teach to prompt, not to master. If a findings reply or the hand-off exceeds roughly one page, cut.
-- Ground every fact in recon, not training data: a stale fact plants a false known-known. A question needs no source beyond the premise it restates.
+Check that every explored area appears in the map or the draft.
