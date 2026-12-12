@@ -27,7 +27,7 @@ Read each selected platform's reference for its sources, configuration layers, p
 
 ## Gather evidence
 
-Run the reference's download and inventory commands, replacing `<scratchpad>` with the session's scratchpad directory. Fetch fresh raw Markdown with `curl` on every audit. Use only those files for the documentation scan. WebFetch can pass long pages to another model in 100,000-character chunks. It once invented `rubyCrimsionPath` when asked to continue a list. Installed CLI checks establish behavior separately.
+Run the commands under the reference's “Download and inventory” heading, replacing `<scratchpad>` with the session's scratchpad directory. Fetch fresh raw Markdown with `curl` on every audit. Use only those files for the documentation scan. WebFetch can pass long pages to another model in 100,000-character chunks. It once invented `rubyCrimsionPath` when asked to continue a list. Installed CLI checks establish behavior separately.
 
 Verify the downloads and inventory every documented key and variable. If a page fails or its format changes, recover the missing entries from the official mirrors or identify the coverage gap in the report.
 
