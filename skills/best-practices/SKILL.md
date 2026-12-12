@@ -1,6 +1,6 @@
 ---
 name: best-practices
-description: Use before choosing, configuring or refining tools, libraries, config formats, API patterns or project setups, or proposing a design or fix. Use for best practices, gotchas, recommended patterns and requests to search online before a recommendation or choice. Skip plain fact lookups.
+description: Use when about to choose, configure, or refine a tool, library, config format, API pattern, or project setup, or before proposing a design or fix of your own — research current guidance, pitfalls, and prior art for the problem it solves first; already knowing an approach, or assuming no prior art exists, is not an exemption. Also use when the user asks about best practices, gotchas, or recommended patterns, or asks to search online before a recommendation or choice, since a bare web search skips the pitfalls and prior-art queries; not for plain fact lookups
 argument-hint: "[problem, tool, library, or pattern to research]"
 allowed-tools:
   - WebSearch
