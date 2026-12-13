@@ -61,6 +61,10 @@
       "dest": "{{HOME}}/Dropbox/Projects/*/CLAUDE.local.md"
     },
     {
+      "src": "{{HOME}}/Projects/*/AGENTS.override.md",
+      "dest": "{{HOME}}/Dropbox/Projects/*/AGENTS.override.md"
+    },
+    {
       "src": "{{HOME}}/Projects/*/.claude/settings.local.json",
       "dest": "{{HOME}}/Dropbox/Projects/*/.claude/settings.local.json"
     },

@@ -23,4 +23,5 @@ local/
 .playwright-cli/
 
 # Agents
+AGENTS.override.md
 **/.claude/settings.local.json
