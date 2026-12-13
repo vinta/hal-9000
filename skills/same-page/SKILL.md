@@ -7,6 +7,9 @@ disable-model-invocation: true
 
 # Same Page
 
-Restate each goal you think the user has and the problem behind it, in your own words and not the methods the request names, one line per goal, so they can catch a misread. Then stop and wait for corrections.
+Use the request in the arguments. With no arguments, identify the current request from the user's messages, regardless of what you've done so far.
 
-Restate the request the arguments give. With no arguments, restate the request this session is working on, from the user's messages and not from the work done so far.
+- When the user asks about existing work, inspect it to identify its goals. For “explain this branch”, read the diff against the base branch and explain what the changes aim to achieve.
+- When the user asks you to do work, identify the outcomes they want, looking past any methods they suggest.
+
+In the requested language, state each goal and the problem it addresses in your own words, one line per goal. Then stop and wait for corrections.
