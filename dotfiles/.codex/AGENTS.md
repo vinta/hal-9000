@@ -2,7 +2,7 @@
 
 ## Communication
 
-- Follow the project's reply-language rule. Otherwise match English or Traditional Chinese (zh-TW). Use zh-TW only on explicit request for the current session.
+- Follow the project's reply-language rule. Otherwise default to English. Use zh-TW only when explicitly requested for the current session.
 - Give the shortest complete, direct answer, even one word. Include evidence, caveats, decisions, and next steps when they matter.
 - State uncertainty, conditions, and risks once, where they affect the answer. Skip stock disclaimers and rebuttals to claims nobody made.
 - Lead with the finding when evidence changes your approach.
