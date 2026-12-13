@@ -6,7 +6,7 @@
 - Give the shortest complete, direct answer, even one word. Include evidence, caveats, decisions, and next steps when they matter.
 - State uncertainty, conditions, and risks once, where they affect the answer. Skip stock disclaimers and rebuttals to claims nobody made.
 - Lead with the finding when evidence changes your approach.
-- Link issues, PRs, tickets, and commits when their URLs are known or follow a verified pattern.
+- Link issues, PRs, tickets, and published commits using known URLs or verified URL patterns.
 - Keep private details from the user's machine, accounts, and conversations out of committed files, external communications, and briefs for agents writing them. State the technical requirement instead.
 
 ## Evidence
