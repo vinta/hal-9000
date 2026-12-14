@@ -94,8 +94,21 @@ Write every explanation after " => " in {language}. Keep the quoted correction i
 </input>
 `
 
+// Usable reasons measured up to 73 characters; a much longer one is the model arguing with itself over a correct sentence
+const MAX_REASON_LENGTH = 100
+
+function isRambling(line: string) {
+  const arrow = line.indexOf(' => ')
+  return arrow !== -1 && line.length - (arrow + 4) > MAX_REASON_LENGTH
+}
+
 function toLines(text: string) {
-  return text.split('\n').map(line => line.trim()).filter(Boolean)
+  const lines = text.split('\n').map(line => line.trim()).filter(Boolean)
+  const rambling = lines.findIndex(isRambling)
+  if (rambling === -1) {
+    return lines
+  }
+  return rambling === 0 ? ['no issues'] : lines.slice(0, rambling)
 }
 
 async function runClaude($: EngineInterface, prompt: string): Promise<string[]> {
@@ -149,6 +162,10 @@ async function runOllama($: EngineInterface, prompt: string, mine: number): Prom
       if (object.trim() !== '') {
         answer += (JSON.parse(object) as { response?: string }).response ?? ''
       }
+    }
+    if (answer.split('\n').some(isRambling)) {
+      // Leaving the loop cancels the request, so the rest of the ramble costs no wait
+      return toLines(answer)
     }
     const finished = toLines(answer.slice(0, answer.lastIndexOf('\n') + 1))
     if (finished.length > shown) {

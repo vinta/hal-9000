@@ -139,6 +139,23 @@ test('a lone no issues is shown as is', { options: { model: 'claude/haiku' } }, 
   expect(await band.find({ type: 'Text', text: /^no issues$/ })).toBeDefined()
 })
 
+// A real gemma4:31b-mlx answer for a correct draft, cut off by num_predict before its closing `no issues`
+const RAMBLE = 'no need to be "billed" => 應使用 billed (計費) 或 build (構建) 之相關詞彙，此處語境應為 "built" 或 "billed" 需視原意而定，但若指發文則應為 "built" 或 "posted"；若指費用則為 "billed"，但句構不通，建議改為 "no need to be billed" 或 "doesn\'t need to be billed"\n\n*Self-correction based on input'
+
+test('a rambling answer is shown as no issues', { options: { model: 'claude/haiku' } }, async ($, on) => {
+  const band = await mountAnswered($, on, RAMBLE)
+
+  expect(await band.find({ type: 'Text', text: /^no issues$/ })).toBeDefined()
+  expect(await band.find({ type: 'Text', text: /Self-correction/ })).toBeUndefined()
+})
+
+test('issues before a rambling line are kept', { options: { model: 'claude/haiku' } }, async ($, on) => {
+  const band = await mountAnswered($, on, `I "have" an apple => x\n${RAMBLE}`)
+
+  expect(await band.find({ type: 'Text', text: 'I have an apple => x' })).toBeDefined()
+  expect(await band.find({ type: 'Text', text: /billed/ })).toBeUndefined()
+})
+
 const OLLAMA = { options: { model: 'ollama/gemma4:31b-mlx' } }
 
 async function mountOllama($: Engine, on: On, response: { status: number; ok: boolean; text: string }) {
@@ -163,6 +180,15 @@ test('ollama/gemma4:31b-mlx joins the streamed answer', OLLAMA, async ($, on) =>
 
   expect(requests).toMatchObject([{ url: 'http://localhost:11434/api/generate', body: { model: 'gemma4:31b-mlx', stream: true } }])
   expect(await band.find({ type: 'Text', text: 'I have an apple => x' })).toBeDefined()
+})
+
+test('a rambling Ollama answer is dropped without waiting for its end', OLLAMA, async ($, on) => {
+  // The status is read once the stream ends, so waiting for the end would show an error instead
+  const text = `${JSON.stringify({ response: RAMBLE })}\n`
+  const { band } = await mountOllama($, on, { status: 500, ok: false, text })
+
+  expect(await band.find({ type: 'Text', text: /^no issues$/ })).toBeDefined()
+  expect(await band.find({ type: 'Text', text: /Self-correction/ })).toBeUndefined()
 })
 
 test('an Ollama error status is shown', OLLAMA, async ($, on) => {
