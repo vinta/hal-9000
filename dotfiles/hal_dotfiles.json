@@ -175,8 +175,8 @@
       "dest": "{{HOME}}/.codex/config.toml"
     },
     {
-      "src": "{{REPO_ROOT}}/dotfiles/.codex/rules/default.rules",
-      "dest": "{{HOME}}/.codex/rules/default.rules"
+      "src": "{{REPO_ROOT}}/dotfiles/.codex/rules/",
+      "dest": "{{HOME}}/.codex/rules/"
     },
     {
       "src": "{{REPO_ROOT}}/dotfiles/.blackwall/config.json",
@@ -193,10 +193,6 @@
     {
       "src": "{{REPO_ROOT}}/plugins/hal-statusline/hal-statusline.py",
       "dest": "{{HOME}}/.claude-blackwall/statusline/hal-statusline.py"
-    },
-    {
-      "src": "{{REPO_ROOT}}/dotfiles/.codex/rules/default.sandbox.rules",
-      "dest": "{{HOME}}/.codex-blackwall/rules/default.rules"
     }
   ]
 }
