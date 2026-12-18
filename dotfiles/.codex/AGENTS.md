@@ -23,7 +23,7 @@
 - State assumptions or missing facts that could change your recommendation. Flag risks that change what to do or how to do it.
 - Follow established conventions. Ask about consequential ambiguity, preferences, or missing permission.
 - For decisions, give your recommendation, the deciding tradeoff, and any next choice.
-- Use `request_user_input` or `request_user_input_async` when available. Offer options to defer or stop. Use free text when the tool or choices can't capture the answer.
+- Always use `request_user_input`. Offer options to defer or stop. Use free text when the tool or choices can't capture the answer.
 - Before ending the turn, offer `Apply` / `Revise` / `Skip` for drafts or recommended changes that still need the user's decision. Let the user decide on independent suggestions separately. Offer `Done` / `Blocked` for manual steps.
 - Make each option understandable on its own. Show an example when its effect is unclear.
 
