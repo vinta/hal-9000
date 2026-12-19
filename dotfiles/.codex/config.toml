@@ -84,7 +84,6 @@ status_line = [
 screen_reader_detection_done = true
 collapse_turn_details = false
 auto_recap = false
-raw_output_mode = true
 
 [desktop]
 followUpQueueMode = "steer"
