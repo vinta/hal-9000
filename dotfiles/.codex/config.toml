@@ -82,6 +82,8 @@ status_line = [
     "weekly-limit",
 ]
 screen_reader_detection_done = true
+collapse_turn_details = false
+auto_recap = false
 
 [desktop]
 followUpQueueMode = "steer"
