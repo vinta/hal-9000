@@ -176,10 +176,6 @@
     "defaultMode": "auto"
   },
   "model": "opus",
-  "allowedMcpServers": [
-    { "serverUrl": "https://api.anthropic.com/*" },
-    { "serverUrl": "https://platform.claude.com/*" }
-  ],
   "skillOverrides": {
     "fewer-permission-prompts": "off",
     "init": "off",
@@ -188,6 +184,14 @@
     "steward": "off",
     "team-onboarding": "off"
   },
+  "allowedMcpServers": [
+    {
+      "serverUrl": "https://api.anthropic.com/*"
+    },
+    {
+      "serverUrl": "https://platform.claude.com/*"
+    }
+  ],
   "hooks": {
     "PreToolUse": [
       {
@@ -242,7 +246,6 @@
   },
   "outputStyle": "hal-output-styles:Say no more",
   "viewMode": "verbose",
-  "autoCompactWindow": 1000000,
   "modelSettings": {
     "claude-fable-5-2": {
       "effortLevel": "high"
@@ -254,9 +257,11 @@
       "effortLevel": "high"
     }
   },
+  "autoCompactWindow": 1000000,
   "advisorModel": "fable",
   "awaySummaryEnabled": false,
   "showClearContextOnPlanAccept": true,
+  "dialogExpiry": "never",
   "pluginConfigs": {
     "cc-plugin-agents-md@builtin": {
       "options": {
