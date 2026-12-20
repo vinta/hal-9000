@@ -6,6 +6,7 @@ paths:
 
 # Python
 
+- Target Python 3.14 in new code, even in a folder with no `pyproject.toml`, unless the project's `requires-python` or its own rules name another version.
 - Check https://awesome-python.com/llms.txt before choosing a library or tool.
 - Prefer the standard library over adding a dependency.
   - `requests` is fine since it's the de facto standard.
