@@ -1,0 +1,3 @@
+interface:
+  display_name: "Rethink"
+  short_description: "Judges whether a PR or plan solves the right problem, the right way, and as simply as possible"

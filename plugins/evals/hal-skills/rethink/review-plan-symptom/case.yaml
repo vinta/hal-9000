@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: review-plan-symptom
+context:
+  scaffold_script: scaffold.sh
