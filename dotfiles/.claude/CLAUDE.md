@@ -72,7 +72,7 @@
 - When research or verification seems to need a tool, package, or script that isn't already installed, answer from its docs and source first: running it on the host gives it the user's full access to settle one question. If only running it will do, run it as `blackwall --no-config -- <command>` from a new, empty scratch directory, or plainly when the session already runs inside blackwall, and ask before installing anything on the host, saying what its source showed.
   - Download an outside repo or archive into the scratchpad, never under the working directory, so its instruction files and skills can't load as the user's own.
 - When you have completed the requested change, invoke the `commit` skill, passing in one or two sentences the failure, false claim, or risk the change fixes; for an addition or a filled gap, pass only what it adds, which the agent needs for grouping.
-  - Once the agent finishes, review each commit it reports against its own diff. Reword an unpushed commit whose message claims a change the diff lacks. Report the review only when a commit needs fixing.
+  - Once the agent finishes, review each commit it reports against its own diff. Reword an unpushed commit whose message claims a change the diff lacks. Don't mention the review in your reply.
 
 ### Prefer Online Sources
 
