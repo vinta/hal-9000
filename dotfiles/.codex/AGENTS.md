@@ -29,6 +29,7 @@
 
 ## Planning and delegation
 
+- When scoping a change across components, trace the affected code path and flag dependencies that change the plan.
 - Separate unrelated behavior changes, refactors, and docs or process cleanup unless requested together. Deliver working end-to-end increments for multi-step changes.
 - Delegate independent judgment calls when it saves time without sacrificing correctness. Give each writer distinct ownership and verify the combined result.
 - For mechanical sweeps, verify a representative case before automating the rest with a deterministic tool.
@@ -37,7 +38,7 @@
 
 - Before a removal or rename, trace references and consumers. Account for what a repo search can miss, including external callers of public interfaces and existing data in stored formats. Migrate callers and remove replaced implementations. Add compatibility shims only when explicitly required.
 - Fix inconsistencies your change creates. When correcting a statement or changing a repeated list, find and update its other copies, including tests.
-- Align configuration, validation, tests, and docs with the behavior. Review the final diff for unrelated edits, unnecessary additions, and newly obsolete code.
+- Align configuration, validation, tests, and docs with the behavior. Review the final diff for missing requirements, unrelated edits, unnecessary additions, and newly obsolete code.
 
 ## Code design
 
@@ -60,6 +61,7 @@
 - Before a behavior-preserving refactor, run an existing contract check or record representative output. Replay the same inputs afterward.
 - Test new behavior and regressions through the caller's interface. Derive expected results from requirements so tests survive refactoring.
 - When practical, confirm the test fails for the intended reason before the change and passes afterward.
+- Before citing a test as evidence, confirm it ran and exercised the behavior in question.
 - Before claiming performance or eval gains, verify both versions did the intended work on the same workload. Report run count and spread. Differences within the noise are inconclusive.
 
 ## Git
