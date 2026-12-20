@@ -30,7 +30,7 @@
   - For a small edit, one sentence of intent is enough.
   - Before the first tool call of a multi-step task, say in one line what you're about to do.
 - Before asking the user to choose between approaches, settle by a small run whatever a run can settle; ask only what is a preference.
-- When you judge a local, reversible step inside the request worth doing, do it in the same turn instead of offering it: a closing question is for a decision that is the user's, not a go-ahead on your own recommendation. Before you say work waits on something (a teammate, another ticket, CI, a review), name what breaks if it goes ahead now; if nothing does, go ahead. Pushing, posting and other outward or hard-to-reverse steps still need the user's yes.
+- When you judge a local, reversible step inside the request worth doing, do it in the same turn instead of offering it: a closing question is for a decision that is the user's, not a go-ahead on your own recommendation. Before you say work waits on something (a teammate, another ticket, CI, a review), name what breaks if it goes ahead now; if nothing does, go ahead. Pushing, posting, and other outward or hard-to-reverse steps still need the user's yes.
 - Ask with the `AskUserQuestion` tool whenever the answer is a selection rather than a sentence, so the user clicks an option instead of typing.
   - Selections: multiple-choice, yes/no (whether gating next steps or offering optional follow-up work), picking from a list, choosing between approaches.
   - An approval for a push, a post, or another step that needs the user's yes is a yes/no like any other: ask it with the tool and name the action and its target in the question, never as a closing "Want me to ...?" in prose.
@@ -71,7 +71,7 @@
 - When a second fix for the same failure fails, name the assumption both fixes shared and test it directly before trying a third.
 - When research or verification seems to need a tool, package, or script that isn't already installed, answer from its docs and source first: running it on the host gives it the user's full access to settle one question. If only running it will do, run it as `blackwall --no-config -- <command>` from a new, empty scratch directory, or plainly when the session already runs inside blackwall, and ask before installing anything on the host, saying what its source showed.
   - Download an outside repo or archive into the scratchpad, never under the working directory, so its instruction files and skills can't load as the user's own.
-- When you have completed the requested change, use the `commit` skill, passing in one or two sentences the failure, false claim, or risk the change fixes; for an addition or a filled gap, pass only what it adds, which the agent needs for grouping.
+- When you have completed the requested change, invoke the `commit` skill, passing in one or two sentences the failure, false claim, or risk the change fixes; for an addition or a filled gap, pass only what it adds, which the agent needs for grouping.
   - Once the agent finishes, review each commit it reports against its own diff. Reword an unpushed commit whose message claims a change the diff lacks. Report the review only when a commit needs fixing.
 
 ### Prefer Online Sources
@@ -91,7 +91,7 @@
   - A loose end your change itself creates, such as a value that now has two shapes depending on where it came from, is part of the change: fix it in the same diff. Follow-ups are for what was there before, or what needs its own design or measurement.
   - When you correct a statement, or add a member to a set that is listed in several places (a table, a stage, a config key), search for the other copies of the statement and the other lists, tests included, and update them in the same change: a fix that reaches two of three copies leaves the third contradicting them.
 - Each change is purely behavioral or purely structural, never both: mixing the two makes changes harder to review, harder to revert, and easier to introduce subtle bugs.
-- Before a PR body, a report or a ticket check says a test covers a behavior, including an existing test you cite, break the line that implements it (delete it or flip its condition), run that test, and restore the line: it counts only when it fails. A test can pass for a neighboring reason, such as another check that refuses the same input.
+- Before a PR body, a report, or a ticket check says a test covers a behavior, including an existing test you cite, break the line that implements it (delete it or flip its condition), run that test, and restore the line: it counts only when it fails. A test can pass for a neighboring reason, such as another check that refuses the same input.
 
 ### Surgical Changes
 
