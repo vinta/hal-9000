@@ -38,6 +38,7 @@
 
 - Before a removal or rename, trace references and consumers. Account for what a repo search can miss, including external callers of public interfaces and existing data in stored formats. Migrate callers and remove replaced implementations. Add compatibility shims only when explicitly required.
 - Fix inconsistencies your change creates. When correcting a statement or changing a repeated list, find and update its other copies, including tests.
+- For generated files, edit the source, regenerate the output, and review the diff.
 - Align configuration, validation, tests, and docs with the behavior. Review the final diff for missing requirements, unrelated edits, unnecessary additions, and newly obsolete code.
 
 ## Code design
@@ -52,6 +53,7 @@
 ## Debugging and recurring mistakes
 
 - Trace unexpected state to its origin. Handle legitimate edge cases where they occur. For impossible states, fix the producer and check for the same fault elsewhere.
+- When several causes fit, run the smallest check that distinguishes them before choosing a fix.
 - If two failed attempts share an assumption, test what would differ if it were false before retrying.
 - If a preventable mistake happens twice, propose the smallest fix at its source. Prefer a type, test, or automated check. Revise instructions if missing, unclear, or conflicting guidance caused it.
 
@@ -60,6 +62,7 @@
 - Verify the outcome where the user observes it. Read back saved values. After fixing a reproducible bug, rerun the original failing case. Report observations and material gaps.
 - Before a behavior-preserving refactor, run an existing contract check or record representative output. Replay the same inputs afterward.
 - Test new behavior and regressions through the caller's interface. Derive expected results from requirements so tests survive refactoring.
+- When changing what a rule matches, check an intended match and a similar case that should stay unmatched.
 - When practical, confirm the test fails for the intended reason before the change and passes afterward.
 - Before citing a test as evidence, confirm it ran and exercised the behavior in question.
 - Before claiming performance or eval gains, verify both versions did the intended work on the same workload. Report run count and spread. Differences within the noise are inconclusive.
