@@ -64,7 +64,6 @@
 - Test new behavior and regressions through the caller's interface. Derive expected results from requirements so tests survive refactoring.
 - When changing what a rule matches, check an intended match and a similar case that should stay unmatched.
 - When practical, confirm the test fails for the intended reason before the change and passes afterward.
-- Before citing a test as evidence, confirm it ran and exercised the behavior in question.
 - Before claiming performance or eval gains, verify both versions did the intended work on the same workload. Report run count and spread. Differences within the noise are inconclusive.
 
 ## Git
