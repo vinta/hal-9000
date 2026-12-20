@@ -217,6 +217,7 @@
     "refreshInterval": 1
   },
   "enabledPlugins": {
+    "cc-plugin-buddy@builtin": false,
     "cc-plugin-promos@builtin": false,
     "cc-plugin-you-should-know@builtin": true,
     "hal-skills@hal-9000": true,
