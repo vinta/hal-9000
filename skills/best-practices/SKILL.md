@@ -18,6 +18,8 @@ Research the underlying problem using current sources, even if you already know 
 
 Check the project's dependencies, versions, helpers and configuration. Include relevant constraints and existing solutions in every query and brief. Keep private details out of external searches.
 
+When the recommendation depends on a fact only the user can confirm, such as whether an environment is running today, ask before researching, with `AskUserQuestion` in Claude Code or `request_user_input` in Codex when available. A repository record shows only what was true when it was written. Otherwise start without asking.
+
 Dedicate a query to pitfalls, such as "common mistakes with X" or "X gotchas in production". Issue threads, migration guides and postmortems often cover failures that introductory docs miss.
 
 - **Narrow**: If one tool's docs or issue tracker can settle the whole request, research it yourself. Run independent lookups in parallel.
