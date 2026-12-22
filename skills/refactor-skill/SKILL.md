@@ -57,7 +57,7 @@ If the description changed, name a trigger test in the final message. Use `claud
 
 ## Rewrite whole files on request
 
-When the user asks to rewrite the whole skill, or to shorten or condense it, apply the changes as a whole-file rewrite, since verdicts leave structure and wording in place.
+When the user asks to rewrite the whole skill, or to shorten or condense it, apply the changes as a whole-file rewrite, since verdicts leave structure and wording in place. The request approves cuts that drop no listed behavior; dropping a behavior still needs approval.
 
 1. **Baseline**: When the skill has eval cases, run them on the unedited skill, at least three runs per case, with `claude plugin eval` in Claude Code or the `skill-creator` skill's forward-testing in Codex.
 2. **Rewrite**: List every behavior each file asks for, with its conditions, exceptions, reasons and quoted phrases. Write the shortest file that asks for the same list: one home per behavior, sections in the order a run meets them and no closing list that restates earlier steps. Keep the description and every phrase in quotation marks word for word unless the user asked to change them, since triggering depends on that wording.
