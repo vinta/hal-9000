@@ -6,7 +6,6 @@ Agentic skills sharpened by daily use:
 - [pr](pr/SKILL.md): Opens a PR, rewrites a PR, or waits for CI and merges it, in seconds on a cheap model
 - [rethink](rethink/SKILL.md): Judges whether a PR or plan solves the right problem, the right way, and as simply as possible
 - [difference](difference/SKILL.md): A shortcut to answer "what's the difference? pros and cons?" very quickly
-- [blindspot](blindspot/SKILL.md): Turns unknown unknowns into known unknowns, then lets you pick where to explore
 - [same-page](same-page/SKILL.md): Makes the agent restate your goals in its own words, so you catch a misread before work starts
 - [fuck-over-engineering](fuck-over-engineering/SKILL.md): Ranks what to cut in your codebase, deletes only what you pick
 - [best-practices](best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
@@ -40,7 +39,6 @@ These skills collect nothing. A few talk to other services when you run them:
 - `pr` pushes your branch and opens, updates, or merges the PR on GitHub, via `git` and `gh`
 - `rethink` reads the PR on GitHub via `gh`, and sends search queries to Context7 and web search (through the `best-practices` skill)
 - `best-practices` sends search queries to Context7 (through the `find-docs` skill) and to web search
-- `blindspot` sends search queries to Context7 (through the `find-docs` skill) and to web search
 - `difference` sends search queries to web search
 - `fuck-over-engineering` sends search queries to Context7 (through the `find-docs` skill, when installed)
 - `write-like-me` reads READMEs and docs in your other repos, and your recent PRs and issues, to match your existing writing

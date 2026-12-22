@@ -43,7 +43,6 @@ Agentic skills sharpened by daily use:
 - [pr](skills/pr/SKILL.md): Opens a PR, rewrites a PR, or waits for CI and merges it, in seconds on a cheap model
 - [rethink](skills/rethink/SKILL.md): Judges whether a PR or plan solves the right problem, the right way, and as simply as possible
 - [difference](skills/difference/SKILL.md): A shortcut to answer "what's the difference? pros and cons?" very quickly
-- [blindspot](skills/blindspot/SKILL.md): Turns unknown unknowns into known unknowns, then lets you pick where to explore
 - [same-page](skills/same-page/SKILL.md): Makes the agent restate your goals in its own words, so you catch a misread before work starts
 - [fuck-over-engineering](skills/fuck-over-engineering/SKILL.md): Ranks what to cut in your codebase, deletes only what you pick
 - [best-practices](skills/best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
