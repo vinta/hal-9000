@@ -12,6 +12,8 @@ Fetch the techniques every model guide assumes, sections "General principles" an
 
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
 
+Where these guides disagree about a model, that model's own guide wins.
+
 Fetch these platform guides:
 
 - https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md

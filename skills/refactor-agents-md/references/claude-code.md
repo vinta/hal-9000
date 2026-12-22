@@ -7,6 +7,8 @@ Each URL below ends in `.md`, which returns the page as raw Markdown: download i
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
 - The page for each Claude reader, regardless of which model this session runs on, plus any earlier model's page it names as its baseline, one step back only: `https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-<model-id>.md`
 
+Where these pages disagree about a model, that model's own page wins.
+
 For file discovery, check [Claude Code's loading rules](https://code.claude.com/docs/en/memory.md).
 
 ## System-prompt probe
