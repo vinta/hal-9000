@@ -4,7 +4,7 @@
 
 Each URL below ends in `.md`, which returns the page as raw Markdown: download it and read it whole, or where sections are named, those sections whole.
 
-Use the target skill's `model` field, defaulting to `fable` when absent or set to `inherit`. Resolve the selected alias to its current full model ID from the model list in your system prompt, then fetch that model's guide, plus any earlier model's guide it names as its baseline, one step back only:
+Use the target skill's `model` field. When it is absent or `inherit`, the skill runs on the session's model, so use the Claude models the user names, or else the one running this session. Resolve each to its current full model ID from the model list in your system prompt, then fetch that model's guide, plus any earlier model's guide it names as its baseline, one step back only:
 
 - `https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-<model-id>.md`
 
