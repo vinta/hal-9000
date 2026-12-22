@@ -27,7 +27,7 @@ Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when avail
 3. Settle each `FAIL` and `STOP` line:
    - `FAIL` on a repo: Report the git error; a checkout whose default branch diverged from origin needs the user's call.
    - `STOP <upstream> has N commits <branch> lacks`: Someone pushed work to the branch that this checkout does not have. Report the listed commits and ask the user before pulling them in.
-   - `STOP uncommitted changes`, `STOP merge commits`, `STOP conflict`: Report the files or commits listed and ask the user how to proceed.
+   - Any other `STOP`: Report its reason and any files or commits listed, and ask the user how to proceed.
 
 4. A rebased branch that was already pushed needs a force-push. Ask the user first, then push with a lease on the tip the remote holds, so a teammate's newer push makes it fail:
 
