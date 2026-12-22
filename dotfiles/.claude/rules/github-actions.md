@@ -14,17 +14,7 @@ paths:
 
 - Verify the SHA comes from the action's upstream repo, not a fork, before pinning.
 - Declare top-level `permissions: contents: read` explicitly; override per job only where required.
-- Authenticate to cloud providers with OIDC (`permissions: id-token: write` plus `contents: read`), not long-lived access-key secrets.
-- Never interpolate `${{ github.event.* }}` or any user-controlled context into a `run:` block. Route through step-level `env:` and reference the variable, quoted:
-
-  ```yaml
-  - run: echo "title: $TITLE"
-    env:
-      TITLE: ${{ github.event.pull_request.title }}
-  ```
-
 - Prefer a typed action input (`with: title: ${{ ... }}`) over a shell command for untrusted context; typed inputs receive values as arguments, bypassing shell expansion.
-- Pass individual secrets via step-level `env:` only where needed. Never `env: ALL: ${{ toJson(secrets) }}`, never `echo "${{ secrets.FOO }}"` in `run:`.
 - `pull_request_target` and `workflow_run` run with write access and secrets. Never combine either with `actions/checkout` of `github.event.pull_request.head.sha`, a fork ref, or any other untrusted code. Use `pull_request` for anything that executes fork code.
 - Set `persist-credentials: false` on `actions/checkout` unless the job pushes back to the repo. The default `true` stores the token in git config, readable by any subsequent step.
 - Set `timeout-minutes: 10` on every job; the default is 360.
