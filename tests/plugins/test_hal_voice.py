@@ -1,5 +1,8 @@
+import json
 import time
 from unittest.mock import patch
+
+import pytest
 
 
 def at_clock(hour, minute=0):
@@ -261,6 +264,25 @@ class TestMatchManifest:
         manifest = {"Stop": [{"detection": "always", "clips": []}]}
         result = hal_voice.match_manifest(manifest, "Stop", "", {}, {})
         assert result is None
+
+
+class TestRecommendPattern:
+    @pytest.mark.parametrize(
+        ("message", "plays"),
+        [
+            ("I recommend option 1.", True),
+            ("**Recommendation:** merge as is.", True),
+            ("Waiting on the other two before recommending.", False),
+            ("Waiting on both reports before I recommend anything.", False),
+            ("Two lookups left before the recommendation.", False),
+            ("Recommendation follows when they report.", False),
+        ],
+    )
+    def test_plays_only_when_the_recommendation_is_given(self, hal_voice, message, plays):
+        manifest = json.loads(hal_voice.MANIFEST_PATH.read_text())
+        hook_input = {"hook_event_name": "Stop", "last_assistant_message": message}
+        result = hal_voice.match_manifest(manifest, "Stop", "", hook_input, {})
+        assert (result == ("Stop", "assets/i-would-recommend.mp3")) is plays
 
 
 class TestCleanupOldSessions:
