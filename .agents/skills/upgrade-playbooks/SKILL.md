@@ -55,7 +55,7 @@ Keep each task's install method, and note each tool whose page recommends a diff
 ansible-galaxy collection list community.general
 ```
 
-When they differ, set the pin to brew's version. Never the reverse, and never to the newest release on Galaxy — a pin ahead of brew drifts from what runs here just as badly as one behind it. Editing the pin is all it takes: CI installs it on its next run.
+When they differ, set the pin to brew's version. Never the reverse, and never to the newest release on Galaxy — a pin ahead of brew drifts from what runs here just as badly as one behind it. The comment above the pin names the brew-installed ansible's version, so update it in the same edit. Nothing else needs a change: CI installs the pin on its next run.
 
 ## Match CI's ansible-lint to uv.lock
 
