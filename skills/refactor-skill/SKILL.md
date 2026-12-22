@@ -28,7 +28,7 @@ For a full audit, read every file in the skill directory. For a targeted edit, r
 
 ## Fetch the guides
 
-Even for a one-line edit, read the full text of each guide the references require for this task, since summaries can omit or misquote instructions. Reuse current pages already read in this conversation. Proceed once you've read every applicable guide for each reader or told the user which pages failed to load.
+Even for a one-line edit, read the full text of each guide the references require for this task, or of the sections they name, since summaries can omit or misquote instructions. Reuse current pages already read in this conversation. Proceed once you've read every applicable guide for each reader or told the user which pages failed to load.
 
 ## Audit
 
