@@ -63,12 +63,12 @@ When they differ, set the pin to brew's version. Never the reverse, and never to
 
 ## Verify and commit
 
-Run `make lint`. Then create one commit per tool with the `commit` skill, passing what moved, e.g. `bump kubectl to v1.35.7` or `install foundryup from getfoundry.sh`. A collection pin bump and an action repin are each their own commit, separate from any role.
+Run `make lint`. Then invoke the `commit` skill once, since a single call commits the whole working tree. Ask for one commit per tool, with a collection pin bump and an action repin each in their own commit, separate from any role. Where a change fixes something, say what was wrong, e.g. `the kubectl doc link returned 404`; a plain version bump needs no reason.
 
 ## Offer method switches
 
 Once the commits from Verify and commit are made, ask the user with `AskUserQuestion` in Claude Code or `request_user_input` in Codex whether to switch each tool noted in Edit, one question per tool, up to four per call in Claude Code and three in Codex. Each question offers keeping the current method and switching to the page's recommended one, quoting the recommended commands in that option's `preview` where the tool has one and printing them before the question otherwise; when the switch would cost something the task has, such as a version pin Homebrew cannot hold or a script's self-update, say so in the option's description.
 
-For each yes, adopt the upstream commands; a script install points its `creates:` guard at the binary the script produces. A Homebrew install uses the `homebrew` module at `state: latest`, which also replaces any separate upgrade task, as fnm and bun show; a formula from the project's own tap takes a `homebrew_tap` task above it. Then run `make lint` and commit each switched tool as in Verify and commit.
+For each yes, adopt the upstream commands; a script install points its `creates:` guard at the binary the script produces. A Homebrew install uses the `homebrew` module at `state: latest`, which also replaces any separate upgrade task, as fnm and bun show; a formula from the project's own tap takes a `homebrew_tap` task above it. Then run `make lint` and commit the switched tools as in Verify and commit.
 
 Close with a summary: what changed per tool, which tools were already current, which method switches the user declined, and any newer release lines waiting on the user.
