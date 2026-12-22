@@ -32,7 +32,7 @@ Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when avail
 4. A rebased branch that was already pushed needs a force-push. Ask the user first, then push with a lease on the tip the remote holds, so a teammate's newer push makes it fail:
 
    ```bash
-   git push --force-with-lease=<branch>:<old tip> origin <branch>
+   git push --force-with-lease=<branch>:<remote tip> origin <branch>
    ```
 
 5. When nothing needs the user, report one line: `Synced <folder>: all N repos ok on their default branch`, plus `; rebased <branch> onto origin/<def>` when the branch moved. Otherwise lead with what needs the user (each `FAIL` and `STOP`, a tree check asking for review, a pending force-push), then the repos that moved, the branch's old and new tip, and whether anything was pushed. Never list checks that passed.
