@@ -32,7 +32,7 @@ If a check may require a sandbox, look for the command in your instructions or c
 Write these rules into each brief in your own words, fitted to its question. Follow the first three for direct research too, where the sandbox applies only to tools, packages or scripts that aren't installed.
 
 - Use `find-docs` and web search (`WebSearch` in Claude Code, `web_search` in Codex), and run `find-docs`' `ctx7` commands as written: these documentation lookups are separate from running the tool under research.
-- Read the page behind each claim and flag any that wouldn't open.
+- Read the page behind each claim and flag any that wouldn't open. X/Twitter posts don't open directly: fetch `https://api.fxtwitter.com/2/thread/<post id>` from the [FxTwitter API](https://docs.fxembed.com/api/twitter/) instead. Find posts with a web search limited to the `x.com` domain (`allowed_domains` on `WebSearch` in Claude Code), since a `site:x.com` query returns none and the API's `/2/search` can be unavailable.
 - Check the tool's docs and source first. Run it only when verification requires execution, and only in the specified sandbox. Without that sandbox, skip execution and report the gap.
 - Keep searching while results add useful findings. Stop once each part of the question has a good source and new results repeat what you have.
 - Return the recommended approach, concrete code or configuration examples and every pitfall, including minor or uncertain ones, one line each with its consequence. You rank and filter them.
