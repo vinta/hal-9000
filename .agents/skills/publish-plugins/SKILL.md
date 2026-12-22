@@ -10,7 +10,7 @@ metadata:
 
 # Publish Plugins
 
-Each plugin owns its version in its own `.claude-plugin/plugin.json`, and the repo-root `.claude-plugin/marketplace.json` carries no `version` fields.
+Each plugin owns its version in its own `.claude-plugin/plugin.json`, and no plugin entry in the repo-root `.claude-plugin/marketplace.json` carries a `version`.
 
 ## Find the changed plugins
 
