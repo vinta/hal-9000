@@ -10,7 +10,6 @@ Agentic skills sharpened by daily use:
 - [same-page](same-page/SKILL.md): Makes the agent restate your goals in its own words, so you catch a misread before work starts
 - [fuck-over-engineering](fuck-over-engineering/SKILL.md): Ranks what to cut in your codebase, deletes only what you pick
 - [best-practices](best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
-- [sync-local-repos](sync-local-repos/SKILL.md): Pulls every repo in your workspace, then rebases your branch onto the default branch
 - [write-like-me](write-like-me/SKILL.md): Drafts or rewrites English prose in my own voice at native fluency
 - [audit-agent-settings](audit-agent-settings/SKILL.md): Audits your Claude Code or Codex settings against the latest docs
 - [enforce-agent-rules](enforce-agent-rules/SKILL.md): Turns the agent rules a machine can check into tests, lints, hooks, and scripts
@@ -47,4 +46,3 @@ These skills collect nothing. A few talk to other services when you run them:
 - `write-like-me` reads READMEs and docs in your other repos, and your recent PRs and issues, to match your existing writing
 - `refactor-agents-md` sends lines of your CLAUDE.md or AGENTS.md to Claude via `claude -p`, on your own account, when a Claude model reads the file, to check which lines the model already follows
 - `audit-agent-settings`, `refactor-agents-md`, `refactor-memory`, and `refactor-skill` read public docs from Anthropic and OpenAI
-- `sync-local-repos` pulls each repo from its `origin` and force-pushes your rebased branch only when you approve, via `git`

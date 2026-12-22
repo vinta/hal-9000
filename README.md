@@ -47,7 +47,6 @@ Agentic skills sharpened by daily use:
 - [same-page](skills/same-page/SKILL.md): Makes the agent restate your goals in its own words, so you catch a misread before work starts
 - [fuck-over-engineering](skills/fuck-over-engineering/SKILL.md): Ranks what to cut in your codebase, deletes only what you pick
 - [best-practices](skills/best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
-- [sync-local-repos](skills/sync-local-repos/SKILL.md): Pulls every repo in your workspace, then rebases your branch onto the default branch
 - [write-like-me](skills/write-like-me/SKILL.md): Drafts or rewrites English prose in my own voice at native fluency
 - [audit-agent-settings](skills/audit-agent-settings/SKILL.md): Audits your Claude Code or Codex settings against the latest docs
 - [enforce-agent-rules](skills/enforce-agent-rules/SKILL.md): Turns the agent rules a machine can check into tests, lints, hooks, and scripts
