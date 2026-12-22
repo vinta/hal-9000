@@ -22,7 +22,7 @@ Keep decisions, corrections and measured gotchas that a lookup would miss. Apply
 
 Use the requested scope and directory or the active platform's defaults. Read the relevant references before reading memories. Ask only about remaining ambiguity.
 
-- [Claude Code](references/claude-code.md) covers project topics, the index, promotion and direct edits. Run [check_index.py](scripts/check_index.py) before and after edits as directed there.
+- [Claude Code](references/claude-code.md) covers project topics, the index, promotion and direct edits. Run `python3 ${CLAUDE_SKILL_DIR}/scripts/check_index.py <memory-dir>` before and after edits.
 - [Codex](references/codex.md) covers shared storage, project filtering, promotion and session-authorized updates.
 
 State the storage location and audit scope. Preserve project boundaries in shared stores. Limit targeted edits to the requested entries and affected references. Report unrelated findings as follow-ups.

@@ -8,7 +8,7 @@ Fetch the [auto memory guide](https://code.claude.com/docs/en/memory#auto-memory
 
 ## Index and links
 
-Run `python3 ${CLAUDE_SKILL_DIR}/scripts/check_index.py <memory-dir>` before and after applying; it reports topic files without exactly one index entry, entries to missing files, and `[[links]]` that name no memory's `name:` slug. Check topic descriptions against their bodies.
+The check script, run with the command in `SKILL.md`, reports topic files without exactly one index entry, entries to missing files, and `[[links]]` that name no memory's `name:` slug. Check topic descriptions against their bodies.
 
 Past about twelve entries, group them under `##` headings by the subject a reader scans for. Move misplaced entries and fold headings with one or two entries into their nearest neighbor. Done when the index fits the load limits, each file has an entry, and no heading holds a stray.
 
