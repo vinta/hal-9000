@@ -18,7 +18,7 @@ Each plugin owns its version in its own `.claude-plugin/plugin.json`, and no plu
 git diff --name-only origin/main...
 ```
 
-`skills/**` belongs to `hal-skills`, `plugins/<name>/**` to that plugin. Only the plugins with changes are candidates for a bump.
+`skills/**` belongs to `hal-skills`, `plugins/<name>/**` to that plugin. A directory under `plugins/` with no `.claude-plugin/plugin.json` is not a plugin and has no version to bump. Only the plugins with changes are candidates for a bump.
 
 ## Check what is already bumped
 
