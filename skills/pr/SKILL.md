@@ -30,7 +30,7 @@ Create mode and update mode run these steps where they say "gather PR material":
 
 1. `git log --format='%n%s' --name-only main..HEAD` (fall back to `master..HEAD`). Each commit is a block: its subject, then the files it touched. A flat log next to a branch-wide diff stat lets the writer guess which commit touched which file.
 
-2. The PR describes the net change of the branch. A commit whose subject starts with `Revert "` and the commit it names cancel each other when both sit in the log, as does a later commit that restores what an earlier one removed, and a subject starting with `build: bump` describes no change. Remove those blocks from the log before passing it on.
+2. The PR describes the net change of the branch. A commit whose subject starts with `Revert "` and the commit it names cancel each other when both sit in the log, as does a later commit that restores what an earlier one removed, and a `build: bump` commit that only raises this project's own version describes no change. Remove those blocks from the log before passing it on. A bump of a dependency or tool is a change, so its block stays.
 
 3. `git branch --show-current`, then `git log --format=%B main..HEAD` (same fallback). Collect the issues the branch fixes from the branch name and the commit messages:
    - A GitHub issue: `#N`, or an issue URL. One in another repository is `owner/repo#N`.
