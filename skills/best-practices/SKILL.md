@@ -29,13 +29,14 @@ For broad research, start one subagent per query in parallel within the session'
 
 If a check may require a sandbox, look for the command in your instructions or consult an available sandbox skill. Open each brief with the user's situation, constraints, the assigned question and what others cover. Include the exact sandbox command and conditions or say when none is available.
 
-Follow these rules for direct research too. End each brief with the block verbatim, since paraphrasing can cause researchers to skip the `ctx7` lookups.
+Write these rules into each brief in your own words, fitted to its question. Follow the first three for direct research too, where the sandbox applies only to tools, packages or scripts that aren't installed.
 
-> Use `find-docs` and web search (`WebSearch` in Claude Code, `web_search` in Codex). Run `find-docs`' `ctx7` commands as written. These documentation lookups are separate from running the tool under research. Read the page behind each claim and flag any you couldn't open.
->
-> Check the tool's docs and source first. Run it only when verification requires execution. As a subagent, use only the specified sandbox. The same restriction applies to direct research on uninstalled tools, packages or scripts. If the required sandbox is unavailable, skip execution and report the gap.
->
-> As a subagent, stop after about 15 tool calls or sooner if results repeat. Return the recommended approach, concrete code or configuration examples and every pitfall, including minor or uncertain ones. Give each pitfall one line with its consequence. The caller ranks and filters them. Cite each claim's source and give its publication date when available.
+- Use `find-docs` and web search (`WebSearch` in Claude Code, `web_search` in Codex), and run `find-docs`' `ctx7` commands as written: these documentation lookups are separate from running the tool under research.
+- Read the page behind each claim and flag any that wouldn't open.
+- Check the tool's docs and source first. Run it only when verification requires execution, and only in the specified sandbox. Without that sandbox, skip execution and report the gap.
+- Keep searching while results add useful findings. Stop once each part of the question has a good source and new results repeat what you have.
+- Return the recommended approach, concrete code or configuration examples and every pitfall, including minor or uncertain ones, one line each with its consequence. You rank and filter them.
+- Cite each claim's source and give its publication date when available.
 
 ## Verify and act
 
