@@ -5,7 +5,7 @@
 Each URL below ends in `.md`, which returns the page as raw Markdown: download it and read it whole. Resolve each Claude reader to its full model ID from the model list in your system prompt, then fetch:
 
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
-- The page for each Claude reader, regardless of which model this session runs on, plus any earlier model's page it names as its baseline: `https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-<model-id>.md`
+- The page for each Claude reader, regardless of which model this session runs on, plus any earlier model's page it names as its baseline, one step back only: `https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-<model-id>.md`
 
 For file discovery, check [Claude Code's loading rules](https://code.claude.com/docs/en/memory.md).
 
