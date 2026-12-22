@@ -26,7 +26,7 @@ A **release line** is the version prefix a project treats as a stable series: th
 grep -rn -E '^# https?://|^- name:' playbooks/roles/*/tasks/main.yml
 ```
 
-Adjacent line numbers pair each URL with the task it documents. Done when every install task is listed with its role, its doc URL, and any version pinned in its name, command body, or download URL.
+Each URL documents the next task below it. Done when every install task is listed with its role, its doc URL, and any version pinned in its name, command body, or download URL.
 
 ## Read the upstream docs
 
