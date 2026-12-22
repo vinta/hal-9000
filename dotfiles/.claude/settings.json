@@ -301,6 +301,5 @@
   "remoteControlAtStartup": false,
   "isolatePeerMachines": true,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": false,
-  "skipAutoPermissionPrompt": true
+  "agentPushNotifEnabled": false
 }
