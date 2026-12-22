@@ -22,7 +22,7 @@ Look beyond the main settings page. For example, the skills page documented `ski
 
 Inspect the installed executable for disputed keys and variables. Search it as binary text: `strings` reports a malformed object on the macOS executable and finds nothing.
 
-Check how the surrounding code uses each match. A migration once read `skipAutoPermissionPrompt` when a docs-only audit flagged it as dead. A past probe also found `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` silently forced manual permission mode despite `defaultMode: "auto"`. Confirm you inspected the executable and verify current behavior before treating a match or a miss as conclusive.
+Check how the surrounding code uses each match. It can show an effect that the entry in the docs leaves out: `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` also forces manual permission mode, even with `defaultMode: "auto"`. Confirm you inspected the executable and verify current behavior before treating a match or a miss as conclusive.
 
 ## Validate changes
 
