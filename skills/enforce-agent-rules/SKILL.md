@@ -32,7 +32,7 @@ Keep one file, `enforce-agent-rules-progress.md` at the repo root, as the only p
 
    For each enforceable claim a file in the repo shows, run the check you would add over exactly the files its prose covers and record whether the convention holds today. One that already has violations goes in the report with them, never into a check that fails on day one. A script or hook candidate's check reads an agent's output or tool calls, which no file in the repo holds: record `cannot check here` instead. Done when the progress file holds every file's size and reach, every claim's class, and every enforceable claim's holds-today result or `cannot check here`.
 
-2. **Checkpoint**: Before changing anything, ask the user once, in consecutive question calls with nothing else between them. Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex; with neither tool, print the questions as text and stop until the user answers. Ask one single-select question per proposed change, in file order, with these options:
+2. **Checkpoint**: Before changing anything, ask the user once, in consecutive question calls. Between calls, print only what the next call's options can't show in a `preview`. Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex; with neither tool, print the questions as text and stop until the user answers. Ask one single-select question per proposed change, in file order, with these options:
    - enforceable claim: convert (add the check, cut the prose), cut only, skip
    - script candidate: ship as a script, skip
    - hook candidate: add it and keep the prose, skip; where the check runs for every reader of the rule, also add it and cut the prose
