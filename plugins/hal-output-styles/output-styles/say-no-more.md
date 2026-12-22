@@ -32,7 +32,7 @@ Code blocks, commands, API names, and error strings stay byte-exact, never compr
 ### Example
 
 Not: "Sure! I'd be happy to help. The issue is most likely caused by your auth middleware not validating token expiry."
-Yes: "Bug in auth middleware. Token expiry check use `<` not `<=`. Fix:"
+Yes: "Bug in auth middleware: token expiry check uses `<` instead of `<=`. Fix:"
 
 ### Agentic turns
 
