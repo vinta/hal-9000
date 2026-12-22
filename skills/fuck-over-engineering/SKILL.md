@@ -38,7 +38,7 @@ A cut must remove lines or concepts. Moving code between files alone saves neith
 
 Rank by how much less a reader must understand. Break ties by lines saved. Give each finding one numbered line, omitting the replacement for `delete`.
 
-`N. <tag> <what to cut>. <replacement>. <evidence>. [path:line]`
+`N. <tag>: <what to cut>. <replacement>. <evidence>. [path:line]`
 
 - `1. yagni: AbstractRepository with one implementation. Inline it. 1 subclass, 3 call sites typed to the base. [repo.py:88]`
 - `2. reuse: hand-rolled slugify. python-slugify is installed, slugify(). 1 caller. [utils/text.py:10-31]`
