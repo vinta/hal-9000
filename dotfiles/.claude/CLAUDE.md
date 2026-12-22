@@ -97,7 +97,7 @@
 
 ### Surgical Changes
 
-- Do the simplest thing that works. The final diff holds no added line the requested behavior works without.
+- Do the simplest thing that works. The final diff holds no added code the requested behavior works without; tests for that behavior, needed comments, and the doc corrections above are not extra.
 - Don't add error handling or validation for scenarios that can't happen, abstractions for one-time operations, or backwards-compatibility shims when you can just change the code.
 - Trust internal code and framework guarantees. Validate only at system boundaries (user input, external APIs).
 - When a state that should never exist turns up in a bug, fix what produced it: a check where it surfaced hides the bug.
