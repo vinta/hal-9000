@@ -31,7 +31,7 @@ Read both references for a shared file. Otherwise read only the relevant one.
 - [Claude Code](references/claude-code.md) covers file discovery, guides, the system-prompt probe and demotion options.
 - [Codex](references/codex.md) covers file discovery, guides and demotion options.
 
-Read the file. For a targeted edit, audit and change only lines the request adds or touches. Report unrelated findings as follow-ups.
+Read the file. For a targeted edit, audit and change only lines the request adds or touches. When you add or change a rule, take one concrete case it covers and read every other rule in the file against that case. Where another rule asks for something different there, whatever its subject, settle the two in the same edit. Report unrelated findings as follow-ups.
 
 ## Fetch the guides
 
