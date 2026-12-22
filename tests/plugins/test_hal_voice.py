@@ -285,6 +285,32 @@ class TestRecommendPattern:
         assert (result == ("Stop", "assets/i-would-recommend.mp3")) is plays
 
 
+class TestStopPatterns:
+    @pytest.mark.parametrize(
+        ("message", "clip"),
+        [
+            ("Strongest case against: it adds a dependency.", "i-would-recommend"),
+            ("I'd keep the branch as is.", "i-would-recommend"),
+            ("Dedicated folder (my pick).", "i-would-recommend"),
+            ("Correction to what I told you: the port is open.", "sorry-about-this-i-know-its-a-bit-silly"),
+            ("I got it wrong before.", "sorry-about-this-i-know-its-a-bit-silly"),
+            ("I wrongly flagged that line.", "sorry-about-this-i-know-its-a-bit-silly"),
+            ("My earlier guesses were off.", "sorry-about-this-i-know-its-a-bit-silly"),
+            ("My earlier answer was right.", None),
+            ("Blocked on you: the login expired.", "im-sorry-dave-i-dont-have-enough-information"),
+            ("The ticket is blocked on the memory leak.", None),
+            ("I couldn't confirm when it expires.", "im-sorry-dave-i-dont-have-enough-information"),
+            ("I don't know whether it survives a restart.", "im-sorry-dave-i-dont-have-enough-information"),
+            ("I couldn't confirm the date. I recommend option 1.", "i-would-recommend"),
+        ],
+    )
+    def test_clip_for_message(self, hal_voice, message, clip):
+        manifest = json.loads(hal_voice.MANIFEST_PATH.read_text())
+        hook_input = {"hook_event_name": "Stop", "last_assistant_message": message}
+        result = hal_voice.match_manifest(manifest, "Stop", "", hook_input, {})
+        assert result == (("Stop", f"assets/{clip}.mp3") if clip else None)
+
+
 class TestCleanupOldSessions:
     def test_removes_expired(self, hal_voice):
         state = {"session_start_times": {"old": 1000.0, "new": 90000.0}}

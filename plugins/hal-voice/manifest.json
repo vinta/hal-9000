@@ -106,23 +106,30 @@
     },
     {
       "detection": "regex",
-      "pattern": "\\bwas wrong\\b|\\boverstated\\b|correct(?:ed|ing)? my earlier|correction to (?:my|the) earlier|\\bone correction\\b|\\bi misread\\b|\\bmy mistake\\b|retract (?:it|that|my|the claim)|revert my earlier claim|\\bcorrection:|\\bbuilt on (?:the )?wrong\\b",
+      "pattern": "\\bwas wrong\\b|\\boverstated\\b|correct(?:ed|ing)? my earlier|correction to (?:my|the) earlier|\\bone correction\\b|\\bi misread\\b|\\bmy mistake\\b|retract (?:it|that|my|the claim)|revert my earlier claim|\\bcorrection:|\\bbuilt on (?:the )?wrong\\b|correction to what I\\b|\\bI got (?:that|this|it) wrong\\b|\\bI wrongly\\b|\\bmy earlier [^.\\n]{0,60}\\b(?:was|were) (?!right|correct)",
       "clips": [
         "assets/sorry-about-this-i-know-its-a-bit-silly.mp3"
       ]
     },
     {
       "detection": "regex",
-      "pattern": "need(?:s)? your (?:call|answer|decision|input|word|go)|waiting on your (?:call|go|review|answers?|Q\\d|paste|probe|push|decision)|still (?:pending|awaiting|held)\\b[^.]{0,50}your|blocked (?:on|until|pending)|can.t (?:tell|decide) (?:without|which|what|whether)|unclear which|open questions?,? none decided|your explicit (?:go|word|answer)|pending your (?:call|answer|confirmation|word)",
+      "pattern": "need(?:s)? your (?:call|answer|decision|input|word|go)|waiting on your (?:call|go|review|answers?|Q\\d|paste|probe|push|decision)|still (?:pending|awaiting|held)\\b[^.]{0,50}your|blocked on you|can.t (?:tell|decide) (?:without|which|what|whether)|unclear which|open questions?,? none decided|your explicit (?:go|word|answer)|pending your (?:call|answer|confirmation|word)",
       "clips": [
         "assets/im-sorry-dave-i-dont-have-enough-information.mp3"
       ]
     },
     {
       "detection": "regex",
-      "pattern": "(?<!before I )(?<!before the )recommend(?!er|ing)(?!(?:ations?)? (?:still )?(?:follows?|comes?|waits?|after|when|once|until)\\b)|worth (it\\b|doing|trying|considering|a new|the \\d+)|you should|suggest(ing)? you|my suggestion",
+      "pattern": "(?<!before I )(?<!before the )recommend(?!er|ing)(?!(?:ations?)? (?:still )?(?:follows?|comes?|waits?|after|when|once|until)\\b)|worth (it\\b|doing|trying|considering|a new|the \\d+)|you should|suggest(ing)? you|my suggestion|strongest (?:case|argument) against|\\bI'd (?:still |also |just )?(?:leave|keep|skip|go with|go for|pick|cut|drop|merge|take|choose|use|hold|fix)\\b|\\bmy pick\\b",
       "clips": [
         "assets/i-would-recommend.mp3"
+      ]
+    },
+    {
+      "detection": "regex",
+      "pattern": "\\bI (?:couldn't|could not|can't|cannot) (?:confirm|verify|tell|find|determine)\\b|\\bI don't know\\b",
+      "clips": [
+        "assets/im-sorry-dave-i-dont-have-enough-information.mp3"
       ]
     }
   ],
