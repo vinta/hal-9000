@@ -18,7 +18,7 @@ Drift takes three forms, and all three are checked against the same source — t
 - **Method drift**: Upstream now recommends a different way to install.
 - **Link drift**: The doc URL itself moved.
 
-A **release line** is the version prefix a project treats as a stable series: Node `24.x`, Python `3.14.x`, kubectl `1.35.x`. Every bump stays inside the line (`24.15.0` -> `24.18.0` is in-line for Node because Node's line is the major). When a newer line exists (Node 26, Python 3.15, kubectl 1.36), keep the pin on its current line and report the newer line in the final summary so the user can decide.
+A **release line** is the version prefix a project treats as a stable series: the major for Node, the major and minor for Python and kubectl. The current pin sets the line, and every bump stays inside it. When a newer line exists, keep the pin on its current line and report the newer line in the final summary so the user can decide.
 
 ## Scan
 
