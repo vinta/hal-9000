@@ -11,7 +11,7 @@ Agentic skills sharpened by daily use:
 - [best-practices](best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
 - [write-like-me](write-like-me/SKILL.md): Drafts or rewrites English prose in my own voice at native fluency
 - [audit-agent-settings](audit-agent-settings/SKILL.md): Audits your Claude Code or Codex settings against the latest docs
-- [enforce-agent-rules](enforce-agent-rules/SKILL.md): Turns the agent rules a machine can check into tests, lints, hooks, and scripts
+- [enforce-agent-rules](enforce-agent-rules/SKILL.md): Turns agent rules a machine can check into tests, lints, settings, hooks, or scripts
 - [refactor-agents-md](refactor-agents-md/SKILL.md): Refactors a CLAUDE.md or AGENTS.md so every line earns its always-loaded cost
 - [refactor-memory](refactor-memory/SKILL.md): Prunes stale Claude Code and Codex memories, applies only what you pick
 - [refactor-skill](refactor-skill/SKILL.md): Refactors a skill by simplifying it instead of complicating it
