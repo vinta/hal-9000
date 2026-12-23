@@ -120,7 +120,8 @@ async function runClaude($: EngineInterface, prompt: string): Promise<string[]> 
 
 function grammarPrompt(draft: string) {
   // A literal </input> in the draft would close the tag early
-  return GRAMMAR_PROMPT.replaceAll('{language}', language).replace('{latest_user_input}', draft.replaceAll('</input>', '').slice(0, 500))
+  // A replacement string would expand `$$` and `$&` in the draft; a function's result is inserted as is
+  return GRAMMAR_PROMPT.replaceAll('{language}', language).replace('{latest_user_input}', () => draft.replaceAll('</input>', ''))
 }
 
 function ollamaRequest(prompt: string, stream: boolean, numPredict: number) {

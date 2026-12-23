@@ -191,6 +191,17 @@ test('a draft typed again after the box is emptied is checked again', async ($, 
   expect(prompts).toHaveLength(2)
 })
 
+test('dollar signs in the draft reach the model unchanged', async ($, on) => {
+  const prompts = recordPrompts(on)
+  const clock = mock.clock(on)
+  const draft = "echo $$ then $& and $' now"
+
+  await edit($, '', draft)
+  await clock.advance(800)
+
+  expect(prompts[0]).toContain(`<input>\n${draft}\n</input>`)
+})
+
 const ABOVE_PROMPT = { hasSurvey: false, isCollapsed: false, isWorking: true, maxRows: 10, bodyColumns: 80, scroll: { offset: 0, bodyRows: 10 }, view: {} }
 
 async function mountAnswered($: Engine, on: On, answer: string) {
