@@ -45,7 +45,7 @@ Rank by how much less a reader must understand. Break ties by lines saved. Give 
 - `2. reuse: hand-rolled slugify. python-slugify is installed, slugify(). 1 caller. [utils/text.py:10-31]`
 - `3. delete: retry wrapper around an idempotent local call. 0 callers outside its own test. [src/net.py:52-71]`
 
-End the proposal with `net: -<K> concepts, -<N> lines, -<M> deps possible.` Count each finding that removes a concept once toward `K`. If nothing qualifies, reply `Lean already. Ship.`
+End the proposal with `net: -<K> concepts, -<N> lines, -<M> deps possible.` Count each finding that removes a concept once toward `K`. Then list what you considered but kept, one line each with the reason. If nothing qualifies, reply `Lean already. Ship.`
 
 ## Apply the user's picks
 
