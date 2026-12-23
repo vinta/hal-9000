@@ -33,6 +33,7 @@ A cut must remove lines or concepts. Moving code between files alone saves neith
 - **Unreachable inputs**: For an unreachable branch or unset flag, cite what rules out the input. Check upstream validation, all assignment sites or the commit that introduced it.
 - **Replacements**: Check that the replacement preserves behavior. For `stdlib` and `native`, verify the feature and its availability in supported versions against current docs, using `find-docs` when available. Cite the feature and version.
 - **Lost behavior**: List what the removed lines do beyond the main path, such as error handling, messages and saved progress. Run `git blame` on them and read every bug-fix commit it names, because dropping a fix brings its bug back. Keep each behavior in the replacement, or add `Loses: <behavior>` to the finding so the user can decide.
+- **Coverage**: Passing checks and identical output prove only what they cover. Before replacing code, break it in a copy to see whether a check fails. If none fails, run the old and new code on the same inputs, including cases the current data lacks.
 - **External effects**: Where code declares resources, schemas or scheduled jobs, state what each cut would change outside the repo or what remains unknown. Removing or renaming a declaration can destroy or replace the underlying resource.
 
 ## Report ranked cuts
@@ -51,7 +52,7 @@ End the proposal with `net: -<K> concepts, -<N> lines, -<M> deps possible.` Coun
 
 For an audit-only request, stop after the report. Otherwise honor prior selections and offer remaining choices in ranked batches. Apply only the user's picks.
 
-Run the project's checks before the first cut and after each one. If a cut breaks a check, revert just that cut and report it. Edit a check only to follow a renamed or removed interface, or to drop behavior the user agreed to lose. Passing checks prove only what they cover. Before replacing code, break it to see whether a check fails, then restore it. If none fails, add a test or compare the behavior before and after by running it. Preserve unrelated edits and leave pre-existing failures alone.
+Run the project's checks before the first cut and after each one. If a cut breaks a check, revert just that cut and report it. Edit a check only to follow a renamed or removed interface, or to drop behavior the user agreed to lose. Where no check covers the replaced code, add a test or repeat that comparison. Preserve unrelated edits and leave pre-existing failures alone.
 
 For external declarations, passing checks alone can't verify the effect. Compare the tool's plan, diff or dry run with the finding. Revert and report a cut that causes unexpected changes. Mark any cut you couldn't preview as unverified.
 
