@@ -75,6 +75,7 @@
   - Download an outside repo or archive into the scratchpad, never under the working directory, so its instruction files and skills can't load as the user's own.
 - When you have completed the requested change, invoke the `commit` skill, passing in one or two sentences the failure, false claim, or risk the change fixes; for an addition or a filled gap, pass only what it adds, which the agent needs for grouping.
   - Once the agent finishes, review each commit it reports against its own diff. Reword an unpushed commit whose message claims a change the diff lacks. Don't mention the review in your reply.
+- Merge a local branch into the default branch with `git merge --no-ff`, then delete that branch with `git branch -d`.
 
 ### Prefer Online Sources
 

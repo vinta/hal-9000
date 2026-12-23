@@ -33,5 +33,9 @@
 [fetch]
 	prune = true
 
+[merge]
+	ff = false
+
 [pull]
 	rebase = false
+	ff = true
