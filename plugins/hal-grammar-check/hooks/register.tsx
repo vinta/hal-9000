@@ -5,7 +5,9 @@ import type { GrammarCheck } from '../types'
 
 const check = atom({ plugin: 'hal-grammar-check', key: 'check' } as const, null)
 
+// Short so corrections show up fast, at the cost of a local model checking most typing pauses
 const DEBOUNCE_MS = 250
+const MAX_DRAFT_LENGTH = 500
 const OLLAMA_URL = 'http://localhost:11434/api/generate'
 
 // Adapted from plugins/hal-statusline/hal-statusline.py GRAMMAR_PROMPT
@@ -118,7 +120,8 @@ async function runClaude($: EngineInterface, prompt: string): Promise<string[]> 
 
 function grammarPrompt(draft: string) {
   // A literal </input> in the draft would close the tag early
-  return GRAMMAR_PROMPT.replaceAll('{language}', language).replace('{latest_user_input}', draft.replaceAll('</input>', '').slice(0, 500))
+  // A replacement string would expand `$$` and `$&` in the draft; a function's result is inserted as is
+  return GRAMMAR_PROMPT.replaceAll('{language}', language).replace('{latest_user_input}', () => draft.replaceAll('</input>', ''))
 }
 
 function ollamaRequest(prompt: string, stream: boolean, numPredict: number) {
@@ -191,6 +194,8 @@ let language = ''
 let timer: Timer | undefined
 // The draft the debounce timer holds, so a submit can check it without waiting
 let unchecked: { draft: string; mine: number } | undefined
+// The draft last scheduled, so an edit that leaves it the same sends no second check
+let scheduledDraft: string | undefined
 // Bumped on every edit, so a slow answer for an older draft never overwrites a newer one
 let seq = 0
 // Ollama answers one request at a time, so a check sent while another runs only queues behind it
@@ -202,6 +207,7 @@ let submitted = 0
 function cancelChecks() {
   timer?.cancel()
   unchecked = undefined
+  scheduledDraft = undefined
   seq += 1
   waiting = undefined
 }
@@ -250,11 +256,16 @@ async function requestCheck($: EngineInterface, draft: string, mine: number) {
 async function scheduleCheck($: EngineInterface, text: string) {
   // Check a slash command's arguments, not the command name, and skip image and pasted-text placeholders
   // The model reads [Image #3] or [Pasted text #1 +12 lines] as part of the sentence
-  const draft = text.trim().replace(/^\/\S*\s*/, '').replace(/\[(?:Image #\d+|Pasted text #\d+(?: \+\d+ lines)?)\]\s*/g, '').trim()
+  const draft = text.trim().replace(/^\/\S*\s*/, '').replace(/\[(?:Image #\d+|Pasted text #\d+(?: \+\d+ lines)?)\]\s*/g, '').trim().slice(0, MAX_DRAFT_LENGTH)
   if (draft === '' || draft.startsWith('!')) {
     await clear($)
     return
   }
+  // While the timer still holds the draft, fall through to restart it
+  if (draft === scheduledDraft && unchecked === undefined) {
+    return
+  }
+  scheduledDraft = draft
   timer?.cancel()
   seq += 1
   const mine = seq
@@ -269,6 +280,8 @@ async function dimResult($: EngineInterface) {
   // Keep checking the sent draft and show its result dimmed until the next edit
   // A submit dims twice, from prompt.submit and from the clear it raises, so the second call finds nothing unchecked
   submitted = seq
+  // The same text typed or recalled after a submit is a new draft
+  scheduledDraft = undefined
   if (unchecked !== undefined) {
     timer?.cancel()
     void requestCheck($, unchecked.draft, unchecked.mine)

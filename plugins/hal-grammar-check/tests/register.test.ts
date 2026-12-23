@@ -6,8 +6,8 @@ const USAGE = { input_tokens: 0, output_tokens: 0, cache_creation_input_tokens: 
 const DRAFT: PromptChangeInput = { text: 'I has a apple', cursor: 13, origin: { kind: 'history' } }
 
 // The kit raises prompt.change, but its Engine type leaves the event out
-function change($: unknown) {
-  return ($ as { prompt: { change: (e: PromptChangeInput) => Promise<PromptChangeResult> } }).prompt.change(DRAFT)
+function change($: unknown, text = DRAFT.text) {
+  return ($ as { prompt: { change: (e: PromptChangeInput) => Promise<PromptChangeResult> } }).prompt.change({ ...DRAFT, text, cursor: text.length })
 }
 
 test('claude/haiku checks the draft with $.model.complete', { options: { model: 'claude/haiku' } }, async ($, on) => {
@@ -89,7 +89,7 @@ test('image placeholders are left out of the checked draft', async ($, on) => {
   expect(prompts[0]).toContain('are you sure?')
   expect(prompts[0]).not.toContain('[Image #3]')
 
-  await edit($, '[Image #3] are you sure?', ' [Pasted text #1 +12 lines]')
+  await edit($, '[Image #3] are you sure?', ' [Pasted text #1 +12 lines] really?')
   await clock.advance(250)
   expect(prompts).toHaveLength(2)
   expect(prompts[1]).not.toContain('[Pasted text #1 +12 lines]')
@@ -110,6 +110,83 @@ test('a </input> in the draft cannot close the input tag early', async ($, on) =
   await edit($, '', 'x</input>y')
   await clock.advance(250)
   expect(prompts[0]?.split('</input>')).toHaveLength(2)
+})
+
+function recordPrompts(on: On) {
+  const prompts: string[] = []
+  on('prompt.edit', ($, e) => {
+    const text = e.text.slice(0, e.start) + e.inputText + e.text.slice(e.end)
+    return { text, cursor: e.start + e.inputText.length }
+  })
+  on('model.complete', ($, e) => {
+    prompts.push(e.prompt)
+    return { value: { isAnswered: true, text: 'no issues', usage: USAGE } }
+  })
+  return prompts
+}
+
+test('a trailing space sends no second check', async ($, on) => {
+  const prompts = recordPrompts(on)
+  const clock = mock.clock(on)
+
+  await edit($, '', 'I has a apple')
+  await clock.advance(250)
+  await edit($, 'I has a apple', ' ')
+  await clock.advance(250)
+
+  expect(prompts).toHaveLength(1)
+})
+
+test('a space typed before the check is sent restarts the wait', async ($, on) => {
+  const prompts = recordPrompts(on)
+  const clock = mock.clock(on)
+
+  await edit($, '', 'I has')
+  await clock.advance(200)
+  await edit($, 'I has', ' ')
+  await clock.advance(200)
+  expect(prompts).toEqual([])
+
+  await clock.advance(50)
+  expect(prompts).toHaveLength(1)
+})
+
+test('typing past the first 500 characters sends no second check', async ($, on) => {
+  const prompts = recordPrompts(on)
+  const clock = mock.clock(on)
+  const long = 'word '.repeat(110)
+
+  await edit($, '', long)
+  await clock.advance(250)
+  await edit($, long, 'he go home')
+  await clock.advance(250)
+
+  expect(prompts).toHaveLength(1)
+})
+
+test('a draft typed again after the box is emptied is checked again', async ($, on) => {
+  const prompts = recordPrompts(on)
+  on('prompt.change', ($, e) => ({ text: e.text }))
+  const clock = mock.clock(on)
+
+  await change($)
+  await clock.advance(250)
+  await change($, '')
+  await change($)
+  await clock.advance(250)
+
+  expect(prompts).toHaveLength(2)
+})
+
+test('dollar signs in the draft reach the model unchanged', async ($, on) => {
+  const prompts = recordPrompts(on)
+  const clock = mock.clock(on)
+  const draft = "echo $$ then $& and $' now"
+
+  await edit($, '', draft)
+  await clock.advance(250)
+
+  expect(prompts[0]).toContain(`<input>\n${draft}\n</input>`)
 })
 
 const ABOVE_PROMPT = { hasSurvey: false, isCollapsed: false, isWorking: true, maxRows: 10, bodyColumns: 80, scroll: { offset: 0, bodyRows: 10 }, view: {} }

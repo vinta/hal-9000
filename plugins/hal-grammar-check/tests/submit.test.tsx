@@ -80,3 +80,18 @@ test('typing a new draft drops the sent draft\'s answer', { options: { model: 'c
 
   expect(await shownFix(band)).toBeUndefined()
 })
+
+test('a sent draft recalled from history is checked again', { options: { model: 'claude/haiku' } }, async ($, on) => {
+  let checks = 0
+  const clock = setup(on, () => {
+    checks += 1
+  })
+
+  await change($, DRAFT)
+  await clock.advance(250)
+  await submit($)
+  await change($, DRAFT)
+  await clock.advance(250)
+
+  expect(checks).toBe(2)
+})
