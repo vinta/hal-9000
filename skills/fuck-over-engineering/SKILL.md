@@ -14,7 +14,7 @@ Use `AskUserQuestion` in Claude Code or `request_user_input` in Codex when avail
 
 Read the requested scope before judging it. Default to the whole repository. Split the audit among subagents if it won't fit in context.
 
-Leave correctness, security and performance findings to a code review. Preserve trust-boundary validation, data-loss handling, security and accessibility. Keep at least a smoke test or assertion-based self-check. Include tests in a finding only when deleting their target or when the user's scope names them. When rewriting tests, keep every assertion.
+Leave correctness, security and performance findings to a code review. Preserve trust-boundary validation, data-loss handling, security and accessibility. Keep at least a smoke test or assertion-based self-check. Include tests in a finding only when deleting their target or when the user's scope names them. When rewriting tests, keep every fact they check. Drop an assertion only when a stricter one covers it.
 
 ## Classify cuts
 
