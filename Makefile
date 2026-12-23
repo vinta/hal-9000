@@ -1,4 +1,4 @@
-.PHONY: help install lint lint-python lint-ansible lint-claude-code-mods format test test-python test-claude-code-mods scan-secrets scan-secrets-history hal-completion
+.PHONY: help install lint lint-python lint-ansible lint-claude-code-mods format test test-python test-system-python test-claude-code-mods scan-secrets scan-secrets-history hal-completion
 
 help: ## Show this help message
 	@echo 'Usage: make [target]'
@@ -31,10 +31,13 @@ format: ## Auto-format and fix lint issues
 	uv run ruff format .
 	uv run ruff check --fix .
 
-test: test-python test-claude-code-mods ## Run all tests
+test: test-python test-system-python test-claude-code-mods ## Run all tests
 
 test-python: ## Run pytest
 	uv run pytest -v
+
+test-system-python: ## Run pytest under the Python version macOS ships
+	uv run --no-project --python 3.9.6 --with pytest==8.4.2 pytest tests/ -q
 
 test-claude-code-mods: ## Run every mod's claude plugin test
 	for mod in $(wildcard plugins/*/tests); do claude plugin test $$(dirname $$mod) || exit 1; done
