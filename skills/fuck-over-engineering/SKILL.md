@@ -51,7 +51,7 @@ End the proposal with `net: -<K> concepts, -<N> lines, -<M> deps possible.` Coun
 
 For an audit-only request, stop after the report. Otherwise honor prior selections and offer remaining choices in ranked batches. Apply only the user's picks.
 
-Run the project's checks before the first cut and after each one. If a cut breaks a check, revert just that cut and report it. Passing checks prove only what they cover. Before replacing code, break it to see whether a check fails, then restore it. If none fails, add a test or compare the behavior before and after by running it. Preserve unrelated edits and leave pre-existing failures alone.
+Run the project's checks before the first cut and after each one. If a cut breaks a check, revert just that cut and report it. Edit a check only to follow a renamed or removed interface, or to drop behavior the user agreed to lose. Passing checks prove only what they cover. Before replacing code, break it to see whether a check fails, then restore it. If none fails, add a test or compare the behavior before and after by running it. Preserve unrelated edits and leave pre-existing failures alone.
 
 For external declarations, passing checks alone can't verify the effect. Compare the tool's plan, diff or dry run with the finding. Revert and report a cut that causes unexpected changes. Mark any cut you couldn't preview as unverified.
 
