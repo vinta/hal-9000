@@ -57,7 +57,7 @@ test('a check in flight when the draft is sent lands dimmed', { options: { model
   const band = await mount($)
 
   await change($, DRAFT)
-  void clock.advance(800)
+  void clock.advance(250)
   await submit($)
   release()
   await clock.advance(0)
@@ -72,11 +72,11 @@ test('typing a new draft drops the sent draft\'s answer', { options: { model: 'c
   const band = await mount($)
 
   await change($, DRAFT)
-  void clock.advance(800)
+  void clock.advance(250)
   await submit($)
   await change($, { text: 'Next', cursor: 4, origin: { kind: 'history' } })
   release()
-  await clock.advance(800)
+  await clock.advance(250)
 
   expect(await shownFix(band)).toBeUndefined()
 })
@@ -88,10 +88,10 @@ test('a sent draft recalled from history is checked again', { options: { model: 
   })
 
   await change($, DRAFT)
-  await clock.advance(800)
+  await clock.advance(250)
   await submit($)
   await change($, DRAFT)
-  await clock.advance(800)
+  await clock.advance(250)
 
   expect(checks).toBe(2)
 })

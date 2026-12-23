@@ -5,8 +5,8 @@ import type { GrammarCheck } from '../types'
 
 const check = atom({ plugin: 'hal-grammar-check', key: 'check' } as const, null)
 
-// Ollama spends ~0.5 s of GPU time even on a check that is dropped, so this outlasts the pauses between words
-const DEBOUNCE_MS = 800
+// Short so corrections show up fast, at the cost of a local model checking most typing pauses
+const DEBOUNCE_MS = 250
 const MAX_DRAFT_LENGTH = 500
 const OLLAMA_URL = 'http://localhost:11434/api/generate'
 
