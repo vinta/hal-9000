@@ -127,6 +127,8 @@ async function askClaude($: EngineInterface, model: string, prompt: string) {
 async function askOllama($: EngineInterface, model: string, prompt: string) {
   const response = await $.http.fetch(OLLAMA_URL, {
     method: 'POST',
+    // Loading a cold model can outlast the default 30 s
+    timeoutMs: 120_000,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model,
@@ -198,7 +200,8 @@ async function generateTitle($: EngineInterface, answer: string, backend: string
       return
     }
     const prompt = titlePrompt(latestSeenTitle ?? lastSetTitle, start, recent)
-    const slug = slugify(sanitize(await (backend === 'ollama' ? askOllama($, model, prompt) : askClaude($, model, prompt))))
+    const title = await (backend === 'ollama' ? askOllama($, model, prompt) : askClaude($, model, prompt)).catch(() => '')
+    const slug = slugify(sanitize(title))
     if (!slug) {
       // No usable title this time, so the next turn tries again instead of waiting a full cycle
       turnsSinceTitle = undefined

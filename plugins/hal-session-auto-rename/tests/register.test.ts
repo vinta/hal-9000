@@ -238,17 +238,37 @@ describe('the model option', () => {
   test('ollama/gemma4:31b-mlx asks gemma4:31b-mlx on the local Ollama', { options: { model: 'ollama/gemma4:31b-mlx' } }, async ($, on) => {
     const world = worldOf(on)
     const clock = mock.clock(on)
-    const requests: { url: string; model: string }[] = []
+    const requests: { url: string; model: string; timeoutMs?: number }[] = []
     on('http.fetch', ($, e) => {
-      requests.push({ url: e.url, model: JSON.parse(String(e.init?.body)).model })
+      requests.push({ url: e.url, model: JSON.parse(String(e.init?.body)).model, timeoutMs: e.init?.timeoutMs })
       return { value: { status: 200, ok: true, headers: {}, text: JSON.stringify({ response: 'Plan birthday party menu' }) } }
     })
 
     await $.turn.complete(TURN)
     await clock.settle()
 
-    expect(requests).toEqual([{ url: 'http://localhost:11434/api/generate', model: 'gemma4:31b-mlx' }])
+    expect(requests).toEqual([{ url: 'http://localhost:11434/api/generate', model: 'gemma4:31b-mlx', timeoutMs: 120_000 }])
     expect(world.models).toEqual([])
+    expect(world.renames).toEqual(['plan-birthday-party-menu'])
+  })
+
+  test('a failed Ollama request is tried again on the next turn', { options: { model: 'ollama/gemma4:31b-mlx' } }, async ($, on) => {
+    const world = worldOf(on)
+    const clock = mock.clock(on)
+    let requestCount = 0
+    on('http.fetch', () => {
+      requestCount += 1
+      // An unreadable body makes the request reject, as a timeout or a refused connection does
+      const text = requestCount === 1 ? 'not json' : JSON.stringify({ response: 'Plan birthday party menu' })
+      return { value: { status: 200, ok: true, headers: {}, text } }
+    })
+
+    await $.turn.complete(TURN)
+    await clock.settle()
+    expect(world.renames).toEqual([])
+
+    await $.turn.complete(TURN)
+    await clock.settle()
     expect(world.renames).toEqual(['plan-birthday-party-menu'])
   })
 })
