@@ -69,6 +69,9 @@ export HOMEBREW_NO_ANALYTICS=1
 export HOMEBREW_NO_INSECURE_REDIRECT=1
 export HOMEBREW_VERIFY_ATTESTATIONS=1
 
+# https://cli.github.com/manual/gh_help_environment
+export GH_TELEMETRY=false
+
 source /usr/local/hal-9000/playbooks/roles/hal/files/hal_profile.sh
 source /usr/local/hal-9000/playbooks/roles/python/files/py_profile.sh
 source /usr/local/hal-9000/playbooks/roles/node/files/node_profile.sh
