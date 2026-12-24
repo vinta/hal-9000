@@ -3,7 +3,7 @@ import type { EngineInterface, Register } from 'claude-code'
 // The desktop app already offers the reply's `!` command to run, so a suggestion there would duplicate it
 const DESKTOP_ENTRYPOINTS = new Set(['claude-desktop', 'claude-desktop-3p'])
 
-const SHELL_COMMAND = /`(![^`\n]+)`|^[ \t]*(!.+)$/m
+const SHELL_COMMAND = /`(![ \t]*[^`\s][^`\n]*)`|^[ \t]*(![ \t]*\S.*)$/m
 
 const parse = (answer: string) => {
   const match = SHELL_COMMAND.exec(answer)

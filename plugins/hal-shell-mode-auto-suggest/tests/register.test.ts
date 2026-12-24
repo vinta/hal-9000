@@ -63,6 +63,15 @@ test('an answer with no `!` command suggests nothing', async ($, on) => {
   expect(suggested).toEqual([])
 })
 
+test('a bare `!` in prose is skipped for the command after it', async ($, on) => {
+  const { clock, suggested } = setUp(on)
+
+  await complete($, 'Prefix it with `! ` in the CLI:\n\n! \n! ls -la')
+  await clock.advance(300)
+
+  expect(suggested).toEqual(['! ls -la'])
+})
+
 test("a subagent's turn is ignored", async ($, on) => {
   const { clock, suggested } = setUp(on)
 
