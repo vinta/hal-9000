@@ -6,6 +6,73 @@ Opinionated AI coding agent and dev environment automation for macOS that domina
 
 > This project is named after Arthur C. Clarke's 2001: A Space Odyssey, a heuristic algorithmic computer designed for sentient processing and total mission control.
 
+## Skills
+
+Agentic skills sharpened by daily use:
+
+```bash
+# Claude Code
+claude plugin install hal-skills --marketplace vinta/hal-9000
+
+# Codex
+codex plugin marketplace add vinta/hal-9000
+codex plugin add hal-skills@hal-9000
+```
+
+- [commit](skills/commit/SKILL.md): Splits your changes into atomic conventional commits, hunk by hunk if needed
+- [pr](skills/pr/SKILL.md): Opens a PR, rewrites a PR, or waits for CI and merges it, in seconds on a cheap model
+- [rethink](skills/rethink/SKILL.md): Judges whether a PR or plan solves the right problem, the right way, and as simply as possible
+- [difference](skills/difference/SKILL.md): A shortcut to answer "what's the difference? pros and cons?" very quickly
+- [same-page](skills/same-page/SKILL.md): Makes the agent restate your goals in its own words, so you catch a misread before work starts
+- [fuck-over-engineering](skills/fuck-over-engineering/SKILL.md): Ranks what to cut in your codebase, deletes only what you pick
+- [best-practices](skills/best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
+- [write-like-me](skills/write-like-me/SKILL.md): Drafts or rewrites English prose in my own voice at native fluency
+- [audit-agent-settings](skills/audit-agent-settings/SKILL.md): Audits your Claude Code or Codex settings against the latest docs
+- [enforce-agent-rules](skills/enforce-agent-rules/SKILL.md): Turns agent rules a machine can check into tests, lints, settings, hooks, or scripts
+- [refactor-agents-md](skills/refactor-agents-md/SKILL.md): Refactors a CLAUDE.md or AGENTS.md so every line earns its always-loaded cost
+- [refactor-memory](skills/refactor-memory/SKILL.md): Prunes stale Claude Code and Codex memories, applies only what you pick
+- [refactor-skill](skills/refactor-skill/SKILL.md): Refactors a skill by simplifying it instead of complicating it
+
+If you want to use them in other coding agents:
+
+```bash
+npx skills add vinta/hal-9000
+```
+
+Also see:
+
+- [Claude Code and Codex: Things I Learned After Using Them Every Day](https://vinta.ws/code/claude-code-useful-plugins-skills-and-mcps.html)
+
+## Claude Code Plugins / Mods
+
+Plugins that wire their own hooks and run themselves:
+
+- [hal-output-styles](plugins/hal-output-styles): Make Claude Code talk like an INTJ
+  - [Say no more](plugins/hal-output-styles/output-styles/say-no-more.md)
+  - [ASD-STE100](plugins/hal-output-styles/output-styles/asd-ste100.md)
+- [hal-grammar-check](plugins/hal-grammar-check): Grammar-check your prompt as you type, shown above the prompt box
+- [hal-session-auto-rename](plugins/hal-session-auto-rename): Automatically name each session and rename it as the conversation evolves
+- [hal-shell-mode-auto-suggest](plugins/hal-shell-mode-auto-suggest): Suggests the `!` shell command Claude's last reply asks you to run, Tab to take
+- [hal-subagent-rows](plugins/hal-subagent-rows): Show each subagent's status, model, effort, and context usage in its agent row
+- [hal-voice](plugins/hal-voice): Play HAL 9000 voice clips on Claude Code hook events
+
+```bash
+claude plugin install hal-output-styles --marketplace vinta/hal-9000
+claude plugin install hal-grammar-check --marketplace vinta/hal-9000
+claude plugin install hal-session-auto-rename --marketplace vinta/hal-9000
+claude plugin install hal-shell-mode-auto-suggest --marketplace vinta/hal-9000
+claude plugin install hal-subagent-rows --marketplace vinta/hal-9000
+claude plugin install hal-voice --marketplace vinta/hal-9000
+```
+
+## Claude Code Statusline
+
+- [hal-statusline](plugins/hal-statusline): Show the current model, directory, git branch, and model usage status in [statusline](https://code.claude.com/docs/en/statusline)
+
+```bash
+curl -sL https://raw.githubusercontent.com/vinta/hal-9000/main/scripts/install-hal-statusline.sh | bash
+```
+
 ## Bootstrap
 
 All-in-one command to set up:
@@ -31,75 +98,6 @@ All-in-one command to set up:
 
 ```bash
 curl -sL https://raw.githubusercontent.com/vinta/hal-9000/main/bin/open-the-pod-bay-doors.sh | bash
-```
-
-## Components
-
-### Skills
-
-Agentic skills sharpened by daily use:
-
-- [commit](skills/commit/SKILL.md): Splits your changes into atomic conventional commits, hunk by hunk if needed
-- [pr](skills/pr/SKILL.md): Opens a PR, rewrites a PR, or waits for CI and merges it, in seconds on a cheap model
-- [rethink](skills/rethink/SKILL.md): Judges whether a PR or plan solves the right problem, the right way, and as simply as possible
-- [difference](skills/difference/SKILL.md): A shortcut to answer "what's the difference? pros and cons?" very quickly
-- [same-page](skills/same-page/SKILL.md): Makes the agent restate your goals in its own words, so you catch a misread before work starts
-- [fuck-over-engineering](skills/fuck-over-engineering/SKILL.md): Ranks what to cut in your codebase, deletes only what you pick
-- [best-practices](skills/best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
-- [write-like-me](skills/write-like-me/SKILL.md): Drafts or rewrites English prose in my own voice at native fluency
-- [audit-agent-settings](skills/audit-agent-settings/SKILL.md): Audits your Claude Code or Codex settings against the latest docs
-- [enforce-agent-rules](skills/enforce-agent-rules/SKILL.md): Turns agent rules a machine can check into tests, lints, settings, hooks, or scripts
-- [refactor-agents-md](skills/refactor-agents-md/SKILL.md): Refactors a CLAUDE.md or AGENTS.md so every line earns its always-loaded cost
-- [refactor-memory](skills/refactor-memory/SKILL.md): Prunes stale Claude Code and Codex memories, applies only what you pick
-- [refactor-skill](skills/refactor-skill/SKILL.md): Refactors a skill by simplifying it instead of complicating it
-
-```bash
-# Claude Code
-claude plugin install hal-skills --marketplace vinta/hal-9000
-
-# Codex
-codex plugin marketplace add vinta/hal-9000
-codex plugin add hal-skills@hal-9000
-```
-
-If you want to use them in other coding agents:
-
-```bash
-npx skills add vinta/hal-9000
-```
-
-Also see:
-
-- [Claude Code and Codex: Things I Learned After Using Them Every Day](https://vinta.ws/code/claude-code-useful-plugins-skills-and-mcps.html)
-
-### Claude Code Plugins / Mods
-
-Plugins that wire their own hooks and run themselves:
-
-- [hal-output-styles](plugins/hal-output-styles): Make Claude Code talk like an INTJ
-  - [Say no more](plugins/hal-output-styles/output-styles/say-no-more.md)
-  - [ASD-STE100](plugins/hal-output-styles/output-styles/asd-ste100.md)
-- [hal-grammar-check](plugins/hal-grammar-check): Grammar-check your prompt as you type, shown above the prompt box
-- [hal-session-auto-rename](plugins/hal-session-auto-rename): Automatically name each session and rename it as the conversation evolves
-- [hal-shell-mode-auto-suggest](plugins/hal-shell-mode-auto-suggest): Suggests the `!` shell command Claude's last reply asks you to run, Tab to take
-- [hal-subagent-rows](plugins/hal-subagent-rows): Show each subagent's status, model, effort, and context usage in its agent row
-- [hal-voice](plugins/hal-voice): Play HAL 9000 voice clips on Claude Code hook events
-
-```bash
-claude plugin install hal-output-styles --marketplace vinta/hal-9000
-claude plugin install hal-grammar-check --marketplace vinta/hal-9000
-claude plugin install hal-session-auto-rename --marketplace vinta/hal-9000
-claude plugin install hal-shell-mode-auto-suggest --marketplace vinta/hal-9000
-claude plugin install hal-subagent-rows --marketplace vinta/hal-9000
-claude plugin install hal-voice --marketplace vinta/hal-9000
-```
-
-### Claude Code Statusline
-
-- [hal-statusline](plugins/hal-statusline): Show the current model, directory, git branch, and model usage status in [statusline](https://code.claude.com/docs/en/statusline)
-
-```bash
-curl -sL https://raw.githubusercontent.com/vinta/hal-9000/main/scripts/install-hal-statusline.sh | bash
 ```
 
 ### CLAUDE.md / AGENTS.md
