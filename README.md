@@ -79,7 +79,7 @@ claude plugin install hal-voice --marketplace vinta/hal-9000
 - [hal-statusline](plugins/hal-statusline): Show the current model, directory, git branch, and model usage status in [statusline](https://code.claude.com/docs/en/statusline)
 
 ```bash
-curl -sL https://raw.githubusercontent.com/vinta/hal-9000/main/scripts/install-hal-statusline.sh | bash
+curl -fsSL https://raw.githubusercontent.com/vinta/hal-9000/main/scripts/install-hal-statusline.sh | bash
 ```
 
 ## Dev Environment
@@ -108,7 +108,7 @@ All-in-one command to set up:
   - [Terraform](playbooks/roles/terraform/tasks/main.yml)
 
 ```bash
-curl -sL https://raw.githubusercontent.com/vinta/hal-9000/main/bin/open-the-pod-bay-doors.sh | bash
+curl -fsSL https://raw.githubusercontent.com/vinta/hal-9000/main/bin/open-the-pod-bay-doors.sh | bash
 ```
 
 ### Dotfiles

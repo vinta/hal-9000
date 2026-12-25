@@ -5,7 +5,7 @@ A custom [Claude Code statusline](https://code.claude.com/docs/en/statusline) th
 ## Installation
 
 ```bash
-curl -sL https://raw.githubusercontent.com/vinta/hal-9000/main/scripts/install-hal-statusline.sh | bash
+curl -fsSL https://raw.githubusercontent.com/vinta/hal-9000/main/scripts/install-hal-statusline.sh | bash
 ```
 
 Then restart Claude Code.
