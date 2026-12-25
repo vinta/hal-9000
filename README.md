@@ -12,15 +12,6 @@ Opinionated AI coding agent and dev environment automation for macOS that domina
 
 Agentic skills sharpened by daily use:
 
-```bash
-# Claude Code
-claude plugin install hal-skills --marketplace vinta/hal-9000
-
-# Codex
-codex plugin marketplace add vinta/hal-9000
-codex plugin add hal-skills@hal-9000
-```
-
 - [commit](skills/commit/SKILL.md): Splits your changes into atomic conventional commits, hunk by hunk if needed
 - [pr](skills/pr/SKILL.md): Opens a PR, rewrites a PR, or waits for CI and merges it, in seconds on a cheap model
 - [rethink](skills/rethink/SKILL.md): Judges whether a PR or plan solves the right problem, the right way, and as simply as possible
@@ -35,9 +26,15 @@ codex plugin add hal-skills@hal-9000
 - [refactor-memory](skills/refactor-memory/SKILL.md): Prunes stale Claude Code and Codex memories, applies only what you pick
 - [refactor-skill](skills/refactor-skill/SKILL.md): Refactors a skill by simplifying it instead of complicating it
 
-If you want to use them in other coding agents:
-
 ```bash
+# Claude Code
+claude plugin install hal-skills --marketplace vinta/hal-9000
+
+# Codex
+codex plugin marketplace add vinta/hal-9000
+codex plugin add hal-skills@hal-9000
+
+# If you want to use them in other coding agents
 npx skills add vinta/hal-9000
 ```
 
