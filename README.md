@@ -6,38 +6,20 @@ Opinionated AI coding agent and dev environment automation for macOS that domina
 
 > This project is named after Arthur C. Clarke's 2001: A Space Odyssey, a heuristic algorithmic computer designed for sentient processing and total mission control.
 
-## Bootstrap
-
-All-in-one command to set up:
-
-- Coding Agents
-  - [Agent Skills](skills)
-  - [Claude Code](dotfiles/.claude) / [Plugins](plugins) / [Rules](dotfiles/.claude/rules) / [Statusline](plugins/hal-statusline)
-  - [Codex](dotfiles/.codex)
-- Sandbox
-  - [Blackwall](https://github.com/vinta/blackwall)
-- Languages
-  - [Python](playbooks/roles/python/tasks/main.yml)
-  - [Node.js](playbooks/roles/node/tasks/main.yml)
-  - [Bun](playbooks/roles/bun/tasks/main.yml)
-  - [Go](playbooks/roles/go/tasks/main.yml)
-  - [Rust](playbooks/roles/rust/tasks/main.yml)
-- DevOps
-  - [Docker](playbooks/roles/docker/tasks/main.yml) (OrbStack)
-  - [Kubernetes](playbooks/roles/kubernetes/tasks/main.yml)
-  - [Amazon Web Services](playbooks/roles/aws/tasks/main.yml)
-  - [Google Cloud](playbooks/roles/gcp/tasks/main.yml)
-  - [Terraform](playbooks/roles/terraform/tasks/main.yml)
-
-```bash
-curl -sL https://raw.githubusercontent.com/vinta/hal-9000/main/bin/open-the-pod-bay-doors.sh | bash
-```
-
-## Components
+## Coding Agents
 
 ### Skills
 
 Agentic skills sharpened by daily use:
+
+```bash
+# Claude Code
+claude plugin install hal-skills --marketplace vinta/hal-9000
+
+# Codex
+codex plugin marketplace add vinta/hal-9000
+codex plugin add hal-skills@hal-9000
+```
 
 - [commit](skills/commit/SKILL.md): Splits your changes into atomic conventional commits, hunk by hunk if needed
 - [pr](skills/pr/SKILL.md): Opens a PR, rewrites a PR, or waits for CI and merges it, in seconds on a cheap model
@@ -53,15 +35,6 @@ Agentic skills sharpened by daily use:
 - [refactor-memory](skills/refactor-memory/SKILL.md): Prunes stale Claude Code and Codex memories, applies only what you pick
 - [refactor-skill](skills/refactor-skill/SKILL.md): Refactors a skill by simplifying it instead of complicating it
 
-```bash
-# Claude Code
-claude plugin install hal-skills --marketplace vinta/hal-9000
-
-# Codex
-codex plugin marketplace add vinta/hal-9000
-codex plugin add hal-skills@hal-9000
-```
-
 If you want to use them in other coding agents:
 
 ```bash
@@ -71,6 +44,13 @@ npx skills add vinta/hal-9000
 Also see:
 
 - [Claude Code and Codex: Things I Learned After Using Them Every Day](https://vinta.ws/code/claude-code-useful-plugins-skills-and-mcps.html)
+
+### CLAUDE.md / AGENTS.md
+
+Dogmatic yet meticulously crafted global instructions for coding agents:
+
+- [`~/.claude/CLAUDE.md`](dotfiles/.claude/CLAUDE.md)
+- [`~/.codex/AGENTS.md`](dotfiles/.codex/AGENTS.md)
 
 ### Claude Code Plugins / Mods
 
@@ -99,15 +79,37 @@ claude plugin install hal-voice --marketplace vinta/hal-9000
 - [hal-statusline](plugins/hal-statusline): Show the current model, directory, git branch, and model usage status in [statusline](https://code.claude.com/docs/en/statusline)
 
 ```bash
-curl -sL https://raw.githubusercontent.com/vinta/hal-9000/main/scripts/install-hal-statusline.sh | bash
+curl -fsSL https://raw.githubusercontent.com/vinta/hal-9000/main/scripts/install-hal-statusline.sh | bash
 ```
 
-### CLAUDE.md / AGENTS.md
+## Dev Environment
 
-Dogmatic yet meticulously crafted global instructions for coding agents:
+### Bootstrap
 
-- [`~/.claude/CLAUDE.md`](dotfiles/.claude/CLAUDE.md)
-- [`~/.codex/AGENTS.md`](dotfiles/.codex/AGENTS.md)
+All-in-one command to set up:
+
+- Coding Agents
+  - [Agent Skills](skills)
+  - [Claude Code](dotfiles/.claude) / [Plugins](plugins) / [Rules](dotfiles/.claude/rules) / [Statusline](plugins/hal-statusline)
+  - [Codex](dotfiles/.codex)
+- Sandbox
+  - [Blackwall](https://github.com/vinta/blackwall)
+- Languages
+  - [Python](playbooks/roles/python/tasks/main.yml)
+  - [Node.js](playbooks/roles/node/tasks/main.yml)
+  - [Bun](playbooks/roles/bun/tasks/main.yml)
+  - [Go](playbooks/roles/go/tasks/main.yml)
+  - [Rust](playbooks/roles/rust/tasks/main.yml)
+- DevOps
+  - [Docker](playbooks/roles/docker/tasks/main.yml) (OrbStack)
+  - [Kubernetes](playbooks/roles/kubernetes/tasks/main.yml)
+  - [Amazon Web Services](playbooks/roles/aws/tasks/main.yml)
+  - [Google Cloud](playbooks/roles/gcp/tasks/main.yml)
+  - [Terraform](playbooks/roles/terraform/tasks/main.yml)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/vinta/hal-9000/main/bin/open-the-pod-bay-doors.sh | bash
+```
 
 ### Dotfiles
 
