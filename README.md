@@ -6,7 +6,9 @@ Opinionated AI coding agent and dev environment automation for macOS that domina
 
 > This project is named after Arthur C. Clarke's 2001: A Space Odyssey, a heuristic algorithmic computer designed for sentient processing and total mission control.
 
-## Skills
+## Coding Agents
+
+### Skills
 
 Agentic skills sharpened by daily use:
 
@@ -43,7 +45,14 @@ Also see:
 
 - [Claude Code and Codex: Things I Learned After Using Them Every Day](https://vinta.ws/code/claude-code-useful-plugins-skills-and-mcps.html)
 
-## Claude Code Plugins / Mods
+### CLAUDE.md / AGENTS.md
+
+Dogmatic yet meticulously crafted global instructions for coding agents:
+
+- [`~/.claude/CLAUDE.md`](dotfiles/.claude/CLAUDE.md)
+- [`~/.codex/AGENTS.md`](dotfiles/.codex/AGENTS.md)
+
+### Claude Code Plugins / Mods
 
 Plugins that wire their own hooks and run themselves:
 
@@ -65,7 +74,7 @@ claude plugin install hal-subagent-rows --marketplace vinta/hal-9000
 claude plugin install hal-voice --marketplace vinta/hal-9000
 ```
 
-## Claude Code Statusline
+### Claude Code Statusline
 
 - [hal-statusline](plugins/hal-statusline): Show the current model, directory, git branch, and model usage status in [statusline](https://code.claude.com/docs/en/statusline)
 
@@ -73,7 +82,9 @@ claude plugin install hal-voice --marketplace vinta/hal-9000
 curl -sL https://raw.githubusercontent.com/vinta/hal-9000/main/scripts/install-hal-statusline.sh | bash
 ```
 
-## Bootstrap
+## Dev Environment
+
+### Bootstrap
 
 All-in-one command to set up:
 
@@ -99,13 +110,6 @@ All-in-one command to set up:
 ```bash
 curl -sL https://raw.githubusercontent.com/vinta/hal-9000/main/bin/open-the-pod-bay-doors.sh | bash
 ```
-
-### CLAUDE.md / AGENTS.md
-
-Dogmatic yet meticulously crafted global instructions for coding agents:
-
-- [`~/.claude/CLAUDE.md`](dotfiles/.claude/CLAUDE.md)
-- [`~/.codex/AGENTS.md`](dotfiles/.codex/AGENTS.md)
 
 ### Dotfiles
 
