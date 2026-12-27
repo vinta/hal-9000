@@ -135,12 +135,3 @@ hal backup --prune                    # Also delete backup files that no longer 
 hal restore                           # Restore live data from Dropbox (overwrites local)
 hal open-the-pod-bay-doors            # Open the pod bay doors, please, HAL
 ```
-
-## Development
-
-```bash
-make install                          # Install dev dependencies and pre-commit hooks
-make test                             # Run tests
-make hal-completion                   # Regenerate zsh completion after modifying bin/hal.py
-hal sync                              # Update local completion
-```
