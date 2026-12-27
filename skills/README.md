@@ -9,6 +9,7 @@ Agentic skills sharpened by daily use:
 - [same-page](same-page/SKILL.md): Makes the agent restate your goals in its own words, so you catch a misread before work starts
 - [fuck-over-engineering](fuck-over-engineering/SKILL.md): Ranks what to cut in your codebase, deletes only what you pick
 - [best-practices](best-practices/SKILL.md): Searches the web for the recommended way and common gotchas
+- [prove-it](prove-it/SKILL.md): Makes the agent prove each claim with evidence you can open or rerun yourself
 - [write-like-me](write-like-me/SKILL.md): Drafts or rewrites English prose in my own voice at native fluency
 - [audit-agent-settings](audit-agent-settings/SKILL.md): Audits your Claude Code or Codex settings against the latest docs
 - [enforce-agent-rules](enforce-agent-rules/SKILL.md): Turns agent rules a machine can check into tests, lints, settings, hooks, or scripts
@@ -39,6 +40,7 @@ These skills collect nothing. A few talk to other services when you run them:
 - `pr` pushes your branch and opens, updates, or merges the PR on GitHub, via `git` and `gh`
 - `rethink` reads the PR on GitHub via `gh`, and sends search queries to Context7 and web search (through the `best-practices` skill)
 - `best-practices` sends search queries to Context7 (through the `find-docs` skill) and to web search
+- `prove-it` reads the evidence from wherever it lives (GitHub, your cloud, your issue tracker), with the access your agent already has
 - `difference` sends search queries to web search
 - `fuck-over-engineering` sends search queries to Context7 (through the `find-docs` skill, when installed)
 - `write-like-me` reads READMEs and docs in your other repos, and your recent PRs and issues, to match your existing writing

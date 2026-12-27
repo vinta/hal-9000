@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prove It"
+  short_description: "Makes the agent prove each claim with evidence you can open or rerun yourself"
