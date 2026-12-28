@@ -672,6 +672,24 @@ class TestCopyEntryMerge:
         assert (dest / "real.txt").exists()
         assert not (dest / "__pycache__").exists()
 
+    @pytest.mark.parametrize(
+        "throwaway",
+        ["-private-tmp-eval-run", "-private-var-folders-8v-abc-T-tmp-xyz"],
+    )
+    def test_skips_throwaway_claude_sessions(self, hal_instance, tmp_path, throwaway):
+        src = tmp_path / "projects"
+        for project in (throwaway, "-usr-local-hal-9000"):
+            (src / project).mkdir(parents=True)
+            (src / project / "session.jsonl").write_text("{}")
+
+        dest = tmp_path / "dest"
+
+        copy_entry = {"src": str(src), "dest": str(dest)}
+        with patch.object(hal_instance, "_expand_template", side_effect=Path):
+            hal_instance._copy_entry(copy_entry)
+
+        assert [project.name for project in dest.iterdir()] == ["-usr-local-hal-9000"]
+
     def test_skips_node_modules_directory(self, hal_instance, tmp_path):
         src = tmp_path / "src"
         (src / "node_modules").mkdir(parents=True)
