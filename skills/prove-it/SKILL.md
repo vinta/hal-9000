@@ -65,7 +65,7 @@ For each command you hand over:
 
 ## Report
 
-Start with the verdict, in this order: what is **false**, what is **not proven** (every `told` or `no evidence` claim), then what **holds**. For a false claim, look for it in the PR, ticket or message it concerns and name each place that still says it. For a task, say `done` or `not done` and name each unmet requirement and each unfixed problem.
+Start with the verdict, in this order: what is **false**, what is **not proven** (every `told` or `no evidence` claim), then what **holds**. For a false claim, look for it in the PR, ticket or message it concerns and name each place that still says it. For a task, say `done` or `not done` and name each unmet requirement and each unfixed problem. An unfixed problem that could make the proof wrong means `not done`, unless the user chose to leave it.
 
 Then one block per claim, in the same order:
 
