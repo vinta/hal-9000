@@ -10,13 +10,15 @@ A false report reads the same as a true one, so your word, your summary and even
 
 ## List the claims
 
-Take the claims the user names, else those in your last report. When the question is whether a task is done, list each requirement in the words of the request or ticket, not in the words of your report, so that one you forgot shows up as missing.
+Take the claims the user names, else those in your last report. When the question is whether a task is done, list each requirement in the words of the request or ticket, not in the words of your report, so that one you forgot shows up as missing. Also list every problem that a review or check raised and nobody fixed, however unlikely, and say whether fixing it would undo the proof: the user may be about to delete what a new proof needs.
+
+When a claim rests on a test, say how that test could pass while the claim is false.
 
 Split a claim that has parts, as in "the fix is live and cut usage by 68%": each part gets its own proof. Include what you passed on from a subagent, another session, a teammate or a PR description: relaying a claim made it yours.
 
 Order them by what a wrong one would cost: money, data, anything hard to undo or already told to a teammate, then the rest. Prove the top five in full. Give the others one line each with their basis (labels below), and offer to prove any of them.
 
-Done when every requirement and every claim the user could act on is on the list.
+Done when every requirement, every unfixed problem and every claim the user could act on is on the list.
 
 ## Try to prove each one false
 
@@ -63,7 +65,7 @@ For each command you hand over:
 
 ## Report
 
-Start with the verdict, in this order: what is **false**, what is **not proven** (every `told` or `no evidence` claim), then what **holds**. For a false claim, look for it in the PR, ticket or message it concerns and name each place that still says it. For a task, say `done` or `not done` and name each unmet requirement.
+Start with the verdict, in this order: what is **false**, what is **not proven** (every `told` or `no evidence` claim), then what **holds**. For a false claim, look for it in the PR, ticket or message it concerns and name each place that still says it. For a task, say `done` or `not done` and name each unmet requirement and each unfixed problem.
 
 Then one block per claim, in the same order:
 
