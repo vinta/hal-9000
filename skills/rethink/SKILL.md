@@ -18,9 +18,9 @@ Read the whole target. Identify the intended outcome from where it is stated: th
 
 Answer each question separately, including when you have no concern. Cite the evidence for each answer: a `file:line`, a command and its output, or a source. If you can't tell, say what would settle it.
 
-1. **Does it solve the right problem?** Treat the stated goal as a claim: a ticket can name a fix instead of a problem. Say who hits the problem and what happens if nothing is done. Compare the behavior before and after with the intended outcome. For a bug, trace the failure to its cause and check whether the fix addresses that cause everywhere it reaches. Say whether it is worth solving.
+1. **Does it solve the right problem?** Treat the stated goal as a claim: a ticket can name a fix instead of a problem. Explain the problem so a reader who hasn't opened the target can follow it: who hits it, and what happens if nothing is done. Compare the behavior before and after with the intended outcome. For a bug, trace the failure to its cause and check whether the fix addresses that cause everywhere it reaches. Say whether it is worth solving for this project: a real problem can still be one it doesn't need solved.
 2. **Is it the right approach?** Use `best-practices` on the underlying problem first, unless the problem involves only this repo's own logic. Compare the target with the viable alternatives under the repo's constraints. Always include doing nothing and removing the behavior that causes the problem, with what each costs. Say which tradeoff matters most and which common gotchas apply here.
-3. **Is there a simpler way?** Show what could be removed or reused with the requirements still met, naming the hunk, step, helper or platform feature. List each case the target handles with the evidence that it occurs in real input, and say which are not worth handling and what dropping each costs. If the complexity is necessary, say why.
+3. **Is there a simpler way?** Show what could be removed or reused with the requirements still met, naming the hunk, step, helper or platform feature. List each case the target handles with the evidence that it occurs in real input, and say which are not worth handling and what dropping each costs. If the complexity is necessary, say why, and check the benefit it claims against the simplest version.
 
 ## Report
 
